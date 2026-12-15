@@ -1,22 +1,28 @@
-# Chop — Seoul Local Food Guide (Junggu)
+# Chop — Seoul Local Food Guide (Jung-gu)
 
-A single-page food guide to eight locally-loved restaurants and eateries in Jung-gu, Seoul —
-Myeongdong, Euljiro, Namdaemun and Sindang — made for travelers.
+A single-page food guide to eighteen locally-loved restaurants in Jung-gu, Seoul —
+Myeongdong, Euljiro, Chungmuro, Bukchang-dong / City Hall, Namdaemun, Jungnim / Seoul Station
+and Sindang — made for travelers.
 
-Each spot has a photo, a short read on why locals go, English/Japanese menu notes, a summary of
-Korean-language reviews, and one-tap links to Google, Kakao and Naver maps.
+Ten of the eighteen are **KakaoMap 4.0+ picks** (rating and review count taken from KakaoMap's
+place data), labelled `KAKAO ★x.x` on the card and in the detail sheet:
 
-Live: https://gripsida-lab.github.io/Chopseoul/
+| Place | Kakao | Reviews | Station |
+| --- | --- | --- | --- |
+| Mugyo-dong Bukeo Gukjip | 4.6 | 517 | City Hall |
+| Miseongok (Myeongdong seolleongtang) | 4.0 | 357 | Myeongdong |
+| Bakssi Hwaro Charcoal Grill | 4.9 | 423 | City Hall |
+| Jeonju Yu Halmeoni Bibimbap | 4.8 | 318 | City Hall |
+| Ojang Galbi | 4.9 | 96 | Euljiro 4-ga |
+| Sarangbang Kalguksu | 4.3 | 504 | Chungmuro |
+| Jikhwa Jangin (Sindang) | 4.8 | 325 | Sindang |
+| Yeongnam Sundaeguk | 4.4 | 104 | Yaksu |
+| Heehee Katsu | 4.6 | 107 | Chungmuro |
+| Yeongdeok Mulhoe Makhoe | 4.1 | 46 | Seoul Station |
 
-## What's here
+Features: EN/日本語 toggle, synonym search (English, Japanese, Korean, romanised), area and
+subway-station filters, favourites, per-place Korean menu with prices, a Korean phrase to show
+staff, and one-tap Google / Kakao / Naver map links.
 
-- `index.html` — the whole app: markup, styles, data and scripts in one file (no build step).
-- `photos/` — one photo per restaurant, named by the place's `id`.
-
-## Notes
-
-- Everything is static: no backend, no external JS. `localStorage` keeps a visitor's saved places.
-- Image paths are relative (`./photos/...`) so the page also works from a subpath such as
-  `https://<user>.github.io/chop/`.
-- Fonts: Barlow Condensed and JetBrains Mono load from Google Fonts, with a system-sans fallback.
-- Analytics: Google Analytics 4 (`G-JBK0YCM78V`) with `place_view`, `map_click` and `language_switch` events.
+Static site, no build step. `index.html` plus `photos/`.
+Analytics: GA4 `G-JBK0YCM78V` with `place_view`, `map_click` and `language_switch` events.

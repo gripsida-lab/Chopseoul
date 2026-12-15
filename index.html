@@ -6,7 +6,7 @@
   <title>Chop · 중구 로컬 맛집 가이드</title>
 
   <!-- Link previews (X / Threads / messages) -->
-  <meta name="description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta name="description" content="18 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — 10 of them with a KakaoMap rating of 4.0+, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <link rel="canonical" href="https://gripsida-lab.github.io/Chopseoul/" />
   <meta name="theme-color" content="#E03C1F" />
 
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   <meta property="og:site_name" content="Chop" />
   <meta property="og:title" content="Chop — Seoul Local Food Guide (Junggu)" />
-  <meta property="og:description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta property="og:description" content="18 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — 10 of them with a KakaoMap rating of 4.0+, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gripsida-lab.github.io/Chopseoul/" />
   <meta property="og:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
@@ -27,7 +27,7 @@
   <meta property="og:locale:alternate" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Chop — Seoul Local Food Guide (Junggu)" />
-  <meta name="twitter:description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta name="twitter:description" content="18 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — 10 of them with a KakaoMap rating of 4.0+, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <meta name="twitter:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
 
   <!-- Google Analytics 4 (web only: the mini-app blocks outside scripts, so this is inert there) -->
@@ -302,6 +302,23 @@
 
     .score-star { color: #FBBF24; }
 
+    .score-src {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      opacity: 0.72;
+      margin-left: 3px;
+    }
+
+    .kakao-pill { background: var(--accent-soft); color: var(--accent); }
+
+    .score-note {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
     .fav-btn {
       position: absolute;
       top: 10px;
@@ -519,6 +536,7 @@
           <span class="brand-city">JUNG-GU · SEOUL</span>
         </div>
         <p class="brand-sub" id="subtitle"></p>
+        <p class="score-note" id="scoreNote"></p>
       </div>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button class="lang-btn" id="btn-en" type="button">EN</button>
@@ -545,6 +563,7 @@
 
     <footer class="footer-note">
       <span id="footerText"></span>
+      <a class="prompt-link" id="expandLink"></a>
     </footer>
   </div>
 
@@ -626,6 +645,56 @@
               <a class="map-link-btn" href="https://map.kakao.com/link/search/%EB%B0%94%EB%8B%A4%EC%95%BD%EB%B0%A9%20%EC%8B%A0%EB%8B%B9">Kakao</a>
               <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%B0%94%EB%8B%A4%EC%95%BD%EB%B0%A9%20%EC%8B%A0%EB%8B%B9">Naver</a>
             </div>
+            <div class="map-links-row map-group" data-id="mugyodong-bukeo" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EB%AC%B4%EA%B5%90%EB%8F%99%EB%B6%81%EC%96%B4%EA%B5%AD%EC%A7%91%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/11064200">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%AC%B4%EA%B5%90%EB%8F%99%EB%B6%81%EC%96%B4%EA%B5%AD%EC%A7%91">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="miseongok" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EC%84%B1%EC%98%A5%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/19157171">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%AF%B8%EC%84%B1%EC%98%A5">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="bakssi-hwaro" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EB%B0%95%EC%94%A8%ED%99%94%EB%A1%9C%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/15808622">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%B0%95%EC%94%A8%ED%99%94%EB%A1%9C%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="jeonju-yu-halmeoni" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EC%A3%BC%EC%9C%A0%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B9%84%EB%B9%94%EB%B0%A5%EC%A7%91%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/15571438">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%EC%9C%A0%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B9%84%EB%B9%94%EB%B0%A5%EC%A7%91">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="ojang-galbi" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%98%A4%EC%9E%A5%EA%B0%88%EB%B9%84%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/17317515">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%98%A4%EC%9E%A5%EA%B0%88%EB%B9%84">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="sarangbang-kalguksu" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%82%AC%EB%9E%91%EB%B0%A9%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/7919722">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%82%AC%EB%9E%91%EB%B0%A9%EC%B9%BC%EA%B5%AD%EC%88%98">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="jikhwa-jangin" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%A7%81%ED%99%94%EC%9E%A5%EC%9D%B8%20%EC%8B%A0%EB%8B%B9%EB%B3%B8%EC%A0%90%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/1585342073">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%A7%81%ED%99%94%EC%9E%A5%EC%9D%B8%20%EC%8B%A0%EB%8B%B9%EB%B3%B8%EC%A0%90">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="yeongnam-sundae" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%98%81%EB%82%A8%EC%88%9C%EB%8C%80%EA%B5%AD%20%EB%B3%B8%EC%A0%90%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/15338271">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%98%81%EB%82%A8%EC%88%9C%EB%8C%80%EA%B5%AD%20%EB%B3%B8%EC%A0%90">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="huihui-katsu" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%ED%9D%AC%ED%9D%AC%EC%B9%B4%EC%B8%A0%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/844776238">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%ED%9D%AC%ED%9D%AC%EC%B9%B4%EC%B8%A0">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="yeongdeok-mulhoe" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%98%81%EB%8D%95%EB%AC%BC%ED%9A%8C%EB%A7%89%ED%9A%8C%20%EC%A4%91%EA%B5%AC%20%EC%84%9C%EC%9A%B8">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/12074069">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%98%81%EB%8D%95%EB%AC%BC%ED%9A%8C%EB%A7%89%ED%9A%8C">Naver</a>
+            </div>
           </div>
         </div>
       </div>
@@ -635,13 +704,17 @@
   <script>
     const UI = {
       en: {
-        subtitle: "Local favorites in Myeongdong, Euljiro, Namdaemun & Sindang",
+        subtitle: "18 local favorites across Myeongdong, Euljiro, Chungmuro, Namdaemun & Sindang",
+        scoreNote: "★ KakaoMap rating · 10 spots at 4.0+",
         searchPlaceholder: "Search: dumpling, noodle, bbq, stew, breakfast...",
         areas: {
           all: "All Areas",
           myeongdong: "Myeongdong",
           euljiro: "Euljiro",
+          cityhall: "City Hall · Bukchang",
+          chungmuro: "Chungmuro · Pil-dong",
           namdaemun: "Namdaemun",
+          seoulstation: "Seoul Stn · Jungnim",
           sindang: "Sindang"
         },
         stations: {
@@ -650,8 +723,12 @@
           euljiro1: "Euljiro 1-ga (L2)",
           euljiro3: "Euljiro 3-ga (L2·3)",
           euljiro4: "Euljiro 4-ga (L2·5)",
+          cityhall: "City Hall (L1·2)",
+          chungmuro: "Chungmuro (L3·4)",
           hoehyeon: "Hoehyeon (L4)",
-          sindang: "Sindang (L2·6)"
+          seoulstation: "Seoul Stn (L1·4·AREX)",
+          sindang: "Sindang (L2·6)",
+          yaksu: "Yaksu (L3·6)"
         },
         cats: {
           all: "All",
@@ -660,7 +737,91 @@
           bbq: "BBQ · Meat",
           stew: "Stews · Hotpot",
           seafood: "Seafood",
+          rice: "Rice · Bibimbap",
+          snack: "Snack · Katsu",
           breakfast: "Breakfast",
+          solo: "Solo OK"
+        },
+        count: (n) => `${n} places`,
+        hint: "Tap a place for menu & map",
+        why: "Why Locals Love It",
+        must: "Must-Order",
+        menu: "Menu & Prices (KRW)",
+        order: "Show to Staff (Korean)",
+        map: "Open in Map",
+        reviews: "reviews",
+        lessSpicy: "Less spicy: 안 맵게 해주세요",
+        tip: "Tip",
+        hours: "Hours",
+        footer: "Chop · Jung-gu Local Dining Guide · 18 spots",
+        expandCta: "+ Request more areas",
+        empty: "No matching spots. Try 'noodle' or 'dumpling'."
+      },
+      ja: {
+        subtitle: "明洞・乙支路・忠武路・南大門・新堂の「地元民が本当に通う店」18店",
+        scoreNote: "★ カカオマップ評価 · 4.0以上の10店",
+        searchPlaceholder: "検索：餃子、麺、焼肉、チゲ、朝ごはん...",
+        areas: {
+          all: "すべてのエリア",
+          myeongdong: "明洞",
+          euljiro: "乙支路",
+          cityhall: "市庁・北倉洞",
+          chungmuro: "忠武路・筆洞",
+          namdaemun: "南大門市場",
+          seoulstation: "ソウル駅・中林洞",
+          sindang: "新堂"
+        },
+        stations: {
+          all: "すべての駅",
+          myeongdong: "明洞駅 (4号線)",
+          euljiro1: "乙支路入口駅 (2号線)",
+          euljiro3: "乙支路3街駅 (2·3号線)",
+          euljiro4: "乙支路4街駅 (2·5号線)",
+          cityhall: "市庁駅 (1·2号線)",
+          chungmuro: "忠武路駅 (3·4号線)",
+          hoehyeon: "会賢駅 (4号線)",
+          seoulstation: "ソウル駅 (1·4·空港鉄道)",
+          sindang: "新堂駅 (2·6号線)",
+          yaksu: "薬水駅 (3·6号線)"
+        },
+        cats: {
+          all: "すべて",
+          noodle: "麺類",
+          dumpling: "餃子・マンドゥ",
+          bbq: "焼肉・肉料理",
+          stew: "チゲ・鍋",
+          seafood: "海鮮・魚",
+          rice: "ご飯・ビビンバ",
+          snack: "粉食・カツ",
+          breakfast: "朝ごはん",
+          solo: "おひとり様OK"
+        },
+        count: (n) => `${n}軒`,
+        hint: "タップで詳細・地図を表示",
+        why: "韓国ローカル評価",
+        must: "看板メニュー",
+        menu: "メニュー表 (目安・ウォン)",
+        order: "店員さんに見せる韓国語",
+        map: "地図アプリで開く",
+        reviews: "件",
+        lessSpicy: "辛さ控えめ：안 맵게 해주세요",
+        tip: "コツ",
+        hours: "営業時間",
+        footer: "Chop · ソウル中区ローカルグルメ 18店",
+        expandCta: "+ エリア追加をリクエスト",
+        empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。"
+      }
+    };
+
+    const SYNONYMS = {
+      dumpling: ["만두", "mandu", "gyoza", "餃子", "ぎょうざ", "덤플링", "dumplings"],
+      noodle: ["국수", "냉면", "칼국수", "naengmyeon", "kalguksu", "ramen", "udon", "soba", "麺", "冷麺", "カルグクス", "ヌードル", "noodles"],
+      bbq: ["고기", "삼겹살", "불고기", "육회", "한우", "갈비", "meat", "pork", "beef", "samgyeopsal", "bulgogi", "yukhoe", "tartare", "galbi", "焼肉", "プルコギ", "サムギョプサル", "ユッケ", "カルビ"],
+      stew: ["찌개", "전골", "곱창", "국물", "탕", "설렁탕", "곰탕", "북어", "순대", "soup", "jjigae", "hotpot", "kimchi", "gopchang", "seolleongtang", "sundae", "チゲ", "鍋", "キムチ", "ホルモン", "ソルロンタン", "スンデ"],
+      seafood: ["해산물", "생선", "갈치", "물회", "회", "fish", "hairtail", "sashimi", "mulhoe", "魚", "海鮮", "太刀魚", "刺身"],
+      rice: ["비빔밥", "밥", "국밥", "bibimbap", "rice", "gukbap", "ビビンバ", "ご飯", "クッパ"],
+      snack: ["분식", "돈까스", "돈카츠", "카츠", "떡볶이", "katsu", "cutlet", "tonkatsu", "カツ", "とんかつ", "粉食", "トッポッキ"],
+      breakfast: ["아침", "해장", "morning", "early", "朝ごはん", "朝食"],
           solo: "Solo OK"
         },
         count: (n) => `${n} places`,
@@ -956,6 +1117,847 @@
         orderSub: { en: "Today's recommended seafood plate", ja: "今日のおすすめ海鮮メニューをお願いします。" },
         tip: { en: "Sindang is Seoul's rising evening foodie neighborhood near Dongdaemun.", ja: "東大門からも近く、夜にゆっくり飲むのにぴったりのエリアです。" },
         hours: { en: "Evening hours (check map before visiting)", ja: "夕方〜夜営業（訪問前に地図で確認）" }
+      },
+      {
+        "id": "mugyodong-bukeo",
+        "area": "cityhall",
+        "stations": [
+          "cityhall",
+          "euljiro1"
+        ],
+        "stationLabel": {
+          "en": "City Hall",
+          "ja": "市庁駅"
+        },
+        "price": "₩",
+        "score": "4.6",
+        "scoreSrc": "kakao",
+        "scoreCount": 517,
+        "access": {
+          "en": "Since 1968 · Lunch queue",
+          "ja": "1968年創業・昼は行列"
+        },
+        "name": {
+          "en": "Mugyo-dong Bukeo Gukjip",
+          "ja": "武橋洞プゴククチプ"
+        },
+        "kr": "무교동북어국집",
+        "category": {
+          "en": "Pollack Soup · Hangover Cure",
+          "ja": "スケトウダラスープ・二日酔い飯"
+        },
+        "tags": [
+          "stew",
+          "breakfast",
+          "solo"
+        ],
+        "hook": {
+          "en": "Since 1968: milky pollack soup that Dae-dong office workers queue for from 7 a.m.",
+          "ja": "1968年創業。朝7時から会社員が並ぶ、白濁スケトウダラスープの老舗。"
+        },
+        "why": {
+          "en": "A Dae-dong institution since 1968. Kakao reviewers (4.6, 517 reviews) treat it as the morning after any heavy night: cloudy beef-and-pollack broth, shredded pollack, egg, and free refills of both soup and noodles. You sit, the bowl lands in under a minute.",
+          "ja": "1968年創業の大部洞の名店。カカオ4.6(517件)の口コミは「飲んだ翌朝の必修コース」ばかり。牛骨とスケトウダラの白濁スープ、卵、そしてスープも麺もおかわり無料。着席すると1分以内に出てきます。"
+        },
+        "dish": {
+          "en": "Bukeo-guk (북어국) — refills free",
+          "ja": "プゴク（スケトウダラスープ）・おかわり無料"
+        },
+        "menu": [
+          {
+            "en": "Pollack Soup",
+            "ja": "プゴク（スケトウダラスープ）",
+            "kr": "북어국",
+            "price": "₩11,000"
+          },
+          {
+            "en": "Pollack Hangover Soup",
+            "ja": "プゴヘジャングク",
+            "kr": "북어해장국",
+            "price": "₩11,000"
+          }
+        ],
+        "orderKr": "북어국 1개 주세요. 계란 추가해 주세요.",
+        "orderSub": {
+          "en": "1 Pollack Soup, with an egg on top",
+          "ja": "プゴク1つ、卵追加でお願いします"
+        },
+        "tip": {
+          "en": "Closed Mondays (and May 1); weekends shut at 15:00. Extra egg, tofu or noodles cost nothing — just ask.",
+          "ja": "月曜定休（5/1も休み）、土日は15:00まで。卵・豆腐・麺の追加は無料、店員に一言。"
+        },
+        "hours": {
+          "en": "Mon–Fri 07:00–20:00 / Sat–Sun 07:00–15:00 (Closed Mon)",
+          "ja": "月〜金 07:00〜20:00 / 土日 07:00〜15:00（月休）"
+        }
+      },
+      {
+        "id": "miseongok",
+        "area": "myeongdong",
+        "stations": [
+          "myeongdong"
+        ],
+        "stationLabel": {
+          "en": "Myeongdong",
+          "ja": "明洞駅"
+        },
+        "price": "₩₩",
+        "score": "4.0",
+        "scoreSrc": "kakao",
+        "scoreCount": 357,
+        "access": {
+          "en": "Hidden alley · Opens 06:00",
+          "ja": "路地裏・朝6時開店"
+        },
+        "name": {
+          "en": "Miseongok",
+          "ja": "ミソンオク 明洞"
+        },
+        "kr": "미성옥",
+        "category": {
+          "en": "Seolleongtang · Beef Bone Soup",
+          "ja": "ソルロンタン（牛骨スープ）"
+        },
+        "tags": [
+          "stew",
+          "breakfast"
+        ],
+        "hook": {
+          "en": "A Myeongdong back-alley seolleongtang locals rank among Seoul's big three — from 6 a.m.",
+          "ja": "明洞の裏路地、朝6時から。ソウル三大ソルロンタンと称される老舗。"
+        },
+        "why": {
+          "en": "Tucked in a Myeongdong alley that tourists walk past, this old seolleongtang house is on every local 'big three' list: clean, light beef-bone broth with no gamey edge, a plate of suyuk to share, and kimchi that is mild rather than fiery. 4.0 across 357 Kakao reviews.",
+          "ja": "観光客が通り過ぎる明洞の路地にある老舗。地元で「ソウル三大ソルロンタン」と名高く、クセのない澄んだ牛骨スープ、シェア用のスユク（茹で肉）、辛すぎないキムチが特徴。カカオは357件で4.0。"
+        },
+        "dish": {
+          "en": "Seolleongtang (설렁탕) + Suyuk (수육)",
+          "ja": "ソルロンタン ＋ スユク（茹で肉）"
+        },
+        "menu": [
+          {
+            "en": "Seolleongtang (regular)",
+            "ja": "ソルロンタン（並）",
+            "kr": "설렁탕 (보)",
+            "price": "₩13,000"
+          },
+          {
+            "en": "Seolleongtang (large)",
+            "ja": "ソルロンタン（特）",
+            "kr": "설렁탕 (특)",
+            "price": "₩15,000"
+          },
+          {
+            "en": "Suyuk, boiled beef (small)",
+            "ja": "スユク（小）",
+            "kr": "수육 (소)",
+            "price": "₩35,000"
+          },
+          {
+            "en": "Suyuk, boiled beef (large)",
+            "ja": "スユク（大）",
+            "kr": "수육 (대)",
+            "price": "₩45,000"
+          }
+        ],
+        "orderKr": "설렁탕 보 2개랑 수육 소 주세요.",
+        "orderSub": {
+          "en": "2 regular Seolleongtang & 1 small Suyuk",
+          "ja": "ソルロンタン並2つとスユク小1つ"
+        },
+        "tip": {
+          "en": "Open 06:00–21:00 every day — before 9 a.m. or mid-afternoon is calmest. Salt and pepper are on the table; season it yourself.",
+          "ja": "毎日06:00〜21:00。9時前か午後が空いています。味付けは卓上の塩胡椒で自分で調整。"
+        },
+        "hours": {
+          "en": "Daily 06:00–21:00",
+          "ja": "毎日 06:00〜21:00"
+        }
+      },
+      {
+        "id": "bakssi-hwaro",
+        "area": "cityhall",
+        "stations": [
+          "cityhall",
+          "hoehyeon"
+        ],
+        "stationLabel": {
+          "en": "City Hall",
+          "ja": "市庁駅"
+        },
+        "price": "₩₩₩",
+        "score": "4.9",
+        "scoreSrc": "kakao",
+        "scoreCount": 423,
+        "access": {
+          "en": "Real charcoal · Weekdays only",
+          "ja": "本格炭火・平日のみ"
+        },
+        "name": {
+          "en": "Bakssi Hwaro Charcoal Grill",
+          "ja": "パク氏ファロ炭火焼 北倉洞"
+        },
+        "kr": "박씨화로숯불구이",
+        "category": {
+          "en": "Charcoal BBQ · Bukchang-dong",
+          "ja": "炭火焼肉・北倉洞"
+        },
+        "tags": [
+          "bbq"
+        ],
+        "hook": {
+          "en": "Bukchang-dong's 4.9-star charcoal room — flower pork belly and hangjeong over real fire.",
+          "ja": "北倉洞でカカオ4.9の炭火焼肉。花サムギョプとハンジョンサルを本物の炭で。"
+        },
+        "why": {
+          "en": "A Bukchang-dong grill house that cooks over real charcoal rather than a gas plate, and Kakao's 4.9 (423 reviews) is built on that smoke: 꽃삼겹 and 꽃항정살, a kimchi jeongol bubbling at the side, and a crab-and-doenjang rice table for ₩9,000. Office workers at lunch, drinking groups at night.",
+          "ja": "ガスではなく本物の炭で焼く北倉洞の焼肉店。カカオ4.9(423件)の評価はその香りに集まり、꽃삼겹(花サムギョプ)・꽃항정살(花ハンジョンサル)、横で煮えるキムチチョンゴル、9,000ウォンのカニ味噌ご飯膳が定番。昼は会社員、夜は宴会。"
+        },
+        "dish": {
+          "en": "Kkot Samgyeopsal (꽃삼겹) & Kkot Hangjeongsal (꽃항정살)",
+          "ja": "コッサムギョプサル ＆ コッハンジョンサル"
+        },
+        "menu": [
+          {
+            "en": "Kkot Samgyeopsal, flower pork belly 170g",
+            "ja": "コッサムギョプサル 170g",
+            "kr": "꽃삼겹살",
+            "price": "₩17,000"
+          },
+          {
+            "en": "Kkot Hangjeongsal 170g",
+            "ja": "コッハンジョンサル 170g",
+            "kr": "꽃항정살",
+            "price": "₩19,000"
+          },
+          {
+            "en": "Kkot Deungsim, ribeye 150g",
+            "ja": "コッドゥンシム（リブロース）",
+            "kr": "꽃등심",
+            "price": "₩45,000"
+          },
+          {
+            "en": "Kimchi Jeongol",
+            "ja": "キムチチョンゴル",
+            "kr": "김치전골",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Crab & Soybean-Paste Rice Table",
+            "ja": "カニ味噌ご飯膳",
+            "kr": "꽃게 된장밥상",
+            "price": "₩9,000"
+          }
+        ],
+        "orderKr": "꽃삼겹 2인분이랑 꽃항정 1인분, 김치전골 하나 주세요.",
+        "orderSub": {
+          "en": "2 Kkot Samgyeopsal, 1 Kkot Hangjeong, 1 Kimchi Jeongol",
+          "ja": "コッサムギョプ2人前、コッハンジョン1人前、キムチチョンゴル1つ"
+        },
+        "tip": {
+          "en": "Weekdays only — closed Saturday, Sunday and holidays, with a 15:00–17:00 break. The lunch crowd clears by 13:30.",
+          "ja": "平日のみ営業（土日祝休）、15:00〜17:00は休憩。13:30を過ぎると落ち着きます。"
+        },
+        "hours": {
+          "en": "Mon–Fri 11:00–22:00 (Break 15:00–17:00) · Closed Sat/Sun/Holidays",
+          "ja": "月〜金 11:00〜22:00（15:00〜17:00休憩）・土日祝休"
+        }
+      },
+      {
+        "id": "jeonju-yu-halmeoni",
+        "area": "cityhall",
+        "stations": [
+          "cityhall",
+          "hoehyeon"
+        ],
+        "stationLabel": {
+          "en": "City Hall",
+          "ja": "市庁駅"
+        },
+        "price": "₩₩",
+        "score": "4.8",
+        "scoreSrc": "kakao",
+        "scoreCount": 318,
+        "access": {
+          "en": "Office lunch · Weekdays only",
+          "ja": "会社員ランチ・平日のみ"
+        },
+        "name": {
+          "en": "Jeonju Yu Halmeoni Bibimbap",
+          "ja": "全州ユ・ハルモニビビンバ"
+        },
+        "kr": "전주유할머니비빔밥집",
+        "category": {
+          "en": "Bibimbap · Grill",
+          "ja": "ビビンバ・焼肉"
+        },
+        "tags": [
+          "rice",
+          "bbq",
+          "solo"
+        ],
+        "hook": {
+          "en": "Stone-pot Jeonju bibimbap and tabletop grilling in the same Bukchang-dong lunch room.",
+          "ja": "北倉洞の食堂で、石焼ビビンバと焼肉を同じランチで。"
+        },
+        "why": {
+          "en": "Half bibimbap house, half grill: Jeonju-style bibimbap in a hot stone pot with house gochujang and a layer of scorched rice, while the next table grills 천겹살. Kakao 4.8 from 318 reviews, filled with City Hall office workers at noon and families at weekends — though it now closes at weekends.",
+          "ja": "ビビンバと焼肉の両方を出す北倉洞の食堂。全州式ビビンバは自家製コチュジャンとおこげ付きの石焼、隣では천겹살(天サムギョプ)を焼いています。カカオ4.8(318件)。昼は市庁の会社員でいっぱい。"
+        },
+        "dish": {
+          "en": "Jeonju Bibimbap (전주비빔밥) in a stone pot",
+          "ja": "全州ビビンバ（石焼）"
+        },
+        "menu": [
+          {
+            "en": "Jeonju Bibimbap (stone pot)",
+            "ja": "全州ビビンバ（石焼）",
+            "kr": "전주비빔밥",
+            "price": "₩12,000"
+          },
+          {
+            "en": "Bean-Sprout Rice Soup",
+            "ja": "豆もやしクッパ",
+            "kr": "콩나물국밥",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Cheon-gyeop-sal, thin pork 150g",
+            "ja": "チョンギョプサル 150g",
+            "kr": "천겹살",
+            "price": "₩19,000"
+          },
+          {
+            "en": "Galbi Samgyeopsal 170g",
+            "ja": "カルビサムギョプサル 170g",
+            "kr": "갈비삼겹살",
+            "price": "₩18,000"
+          },
+          {
+            "en": "Kimchi Jjigae",
+            "ja": "キムチチゲ",
+            "kr": "김치찌개",
+            "price": "₩9,000"
+          }
+        ],
+        "orderKr": "전주비빔밥 2개랑 천겹살 1인분 주세요.",
+        "orderSub": {
+          "en": "2 Jeonju Bibimbap & 1 Cheon-gyeop-sal",
+          "ja": "全州ビビンバ2つとチョンギョプサル1人前"
+        },
+        "tip": {
+          "en": "Weekdays only, break 15:00–17:00. Say 덜 맵게 해주세요 if you want the gochujang toned down.",
+          "ja": "平日のみ、15:00〜17:00休憩。コチュジャン少なめは「덜 맵게 해주세요」。"
+        },
+        "hours": {
+          "en": "Mon–Fri 11:00–22:00 (Break 15:00–17:00) · Closed weekends",
+          "ja": "月〜金 11:00〜22:00（15:00〜17:00休憩）・週末休"
+        }
+      },
+      {
+        "id": "ojang-galbi",
+        "area": "chungmuro",
+        "stations": [
+          "euljiro4",
+          "chungmuro"
+        ],
+        "stationLabel": {
+          "en": "Euljiro 4-ga",
+          "ja": "乙支路4街駅"
+        },
+        "price": "₩₩₩",
+        "score": "4.9",
+        "scoreSrc": "kakao",
+        "scoreCount": 96,
+        "access": {
+          "en": "Staff grill it · Closed Sun",
+          "ja": "店員が焼く・日休"
+        },
+        "name": {
+          "en": "Ojang Galbi",
+          "ja": "オジャンカルビ 五壮洞"
+        },
+        "kr": "오장갈비",
+        "category": {
+          "en": "Beef Ribs · Ojang-dong",
+          "ja": "カルビ焼肉・五壮洞"
+        },
+        "tags": [
+          "bbq"
+        ],
+        "hook": {
+          "en": "Ojang-dong rib house at 4.9, with a banchan table that covers the whole table.",
+          "ja": "五壮洞のカルビ店。カカオ4.9、テーブルを埋める반찬が名物。"
+        },
+        "why": {
+          "en": "A neighbourhood galbi house near the Ojang-dong noodle alley: the staff grill the 생갈비 and 돼지갈비 for you, the banchan spread is what reviewers photograph, and there is free ice cream at the end. 4.9 from 96 Kakao reviews — unusually high for a BBQ room.",
+          "ja": "五壮洞のうどん通り近くにある地元のカルビ店。생갈비（生カルビ）と豚カルビは店員が焼いてくれ、口コミ写真の主役は반찬の多さ。最後にアイスクリームのサービスも。焼肉店では珍しいカカオ4.9(96件)。"
+        },
+        "dish": {
+          "en": "Saeng Galbi (소생갈비) & Dwaeji Galbi (돼지갈비)",
+          "ja": "생갈비（生カルビ）＆ テジカルビ（豚カルビ）"
+        },
+        "menu": [
+          {
+            "en": "Saeng Galbi, raw beef rib 300g",
+            "ja": "生カルビ 300g",
+            "kr": "소생갈비",
+            "price": "₩46,000"
+          },
+          {
+            "en": "Dwaeji Galbi, pork rib 200g",
+            "ja": "豚カルビ 200g",
+            "kr": "돼지갈비",
+            "price": "₩24,000"
+          },
+          {
+            "en": "Galbi Jjim, braised ribs (small)",
+            "ja": "カルビ蒸し（小）",
+            "kr": "갈비찜 (소)",
+            "price": "₩52,000"
+          },
+          {
+            "en": "Samgyeopsal 200g",
+            "ja": "サムギョプサル 200g",
+            "kr": "삼겹살",
+            "price": "₩21,000"
+          },
+          {
+            "en": "Galbitang, rib soup (large)",
+            "ja": "カルビタン（特）",
+            "kr": "갈비탕 (특)",
+            "price": "₩22,000"
+          }
+        ],
+        "orderKr": "소생갈비 1개랑 돼지갈비 2인분 주세요.",
+        "orderSub": {
+          "en": "1 Saeng Galbi & 2 servings of Dwaeji Galbi",
+          "ja": "生カルビ1つと豚カルビ2人前"
+        },
+        "tip": {
+          "en": "Lunch is calm, dinner fills after 19:00. Closed Sundays.",
+          "ja": "昼は空いています。19時以降は混むので早めが安心。日曜定休。"
+        },
+        "hours": {
+          "en": "Mon–Sat 11:00–22:00 (Closed Sun)",
+          "ja": "月〜土 11:00〜22:00（日休）"
+        }
+      },
+      {
+        "id": "sarangbang-kalguksu",
+        "area": "chungmuro",
+        "stations": [
+          "chungmuro"
+        ],
+        "stationLabel": {
+          "en": "Chungmuro",
+          "ja": "忠武路駅"
+        },
+        "price": "₩",
+        "score": "4.3",
+        "scoreSrc": "kakao",
+        "scoreCount": 504,
+        "access": {
+          "en": "Since 1968 · Solo OK · Fast",
+          "ja": "1968年創業・おひとり様OK・提供が速い"
+        },
+        "name": {
+          "en": "Sarangbang Kalguksu",
+          "ja": "サランバンカルグクス 忠武路"
+        },
+        "kr": "사랑방칼국수",
+        "category": {
+          "en": "Kalguksu · Chicken Baeksuk",
+          "ja": "カルグクス・鶏の白熟"
+        },
+        "tags": [
+          "noodle",
+          "solo"
+        ],
+        "hook": {
+          "en": "A 1968 Chungmuro noodle hall: ₩8,000 kalguksu and a ₩10,000 half-chicken rice set.",
+          "ja": "1968年創業の忠武路の食堂。8,000ウォンのカルグクスと10,000ウォンの鶏白熟定食。"
+        },
+        "why": {
+          "en": "A Chungmuro institution since 1968 with a dining room that serves in under a minute. Order the kalguksu in a clear anchovy broth, or what locals actually get at lunch: baeksuk baekban — half a boiled chicken, rice, soup and kimchi for ₩10,000. 4.3 across 504 Kakao reviews, and eating alone is completely normal.",
+          "ja": "1968年創業の忠武路の大衆食堂。注文から1分以内に出てくる速さ。澄んだ煮干し出汁のカルグクスか、地元の定番である鶏の白熟定食（백숙백반、10,000ウォン）を。カカオ4.3(504件)、おひとり様も普通です。"
+        },
+        "dish": {
+          "en": "Baeksuk Baekban (백숙백반) or Kalguksu (칼국수)",
+          "ja": "鶏白熟定食（ペクスクペクパン）or カルグクス"
+        },
+        "menu": [
+          {
+            "en": "Kalguksu",
+            "ja": "カルグクス",
+            "kr": "칼국수",
+            "price": "₩8,000"
+          },
+          {
+            "en": "Kalguksu with a raw egg",
+            "ja": "カルグクス（生卵入り）",
+            "kr": "칼국수 (날계란 추가)",
+            "price": "₩8,500"
+          },
+          {
+            "en": "Baeksuk Baekban, boiled chicken set",
+            "ja": "鶏白熟定食",
+            "kr": "백숙백반",
+            "price": "₩10,000"
+          },
+          {
+            "en": "Whole boiled chicken",
+            "ja": "丸鶏の白熟",
+            "kr": "통백숙",
+            "price": "₩20,000"
+          }
+        ],
+        "orderKr": "칼국수 1개랑 백숙백반 1개 주세요.",
+        "orderSub": {
+          "en": "1 Kalguksu & 1 Baeksuk Baekban",
+          "ja": "カルグクス1つと鶏白熟定食1つ"
+        },
+        "tip": {
+          "en": "Sunday closes at 16:00 and Saturday at 21:00. Fastest before noon; the raw egg add-on is ₩500.",
+          "ja": "日曜は16:00まで、土曜は21:00まで。正午前が最もスムーズ。生卵追加は500ウォン。"
+        },
+        "hours": {
+          "en": "Mon–Fri 10:30–21:40 / Sat ~21:00 / Sun 10:00–16:00",
+          "ja": "月〜金 10:30〜21:40 / 土 〜21:00 / 日 10:00〜16:00"
+        }
+      },
+      {
+        "id": "jikhwa-jangin",
+        "area": "sindang",
+        "stations": [
+          "sindang"
+        ],
+        "stationLabel": {
+          "en": "Sindang",
+          "ja": "新堂駅"
+        },
+        "price": "₩₩",
+        "score": "4.8",
+        "scoreSrc": "kakao",
+        "scoreCount": 325,
+        "access": {
+          "en": "Staff grill it · All week",
+          "ja": "店員が焼く・毎日営業"
+        },
+        "name": {
+          "en": "Jikhwa Jangin (Sindang)",
+          "ja": "チクファジャンイン 新堂本店"
+        },
+        "kr": "직화장인 신당본점",
+        "category": {
+          "en": "Charcoal Pork BBQ",
+          "ja": "炭火豚焼肉"
+        },
+        "tags": [
+          "bbq"
+        ],
+        "hook": {
+          "en": "Hwanghak-dong charcoal pork, grilled at your table by the staff — 4.8 with 325 reviews.",
+          "ja": "黄鶴洞の炭火豚焼肉。店員が焼いてくれるスタイルでカカオ4.8(325件)。"
+        },
+        "why": {
+          "en": "A Hwanghak-dong charcoal grill where the staff cook the 돈마구로살 and 꽃화목살 on the table grill, and the side dishes — and a wall of sauces — keep coming. Kakao 4.8 from 325 reviews; it opens at noon and runs straight through weekends.",
+          "ja": "黄鶴洞の炭火焼肉店。돈마구로살(豚マグロ)や꽃화목살を店員が焼いてくれ、반찬と多彩なソースが続々。カカオ4.8(325件)。12時開店、週末は休憩なしの通し営業。"
+        },
+        "dish": {
+          "en": "Donmaguro-sal (돈마구로살) & Kkot Hwamoksal (꽃화목살)",
+          "ja": "돈マグロサル ＆ コッファモクサル"
+        },
+        "menu": [
+          {
+            "en": "Donmaguro-sal 170g",
+            "ja": "돈マグロサル 170g",
+            "kr": "돈마구로살",
+            "price": "₩18,000"
+          },
+          {
+            "en": "Kkot Hwamoksal 170g",
+            "ja": "コッファモクサル 170g",
+            "kr": "꽃화목살",
+            "price": "₩17,000"
+          },
+          {
+            "en": "Black Pork Skin-Samgyeop 160g",
+            "ja": "黒豚皮付きサムギョプ 160g",
+            "kr": "흑돼지껍삼겹",
+            "price": "₩17,000"
+          },
+          {
+            "en": "Doenjang Mokgalbi 180g",
+            "ja": "テンジャンモクカルビ 180g",
+            "kr": "된장목갈비",
+            "price": "₩16,000"
+          }
+        ],
+        "orderKr": "돈마구로살 2인분이랑 꽃화목살 1인분 주세요.",
+        "orderSub": {
+          "en": "2 Donmaguro-sal & 1 Kkot Hwamoksal",
+          "ja": "豚マグロ2人前とコッファモクサル1人前"
+        },
+        "tip": {
+          "en": "Weekday break 14:30–16:00, weekends open all day. Last order 21:30.",
+          "ja": "平日は14:30〜16:00休憩、週末は通し営業。ラストオーダー21:30。"
+        },
+        "hours": {
+          "en": "Daily 12:00–22:00 (Weekday break 14:30–16:00)",
+          "ja": "毎日 12:00〜22:00（平日14:30〜16:00休憩）"
+        }
+      },
+      {
+        "id": "yeongnam-sundae",
+        "area": "sindang",
+        "stations": [
+          "yaksu",
+          "sindang"
+        ],
+        "stationLabel": {
+          "en": "Yaksu",
+          "ja": "薬水駅"
+        },
+        "price": "₩",
+        "score": "4.4",
+        "scoreSrc": "kakao",
+        "scoreCount": 104,
+        "access": {
+          "en": "Opens 09:30 · Until sold out",
+          "ja": "09:30開店・売り切れ終了"
+        },
+        "name": {
+          "en": "Yeongnam Sundaeguk",
+          "ja": "ヨンナムスンデグク"
+        },
+        "kr": "영남순대국 본점",
+        "category": {
+          "en": "Sundae Guk · Clear Broth",
+          "ja": "スンデクク（血腸スープ）"
+        },
+        "tags": [
+          "stew",
+          "breakfast",
+          "solo"
+        ],
+        "hook": {
+          "en": "A Sindang sundaeguk with a clear, clean broth — ₩10,000, and gone by evening.",
+          "ja": "新堂の澄んだスンデクク。10,000ウォン、夕方前には売り切れることも。"
+        },
+        "why": {
+          "en": "A small Sindang shop that does sundaeguk with a light, clear broth instead of the usual milky one, which is exactly what its Kakao reviews praise. 4.4 from 104 reviews; locals arrive from 9:30 and it closes when the pot runs dry.",
+          "ja": "新堂の小さなスンデクク店。白濁ではなく澄んだスープが自慢で、カカオの口コミもそこを評価。4.4(104件)。9:30から地元客が来て、鍋がなくなれば終了です。"
+        },
+        "dish": {
+          "en": "Sundaeguk (순대국) / Teuk Sundaeguk (특순대국)",
+          "ja": "スンデクク（特スンデクク）"
+        },
+        "menu": [
+          {
+            "en": "Sundaeguk",
+            "ja": "スンデクク",
+            "kr": "순대국",
+            "price": "₩10,000"
+          },
+          {
+            "en": "Teuk Sundaeguk, extra sundae & meat",
+            "ja": "特スンデクク（具だくさん）",
+            "kr": "특순대국",
+            "price": "₩12,000"
+          }
+        ],
+        "orderKr": "순대국 1개랑 특순대국 1개 주세요.",
+        "orderSub": {
+          "en": "1 Sundaeguk & 1 Teuk Sundaeguk",
+          "ja": "スンデクク1つと特スンデクク1つ"
+        },
+        "tip": {
+          "en": "Closed Sundays, and 'until sold out' means lunchtime is the safe bet. Add pepper halfway for a second flavour.",
+          "ja": "日曜定休。「売り切れ次第終了」なので昼が確実。途中で胡椒を足すと味が変わります。"
+        },
+        "hours": {
+          "en": "Mon–Sat 09:30–19:30 (Closed Sun · until sold out)",
+          "ja": "月〜土 09:30〜19:30（日休・売り切れ次第終了）"
+        }
+      },
+      {
+        "id": "huihui-katsu",
+        "area": "chungmuro",
+        "stations": [
+          "chungmuro"
+        ],
+        "stationLabel": {
+          "en": "Chungmuro",
+          "ja": "忠武路駅"
+        },
+        "price": "₩₩",
+        "score": "4.6",
+        "scoreSrc": "kakao",
+        "scoreCount": 107,
+        "access": {
+          "en": "Office lunch favourite · Closed Sun",
+          "ja": "会社員ランチの人気店・日休"
+        },
+        "name": {
+          "en": "Heehee Katsu",
+          "ja": "フィフィカツ 忠武路"
+        },
+        "kr": "희희카츠",
+        "category": {
+          "en": "Donkatsu · Kimchi Katsu Nabe",
+          "ja": "とんかつ・キムチカツ鍋"
+        },
+        "tags": [
+          "snack",
+          "solo"
+        ],
+        "hook": {
+          "en": "Chungmuro's office-lunch katsu, famous for a bubbling kimchi katsu nabe.",
+          "ja": "忠武路のランチとんかつ。ぐつぐつ煮えたキムチカツ鍋が名物。"
+        },
+        "why": {
+          "en": "A Chungmuro katsu shop whose lunch queue is entirely local office workers: thick deungsim and ansim katsu with juicy pork, plus the signature 김치카츠나베 — a spicy kimchi hotpot with a whole cutlet on top and udon underneath. 4.6 from 107 Kakao reviews.",
+          "ja": "忠武路のとんかつ店。昼の行列は近所の会社員。分厚いロース・ヒレカツのほか、鍋に丸ごとカツが乗り下にうどんが潜む김치카츠나베（キムチカツ鍋）が名物。カカオ4.6(107件)。"
+        },
+        "dish": {
+          "en": "Kimchi Katsu Nabe (김치카츠나베)",
+          "ja": "キムチカツ鍋"
+        },
+        "menu": [
+          {
+            "en": "Kimchi Katsu Nabe",
+            "ja": "キムチカツ鍋",
+            "kr": "김치카츠나베",
+            "price": "₩13,000"
+          },
+          {
+            "en": "Deungsim Katsu, loin",
+            "ja": "ロースカツ",
+            "kr": "등심카츠",
+            "price": "₩14,000"
+          },
+          {
+            "en": "Ansim Katsu, tenderloin",
+            "ja": "ヒレカツ",
+            "kr": "안심카츠",
+            "price": "₩15,000"
+          },
+          {
+            "en": "Modum Katsu, mixed",
+            "ja": "ミックスカツ",
+            "kr": "모듬카츠",
+            "price": "₩20,000"
+          },
+          {
+            "en": "Beef-heavy Curry",
+            "ja": "肉たっぷりカレー",
+            "kr": "고기듬뿍카레",
+            "price": "₩12,000"
+          }
+        ],
+        "orderKr": "김치카츠나베 1개랑 등심카츠 1개 주세요.",
+        "orderSub": {
+          "en": "1 Kimchi Katsu Nabe & 1 Deungsim Katsu",
+          "ja": "キムチカツ鍋1つとロースカツ1つ"
+        },
+        "tip": {
+          "en": "Break 15:30–17:00, closed Sundays. The nabe is big — one between two plus a katsu is plenty.",
+          "ja": "15:30〜17:00休憩、日曜定休。鍋は量が多いので2人で1つ＋カツがちょうど良い。"
+        },
+        "hours": {
+          "en": "Mon–Sat 11:00–21:00 (Break 15:30–17:00 · Closed Sun)",
+          "ja": "月〜土 11:00〜21:00（15:30〜17:00休憩・日休）"
+        }
+      },
+      {
+        "id": "yeongdeok-mulhoe",
+        "area": "seoulstation",
+        "stations": [
+          "seoulstation"
+        ],
+        "stationLabel": {
+          "en": "Seoul Station",
+          "ja": "ソウル駅"
+        },
+        "price": "₩₩",
+        "score": "4.1",
+        "scoreSrc": "kakao",
+        "scoreCount": 46,
+        "access": {
+          "en": "Behind Seoul Stn · Closed Sun",
+          "ja": "ソウル駅裏・日休"
+        },
+        "name": {
+          "en": "Yeongdeok Mulhoe Makhoe",
+          "ja": "ヨンドクムルフェ 中林洞"
+        },
+        "kr": "영덕물회막회",
+        "category": {
+          "en": "Raw Fish · Mulhoe Cold Soup",
+          "ja": "刺身・ムルフェ（冷製スープ和え）"
+        },
+        "tags": [
+          "seafood",
+          "solo"
+        ],
+        "hook": {
+          "en": "A Seoul Station back-street mulhoe house: cold spicy-sour broth, plenty of fish, ₩20,000.",
+          "ja": "ソウル駅裏の물회の店。酸っぱ辛い冷たいスープに刺身たっぷり、20,000ウォン。"
+        },
+        "why": {
+          "en": "Behind Seoul Station in Jungnim-dong, a plain 회집 that Kakao reviewers call the best mulhoe around the station: not too sour, generous fish, and winter additions of 과메기, 굴전 and 생대구찌개. 4.1 from 46 reviews, and the lunch room is all local office workers.",
+          "ja": "ソウル駅西側・中林洞の気取らない刺身食堂。カカオの口コミでは「駅近で一番の물회」と評され、酸味が強すぎず刺身が多いのが特徴。冬は과메기（サンマの干物）・カキのチヂミ・生タラ鍋も。4.1(46件)、昼は近所の会社員。"
+        },
+        "dish": {
+          "en": "Mulhoe (물회) & Makhoe (막회)",
+          "ja": "ムルフェ ＆ マクフェ（混ぜ刺身）"
+        },
+        "menu": [
+          {
+            "en": "Mulhoe, cold soup with raw fish (large)",
+            "ja": "ムルフェ（大）",
+            "kr": "물회 (대)",
+            "price": "₩20,000"
+          },
+          {
+            "en": "Makhoe, mixed raw fish (large)",
+            "ja": "マクフェ（大）",
+            "kr": "잡어막회 (대)",
+            "price": "₩45,000"
+          },
+          {
+            "en": "Hoedeopbap, rice bowl with raw fish",
+            "ja": "フェドッパプ（刺身のせご飯）",
+            "kr": "회덮밥",
+            "price": "₩8,000"
+          },
+          {
+            "en": "Fresh Cod Stew",
+            "ja": "生タラ鍋",
+            "kr": "생대구찌개",
+            "price": "₩12,000"
+          },
+          {
+            "en": "Oyster Jeon, pan-fried",
+            "ja": "カキのチヂミ",
+            "kr": "굴전",
+            "price": "₩15,000"
+          }
+        ],
+        "orderKr": "물회 대 1개랑 회덮밥 1개 주세요.",
+        "orderSub": {
+          "en": "1 large Mulhoe & 1 Hoedeopbap",
+          "ja": "ムルフェ大1つとフェドッパプ1つ"
+        },
+        "tip": {
+          "en": "Closed Sundays; Saturday closes at 21:00. Mulhoe is served ice-cold, so in winter the cod stew and oysters are the local order.",
+          "ja": "日曜定休、土曜は21:00まで。물회は氷のように冷たいので、冬はタラ鍋やカキが地元の注文です。"
+        },
+        "hours": {
+          "en": "Mon–Fri 11:00–22:00 / Sat ~21:00 (Closed Sun)",
+          "ja": "月〜金 11:00〜22:00 / 土 〜21:00（日休）"
+        }
       }
     ];
 
@@ -1000,8 +2002,11 @@
       document.getElementById("sheetImg").alt = place.kr;
       document.getElementById("sheetTitle").textContent = place.name[currentLang];
       document.getElementById("sheetKr").textContent = `${place.kr} · ${place.category[currentLang]} · ${place.price}`;
+      const scorePill = place.scoreSrc === "kakao"
+        ? `<span class="plat-pill kakao-pill">KAKAO ★ ${place.score} · ${place.scoreCount} ${t.reviews}</span>`
+        : `<span class="plat-pill">★ ${place.score}</span>`;
       document.getElementById("sheetBadges").innerHTML = `
-        <span class="plat-pill">★ ${place.score}</span>
+        ${scorePill}
         <span class="plat-pill">${t.areas[place.area]} · ${place.stationLabel[currentLang]}</span>
         <span class="plat-pill">${place.access[currentLang]}</span>
       `;
@@ -1044,6 +2049,8 @@
       document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
       document.getElementById("btn-ja").classList.toggle("active", currentLang === "ja");
       document.getElementById("subtitle").textContent = t.subtitle;
+      const scoreNoteEl = document.getElementById("scoreNote");
+      if (scoreNoteEl) scoreNoteEl.textContent = t.scoreNote;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
       const expandLinkEl = document.getElementById("expandLink");
@@ -1108,7 +2115,7 @@
         card.innerHTML = `
           <div class="photo-wrap">
             <img src="./photos/${p.id}.jpg" alt="${p.kr}" loading="lazy" />
-            <div class="score-badge"><span class="score-star">★</span> ${p.score}</div>
+            <div class="score-badge"><span class="score-star">★</span> ${p.score}${p.scoreSrc === "kakao" ? ' <span class="score-src">KAKAO</span>' : ""}</div>
             <button type="button" class="fav-btn ${saved ? "saved" : ""}" aria-label="Save">
               ${saved ? "♥" : "♡"}
             </button>
