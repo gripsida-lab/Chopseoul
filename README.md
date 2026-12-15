@@ -6,7 +6,7 @@ Myeongdong, Euljiro, Namdaemun and Sindang — made for travelers.
 Each spot has a photo, a short read on why locals go, English/Japanese menu notes, a summary of
 Korean-language reviews, and one-tap links to Google, Kakao and Naver maps.
 
-Live: https://gripsida-lab.github.io/chop/
+Live: https://gripsida-lab.github.io/Chopseoul/
 
 ## What's here
 
