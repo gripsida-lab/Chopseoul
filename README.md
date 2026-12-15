@@ -19,3 +19,4 @@ Live: https://gripsida-lab.github.io/Chopseoul/
 - Image paths are relative (`./photos/...`) so the page also works from a subpath such as
   `https://<user>.github.io/chop/`.
 - Fonts: Barlow Condensed and JetBrains Mono load from Google Fonts, with a system-sans fallback.
+- Analytics: Google Analytics 4 (`G-JBK0YCM78V`) with `place_view`, `map_click` and `language_switch` events.

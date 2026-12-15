@@ -29,6 +29,15 @@
   <meta name="twitter:title" content="Chop — Seoul Local Food Guide (Junggu)" />
   <meta name="twitter:description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
   <meta name="twitter:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
+
+  <!-- Google Analytics 4 (web only: the mini-app blocks outside scripts, so this is inert there) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JBK0YCM78V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-JBK0YCM78V");
+  </script>
   <style>
     :root {
       --bg: #FFFFFF;
@@ -1023,6 +1032,10 @@
         el.style.display = el.getAttribute("data-id") === place.id ? "grid" : "none";
       });
       document.getElementById("detailModal").classList.add("open");
+
+      if (typeof gtag === "function") {
+        gtag("event", "place_view", { place_id: place.id, place_name: place.name[currentLang] });
+      }
     }
 
     function render() {
@@ -1033,7 +1046,8 @@
       document.getElementById("subtitle").textContent = t.subtitle;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
-      document.getElementById("expandLink").textContent = t.expandCta;
+      const expandLinkEl = document.getElementById("expandLink");
+      if (expandLinkEl) expandLinkEl.textContent = t.expandCta;
 
       const areaSelect = document.getElementById("areaSelect");
       areaSelect.innerHTML = Object.entries(t.areas)
@@ -1114,12 +1128,33 @@
       });
     }
 
-    document.getElementById("btn-en").onclick = () => { currentLang = "en"; sessionStorage.setItem("chop_lang", "en"); render(); };
-    document.getElementById("btn-ja").onclick = () => { currentLang = "ja"; sessionStorage.setItem("chop_lang", "ja"); render(); };
+    function setLang(lang) {
+      if (currentLang === lang) return;
+      currentLang = lang;
+      sessionStorage.setItem("chop_lang", lang);
+      if (typeof gtag === "function") gtag("event", "language_switch", { lang: lang });
+      render();
+    }
+    document.getElementById("btn-en").onclick = () => setLang("en");
+    document.getElementById("btn-ja").onclick = () => setLang("ja");
     document.getElementById("areaSelect").onchange = (e) => { currentArea = e.target.value; sessionStorage.setItem("chop_area", currentArea); render(); };
     document.getElementById("stationSelect").onchange = (e) => { currentStation = e.target.value; sessionStorage.setItem("chop_station", currentStation); render(); };
     document.getElementById("savedBtn").onclick = () => { onlySaved = !onlySaved; render(); };
     document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; render(); });
+    document.addEventListener("click", (e) => {
+      const link = e.target && e.target.closest ? e.target.closest(".map-link-btn") : null;
+      if (!link) return;
+      const group = link.closest(".map-group");
+      const label = (link.textContent || "").trim().toLowerCase();
+      const provider = label.indexOf("google") === 0 ? "google"
+        : label.indexOf("kakao") === 0 ? "kakao"
+        : label.indexOf("naver") === 0 ? "naver"
+        : label;
+      if (typeof gtag === "function") {
+        gtag("event", "map_click", { place_id: group ? group.getAttribute("data-id") : "", provider: provider });
+      }
+    });
+
     document.getElementById("sheetClose").onclick = () => { document.getElementById("detailModal").classList.remove("open"); };
     document.getElementById("detailModal").onclick = (e) => {
       if (e.target.id === "detailModal") document.getElementById("detailModal").classList.remove("open");
