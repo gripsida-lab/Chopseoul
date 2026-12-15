@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chop · 중구 로컬 맛집 가이드</title>
+
+  <!-- Link previews (X / Threads / messages) -->
+  <meta name="description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
+  <link rel="canonical" href="https://gripsida-lab.github.io/chop/" />
+  <meta name="theme-color" content="#E03C1F" />
+
+  <!-- Web fonts (the app provides these by name; on the web they load from Google Fonts and fall back to system sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <meta property="og:site_name" content="Chop" />
+  <meta property="og:title" content="Chop — Seoul Local Food Guide (Junggu)" />
+  <meta property="og:description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gripsida-lab.github.io/chop/" />
+  <meta property="og:image" content="https://gripsida-lab.github.io/chop/photos/wooraeok.jpg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="450" />
+  <meta property="og:image:alt" content="Chop — Seoul local food guide" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chop — Seoul Local Food Guide (Junggu)" />
+  <meta name="twitter:description" content="8 local-loved spots in Myeongdong, Euljiro, Namdaemun &amp; Sindang with EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta name="twitter:image" content="https://gripsida-lab.github.io/chop/photos/wooraeok.jpg" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-alt: #F6F5F2;
+      --ink: #141413;
+      --ink-muted: #6E6D68;
+      --border: #E8E6E1;
+      --accent: #E03C1F;
+      --accent-soft: #FDF0ED;
+      --gold: #D97706;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --display: "Barlow Condensed", "Do Hyeon", sans-serif;
+      --body: Pretendard, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1A1A18;
+        --surface-alt: #242421;
+        --ink: #F4F3EF;
+        --ink-muted: #9C9A93;
+        --border: #2C2C28;
+        --accent: #F2573C;
+        --accent-soft: rgba(242, 87, 60, 0.16);
+        --gold: #F59E0B;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Clean App Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-family: var(--display);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .brand-city {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 3px 0 0;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Search & Compact Selectors (CatchTable / Tabelog style) */
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 14px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .saved-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .saved-toggle.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cat-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Visual Feed Cards (Infatuation / Tabelog style) */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .card {
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .score-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(20, 20, 19, 0.86);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .score-star { color: #FBBF24; }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: none;
+      background: rgba(20, 20, 19, 0.55);
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      backdrop-filter: blur(4px);
+    }
+
+    .fav-btn.saved {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .card-info {
+      padding: 10px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .place-name {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .place-hook {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 1px 0 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    /* Detail Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    @media (min-width: 680px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .detail-sheet {
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 680px) {
+      .detail-sheet { border-radius: 16px; padding-bottom: 20px; }
+    }
+
+    .sheet-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-alt);
+    }
+
+    .sheet-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sheet-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: none;
+      background: rgba(20, 20, 19, 0.72);
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .sheet-content {
+      padding: 16px 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-title { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .sheet-kr { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+
+    .plat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plat-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .order-card-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kr-big { font-size: 19px; font-weight: 700; line-height: 1.35; }
+    .kr-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+
+    .map-links-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .map-link-btn {
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .map-link-btn.primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--ink-muted);
+      font-size: 14px;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div>
+        <div class="brand-row">
+          <h1 class="brand-title">CHOP</h1>
+          <span class="brand-city">JUNG-GU · SEOUL</span>
+        </div>
+        <p class="brand-sub" id="subtitle"></p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn" id="btn-en" type="button">EN</button>
+        <button class="lang-btn" id="btn-ja" type="button">日本語</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <input class="search-input" id="searchInput" type="search" />
+      <div class="select-row">
+        <select class="select-box" id="areaSelect" aria-label="Area"></select>
+        <select class="select-box" id="stationSelect" aria-label="Subway Station"></select>
+        <button type="button" class="saved-toggle" id="savedBtn">♥</button>
+      </div>
+      <div class="cat-strip" id="catStrip"></div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="countLabel"></span>
+      <span id="hintLabel"></span>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <footer class="footer-note">
+      <span id="footerText"></span>
+    </footer>
+  </div>
+
+  <!-- Detail Sheet -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+    <div class="detail-sheet">
+      <div class="sheet-photo">
+        <img id="sheetImg" src="" alt="" />
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet-content">
+        <div>
+          <h2 class="sheet-title" id="sheetTitle"></h2>
+          <div class="sheet-kr" id="sheetKr"></div>
+        </div>
+        <div class="plat-grid" id="sheetBadges"></div>
+        <div>
+          <div class="section-label" id="lblWhy"></div>
+          <div id="sheetWhy" style="font-size:14px;"></div>
+        </div>
+        <div>
+          <div class="section-label" id="lblMust"></div>
+          <div id="sheetDish" style="font-size:14px;font-weight:700;"></div>
+        </div>
+        <div>
+          <div class="section-label" id="lblMenu"></div>
+          <div id="sheetMenuList" style="border-top:1px solid var(--border);font-size:13px;"></div>
+        </div>
+        <div class="order-card-box">
+          <div class="section-label" id="lblOrder"></div>
+          <div class="kr-big" id="sheetOrderKr"></div>
+          <div class="kr-sub" id="sheetOrderSub"></div>
+          <div class="kr-sub" id="sheetLessSpicy" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
+        </div>
+        <div style="font-size:13px;color:var(--ink-muted);">
+          <div id="sheetTip"></div>
+          <div id="sheetHours" style="margin-top:4px;"></div>
+        </div>
+        <div>
+          <div class="section-label" id="lblMap"></div>
+          <div id="staticMapGroups">
+            <div class="map-links-row map-group" data-id="wooraeok" style="display:none;">
+              <a class="map-link-btn primary" href="https://www.google.com/maps/search/?api=1&query=%EC%9A%B0%EB%9E%98%EC%98%A5+%EB%B3%B8%EC%A0%90">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/8025375">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%9A%B0%EB%9E%98%EC%98%A5%20%EB%B3%B8%EC%A0%90">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="yongsam-euljiro" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=3866197595030064352">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EC%9A%A9%EC%82%BC%EC%8B%9D%EB%8B%B9%20%EC%9D%84%EC%A7%80%EB%A1%9C">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%9A%A9%EC%82%BC%EC%8B%9D%EB%8B%B9%20%EC%9D%84%EC%A7%80%EB%A1%9C">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="myeongdong-kyoza" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=9029952233497836061">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%B3%B8%EC%A0%90">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%B3%B8%EC%A0%90">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="yeji-sikdang" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=8402651699790871405">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EC%98%88%EC%A7%80%EC%8B%9D%EB%8B%B9%20%EB%AA%85%EB%8F%99">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%98%88%EC%A7%80%EC%8B%9D%EB%8B%B9%20%EB%AA%85%EB%8F%99">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="geoje-namdaemun" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=17143934749928439648">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EA%B1%B0%EC%A0%9C%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EA%B1%B0%EC%A0%9C%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="ujeong-namdaemun" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=15825369545621464886">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EC%9A%B0%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%9A%B0%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="yeonhaejang-sindang" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=11201377558773978595">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EC%97%B0%ED%95%B4%EC%9E%A5%20%EC%8B%A0%EB%8B%B9">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EC%97%B0%ED%95%B4%EC%9E%A5%20%EC%8B%A0%EB%8B%B9">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="badayakbang-sindang" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=14475278338463549971">Google</a>
+              <a class="map-link-btn" href="https://map.kakao.com/link/search/%EB%B0%94%EB%8B%A4%EC%95%BD%EB%B0%A9%20%EC%8B%A0%EB%8B%B9">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%B0%94%EB%8B%A4%EC%95%BD%EB%B0%A9%20%EC%8B%A0%EB%8B%B9">Naver</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UI = {
+      en: {
+        subtitle: "Local favorites in Myeongdong, Euljiro, Namdaemun & Sindang",
+        searchPlaceholder: "Search: dumpling, noodle, bbq, stew, breakfast...",
+        areas: {
+          all: "All Areas",
+          myeongdong: "Myeongdong",
+          euljiro: "Euljiro",
+          namdaemun: "Namdaemun",
+          sindang: "Sindang"
+        },
+        stations: {
+          all: "All Stations",
+          myeongdong: "Myeongdong (L4)",
+          euljiro1: "Euljiro 1-ga (L2)",
+          euljiro3: "Euljiro 3-ga (L2·3)",
+          euljiro4: "Euljiro 4-ga (L2·5)",
+          hoehyeon: "Hoehyeon (L4)",
+          sindang: "Sindang (L2·6)"
+        },
+        cats: {
+          all: "All",
+          noodle: "Noodles",
+          dumpling: "Dumplings",
+          bbq: "BBQ · Meat",
+          stew: "Stews · Hotpot",
+          seafood: "Seafood",
+          breakfast: "Breakfast",
+          solo: "Solo OK"
+        },
+        count: (n) => `${n} places`,
+        hint: "Tap a place for menu & map",
+        why: "Why Locals Love It",
+        must: "Must-Order",
+        menu: "Menu & Prices (KRW)",
+        order: "Show to Staff (Korean)",
+        map: "Open in Map",
+        lessSpicy: "Less spicy: 안 맵게 해주세요",
+        tip: "Tip",
+        hours: "Hours",
+        footer: "Chop · Jung-gu Local Dining Guide",
+        expandCta: "+ Request more areas",
+        empty: "No matching spots. Try 'noodle' or 'dumpling'."
+      },
+      ja: {
+        subtitle: "明洞・乙支路・南大門・新堂の「地元民が本当に通う店」",
+        searchPlaceholder: "検索：餃子、麺、焼肉、チゲ、朝ごはん...",
+        areas: {
+          all: "すべてのエリア",
+          myeongdong: "明洞",
+          euljiro: "乙支路",
+          namdaemun: "南大門市場",
+          sindang: "新堂"
+        },
+        stations: {
+          all: "すべての駅",
+          myeongdong: "明洞駅 (4号線)",
+          euljiro1: "乙支路入口駅 (2号線)",
+          euljiro3: "乙支路3街駅 (2·3号線)",
+          euljiro4: "乙支路4街駅 (2·5号線)",
+          hoehyeon: "会賢駅 (4号線)",
+          sindang: "新堂駅 (2·6号線)"
+        },
+        cats: {
+          all: "すべて",
+          noodle: "麺類",
+          dumpling: "餃子・マンドゥ",
+          bbq: "焼肉・肉料理",
+          stew: "チゲ・鍋",
+          seafood: "海鮮・魚",
+          breakfast: "朝ごはん",
+          solo: "おひとり様OK"
+        },
+        count: (n) => `${n}軒`,
+        hint: "タップで詳細・地図を表示",
+        why: "韓国ローカル評価",
+        must: "看板メニュー",
+        menu: "メニュー表 (目安・ウォン)",
+        order: "店員さんに見せる韓国語",
+        map: "地図アプリで開く",
+        lessSpicy: "辛さ控えめ：안 맵게 해주세요",
+        tip: "コツ",
+        hours: "営業時間",
+        footer: "Chop · ソウル中区ローカルグルメ",
+        expandCta: "+ エリア追加をリクエスト",
+        empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。"
+      }
+    };
+
+    const SYNONYMS = {
+      dumpling: ["만두", "mandu", "gyoza", "餃子", "ぎょうざ", "덤플링", "dumplings"],
+      noodle: ["국수", "냉면", "칼국수", "naengmyeon", "kalguksu", "ramen", "udon", "soba", "麺", "冷麺", "カルグクス", "ヌードル", "noodles"],
+      bbq: ["고기", "삼겹살", "불고기", "육회", "한우", "meat", "pork", "beef", "samgyeopsal", "bulgogi", "yukhoe", "tartare", "焼肉", "プルコギ", "サムギョプサル", "ユッケ"],
+      stew: ["찌개", "전골", "곱창", "국물", "탕", "soup", "jjigae", "hotpot", "kimchi", "gopchang", "チゲ", "鍋", "キムチ", "ホルモン"],
+      seafood: ["해산물", "생선", "갈치", "fish", "hairtail", "sashimi", "魚", "海鮮", "太刀魚"],
+      breakfast: ["아침", "해장", "morning", "early", "朝ごはん", "朝食"],
+      solo: ["혼밥", "1인", "alone", "おひとり様", "一人"]
+    };
+
+    const PLACES = [
+      {
+        id: "wooraeok",
+        area: "euljiro",
+        stations: ["euljiro4"],
+        stationLabel: { en: "Euljiro 4-ga", ja: "乙支路4街駅" },
+        price: "₩₩",
+        score: "LEGEND · 1946",
+        access: { en: "Walk-in / Queue", ja: "現地ウェイティング" },
+        name: { en: "Woo Lae Oak", ja: "又来屋 本店 (ウレオク)" },
+        kr: "우래옥 본점",
+        category: { en: "Pyongyang Naengmyeon · Bulgogi", ja: "平壌冷麺・プルコギ" },
+        tags: ["noodle", "bbq"],
+        hook: { en: "1946 heritage beef-broth cold noodles & Hanwoo bulgogi.", ja: "1946年創業、深い牛骨スープの平壌冷麺と韓牛プルコギ。" },
+        why: {
+          en: "1946 heritage spot. Korean office workers and foodies praise its deep beef broth and Hanwoo bulgogi.",
+          ja: "1946年創業の老舗。深い牛骨スープの平壌冷麺と韓牛プルコギは韓国人の定番です。"
+        },
+        dish: { en: "Pyongyang Naengmyeon (평양냉면) & Bulgogi", ja: "平壌冷麺 ＆ 韓牛プルコギ" },
+        menu: [
+          { en: "Pyongyang Naengmyeon (Cold Buckwheat Noodles)", ja: "平壌冷麺 (ピョンヤンネンミョン)", kr: "평양냉면", price: "₩18,000" },
+          { en: "Bibim Naengmyeon (Spicy Mixed Noodles)", ja: "ビビン冷麺 (辛口混ぜ冷麺)", kr: "비빔냉면", price: "₩18,000" },
+          { en: "Hanwoo Bulgogi (1 serving)", ja: "韓牛プルコギ (1人前)", kr: "불고기", price: "₩42,000" }
+        ],
+        orderKr: "평양냉면 1개랑 불고기 2인분 주세요.",
+        orderSub: { en: "1 Pyongyang Naengmyeon & 2 Bulgogi", ja: "平壌冷麺1つとプルコギ2人前ください。" },
+        tip: { en: "Visit 14:30–16:30 to avoid the 1-hour lunch queue.", ja: "14:30〜16:30が待ち時間少なくて狙い目です。" },
+        hours: { en: "Tue–Sun 11:30–21:00 (Closed Mon)", ja: "火〜日 11:30〜21:00（月休）" }
+      },
+      {
+        id: "yongsam-euljiro",
+        area: "euljiro",
+        stations: ["euljiro3", "euljiro4"],
+        stationLabel: { en: "Euljiro 3-ga", ja: "乙支路3街駅" },
+        price: "₩₩",
+        score: "5.0 (154)",
+        access: { en: "Evening Dining", ja: "ディナー中心" },
+        name: { en: "Yongsam Sikdang", ja: "ヨンサム食堂 乙支路" },
+        kr: "용삼식당 을지로",
+        category: { en: "Korean BBQ · Yukhoe", ja: "韓国焼肉・ユッケ" },
+        tags: ["bbq"],
+        hook: { en: "Retro Euljiro alley spot for aged pork belly & fresh yukhoe.", ja: "乙支路の路地で評判の熟成サムギョプサルと新鮮ユッケ。" },
+        why: {
+          en: "High local praise in Euljiro's retro alleys for fresh beef tartare and aged pork belly.",
+          ja: "乙支路の路地で地元評価が高い焼肉店。新鮮なユッケと熟成サムギョプサルが人気。"
+        },
+        dish: { en: "Aged Samgyeopsal & Yukhoe", ja: "熟成サムギョプサル ＆ ユッケ" },
+        menu: [
+          { en: "Aged Samgyeopsal (Pork Belly)", ja: "熟成サムギョプサル", kr: "숙성 삼겹살", price: "₩18,000" },
+          { en: "Hanwoo Yukhoe (Beef Tartare)", ja: "韓牛ユッケ", kr: "한우 육회", price: "₩28,000" },
+          { en: "Doenjang Jjigae (Soybean Stew)", ja: "テンジャンチゲ (味噌チゲ)", kr: "된장찌개", price: "₩8,000" }
+        ],
+        orderKr: "삼겹살 2인분이랑 육회 1개 주세요.",
+        orderSub: { en: "2 Samgyeopsal & 1 Yukhoe", ja: "サムギョプサル2人前とユッケ1つください。" },
+        tip: { en: "Opens at 16:30. Great starting spot before Euljiro beer alleys.", ja: "16:30開店。食後に乙支路のビール通り散策もおすすめ。" },
+        hours: { en: "Daily 16:30–22:30", ja: "毎日 16:30〜22:30" }
+      },
+      {
+        id: "myeongdong-kyoza",
+        area: "myeongdong",
+        stations: ["myeongdong"],
+        stationLabel: { en: "Myeongdong", ja: "明洞駅" },
+        price: "₩",
+        score: "4.2 (15k+)",
+        access: { en: "Fast Turnover · Solo OK", ja: "回転速い・おひとり様OK" },
+        name: { en: "Myeongdong Kyoja", ja: "明洞餃子 本店" },
+        kr: "명동교자 본점",
+        category: { en: "Kalguksu · Mandu", ja: "カルグクス・蒸し餃子" },
+        tags: ["noodle", "dumpling", "solo"],
+        hook: { en: "Silky chicken-broth noodles, dumplings & punchy garlic kimchi.", ja: "濃厚鶏スープのカルグクスとジューシーな蒸し餃子。" },
+        why: {
+          en: "Rich chicken broth noodles and famous garlic kimchi. Fast service even when there's a short line.",
+          ja: "濃厚鶏スープのカルグクスと名物ニンニクキムチ。行列でも回転がとても速いです。"
+        },
+        dish: { en: "Kalguksu (칼국수) + Mandu (만두)", ja: "カルグクス ＋ マンドゥ" },
+        menu: [
+          { en: "Kalguksu (Knife-cut Chicken Noodles)", ja: "カルグクス (手打ち麺)", kr: "칼국수", price: "₩11,000" },
+          { en: "Mandu (Steamed Pork Dumplings, 10pcs)", ja: "マンドゥ (蒸し餃子 10個)", kr: "만두", price: "₩13,000" },
+          { en: "Bibim Guksu (Spicy Cold Noodles)", ja: "ビビングクス (辛口混ぜ麺)", kr: "비빔국수", price: "₩11,000" }
+        ],
+        orderKr: "칼국수 1개랑 만두 1판 주세요.",
+        orderSub: { en: "1 Kalguksu & 1 Mandu", ja: "カルグクス1つとマンドゥ1皿ください。" },
+        tip: { en: "Solo dining OK. Free noodle & rice refills upon request.", ja: "おひとり様OK。麺とご飯のおかわりが無料です。" },
+        hours: { en: "Daily 10:30–21:00", ja: "毎日 10:30〜21:00" }
+      },
+      {
+        id: "yeji-sikdang",
+        area: "myeongdong",
+        stations: ["euljiro1", "myeongdong"],
+        stationLabel: { en: "Euljiro 1-ga", ja: "乙支路入口駅" },
+        price: "₩",
+        score: "4.5 (752)",
+        access: { en: "Open 05:30 · Solo OK", ja: "朝5:30〜・おひとり様OK" },
+        name: { en: "Yeji Sikdang", ja: "イェジ食堂" },
+        kr: "예지식당",
+        category: { en: "Kimchi Stew · Breakfast", ja: "キムチチゲ・朝食" },
+        tags: ["stew", "breakfast", "solo"],
+        hook: { en: "Hidden Myeongdong alley spot for 5:30 AM kimchi stew & egg roll.", ja: "明洞の路地裏で朝5時半から食べられる濃厚キムチチゲ。" },
+        why: {
+          en: "Tucked inside a tiny Myeongdong alley. Regulars love the pork kimchi jjigae and rolled omelette.",
+          ja: "明洞の路地裏にある朝5時半開店の名店。濃厚キムチチゲと玉子焼きが定番です。"
+        },
+        dish: { en: "Kimchi Jjigae (김치찌개) & Rolled Egg", ja: "キムチチゲ ＆ ケランマリ" },
+        menu: [
+          { en: "Pork Kimchi Jjigae (with Rice)", ja: "豚キムチチゲ (ご飯付き)", kr: "김치찌개", price: "₩10,000" },
+          { en: "Gyeranmari (Rolled Omelette)", ja: "ケランマリ (韓国風玉子焼き)", kr: "계란말이", price: "₩9,000" },
+          { en: "Sundubu Jjigae (Soft Tofu Stew)", ja: "スンドゥブチゲ", kr: "순두부찌개", price: "₩10,000" }
+        ],
+        orderKr: "김치찌개 1인분이랑 계란말이 주세요.",
+        orderSub: { en: "1 Kimchi Stew & Rolled Egg", ja: "キムチチゲ1人前とケランマリください。" },
+        tip: { en: "Opens 05:30 AM. Rare real Korean breakfast spot in Myeongdong.", ja: "朝5:30〜営業。明洞で本格的な韓国朝食が食べられる貴重なお店。" },
+        hours: { en: "Mon–Sat 05:30–21:00 (Sun ~14:00)", ja: "月〜土 05:30〜21:00（日 〜14:00）" }
+      },
+      {
+        id: "geoje-namdaemun",
+        area: "namdaemun",
+        stations: ["hoehyeon"],
+        stationLabel: { en: "Hoehyeon", ja: "会賢駅" },
+        price: "₩",
+        score: "4.0 (232)",
+        access: { en: "Market Alley · Walk-in", ja: "市場路地・予約不要" },
+        name: { en: "Geoje Sikdang", ja: "巨済食堂 (コジェ食堂)" },
+        kr: "거제식당",
+        category: { en: "Braised Hairtail · Market", ja: "太刀魚の煮付け・市場" },
+        tags: ["seafood", "stew", "breakfast"],
+        hook: { en: "Namdaemun market legend for spicy braised hairtail since 6 AM.", ja: "南大門市場の朝6時開店、名物「太刀魚の煮付け」の老舗。" },
+        why: {
+          en: "Classic Namdaemun Market alley spot open from 6 AM. Famous for spicy braised hairtail fish (Galchi Jorim).",
+          ja: "南大門市場の朝6時開店の老舗。名物「太刀魚の煮付け（カルチジョリム）」で地元客が絶えません。"
+        },
+        dish: { en: "Braised Hairtail (갈치조림) + Egg Pot", ja: "カルチジョリム（太刀魚の煮付け）" },
+        menu: [
+          { en: "Galchi Jorim (Spicy Braised Hairtail)", ja: "カルチジョリム (太刀魚の旨辛煮)", kr: "갈치조림", price: "₩13,000" },
+          { en: "Grilled Mackerel Set", ja: "サバの塩焼き定食", kr: "고등어구이", price: "₩13,000" },
+          { en: "Steamed Egg Pot (Gyeranjjim)", ja: "ケランチム (韓国風茶碗蒸し)", kr: "계란찜", price: "₩5,000" }
+        ],
+        orderKr: "갈치조림 2인분 주세요.",
+        orderSub: { en: "2 servings of Braised Hairtail", ja: "カルチジョリムを2人前ください。" },
+        tip: { en: "Closed Sundays. Watch out for fish bones when eating hairtail.", ja: "日曜定休。太刀魚は小骨に気をつけて食べてください。" },
+        hours: { en: "Mon–Sat 06:00–22:30 (Closed Sun)", ja: "月〜土 06:00〜22:30（日休）" }
+      },
+      {
+        id: "ujeong-namdaemun",
+        area: "namdaemun",
+        stations: ["hoehyeon"],
+        stationLabel: { en: "Hoehyeon", ja: "会賢駅" },
+        price: "₩",
+        score: "4.7 (62)",
+        access: { en: "Market Alley · Solo OK", ja: "市場路地・おひとり様OK" },
+        name: { en: "Ujeong Sikdang", ja: "ウジョン食堂" },
+        kr: "우정식당",
+        category: { en: "Korean Home Cooking", ja: "韓国市場定食" },
+        tags: ["stew", "solo"],
+        hook: { en: "Honest, affordable Korean stews tucked inside Namdaemun Market.", ja: "南大門市場の穴場食堂。気取らない本場のチゲ定食。" },
+        why: {
+          en: "High local rating tucked in Hoehyeon / Namdaemun Market. Honest, affordable Korean comfort stews.",
+          ja: "南大門市場内で地元評価が高い穴場食堂。気取らない本場の韓国定食が味わえます。"
+        },
+        dish: { en: "Today's Korean Stew & Side Dishes", ja: "日替わりチゲ定食" },
+        menu: [
+          { en: "Kkori Gomtang (Oxtail Soup)", ja: "コリコムタン (牛テールスープ)", kr: "꼬리곰탕", price: "₩22,000" },
+          { en: "Kimchi / Doenjang Jjigae Set", ja: "キムチ／テンジャンチゲ定食", kr: "김치/된장찌개", price: "₩9,000" },
+          { en: "Jeyuk Bokkeum (Spicy Stir-fried Pork)", ja: "チェユクポックム (豚の辛炒め)", kr: "제육볶음", price: "₩10,000" }
+        ],
+        orderKr: "식사 1인분 추천 메뉴로 주세요.",
+        orderSub: { en: "1 recommended meal set", ja: "おすすめの定食を1人前ください。" },
+        tip: { en: "Weekday break 15:00–16:30. Closed Sundays.", ja: "平日15:00〜16:30は休憩時間、日曜定休です。" },
+        hours: { en: "Mon–Fri 10:00–20:30 (Sat ~16:00)", ja: "月〜金 10:00〜20:30（土 〜16:00）" }
+      },
+      {
+        id: "yeonhaejang-sindang",
+        area: "sindang",
+        stations: ["sindang"],
+        stationLabel: { en: "Sindang", ja: "新堂駅" },
+        price: "₩₩",
+        score: "4.7 (299)",
+        access: { en: "Naver Local Hot Spot", ja: "新堂の人気ローカル店" },
+        name: { en: "Yeonhaejang", ja: "ヨンヘジャン (新堂)" },
+        kr: "연해장",
+        category: { en: "Gopchang Hotpot", ja: "コプチャン鍋・韓食" },
+        tags: ["stew", "bbq"],
+        hook: { en: "Trending Sindang spot for rich beef intestine hotpot.", ja: "いま韓国の若者に人気の新堂エリア、濃厚ホルモン鍋。" },
+        why: {
+          en: "Trending Sindang neighborhood spot loved by Seoul locals for rich beef intestine hotpot and cozy drinks.",
+          ja: "いま韓国の若者に人気の新堂エリアにある名店。濃厚なホルモン鍋とお酒の相性が最高です。"
+        },
+        dish: { en: "Gopchang Jeongol (곱창전골)", ja: "コプチャンチョンゴル（ホルモン鍋）" },
+        menu: [
+          { en: "Hanwoo Gopchang Jeongol (Small / Med)", ja: "韓牛コプチャン鍋 (小・中)", kr: "한우 곱창전골", price: "₩39,000~" },
+          { en: "Yukhoe (Beef Tartare)", ja: "韓牛ユッケ", kr: "육회", price: "₩26,000" },
+          { en: "Fried Rice Add-on (Bokkeumbap)", ja: "シメのポックンパ (焼き飯)", kr: "볶음밥", price: "₩4,000" }
+        ],
+        orderKr: "곱창전골 소자 1개 주세요.",
+        orderSub: { en: "1 Small Gopchang Hotpot", ja: "コプチャンチョンゴル小サイズを1つください。" },
+        tip: { en: "Opens 16:00 weekdays, 12:00 weekends.", ja: "平日は16:00〜、週末は12:00〜営業しています。" },
+        hours: { en: "Mon–Fri 16:00–23:00 / Sat–Sun 12:00–23:00", ja: "平日 16:00〜23:00 / 土日 12:00〜23:00" }
+      },
+      {
+        id: "badayakbang-sindang",
+        area: "sindang",
+        stations: ["sindang"],
+        stationLabel: { en: "Sindang", ja: "新堂駅" },
+        price: "₩₩",
+        score: "5.0 (72)",
+        access: { en: "Sindang Hip Alley", ja: "新堂ヒップ路地" },
+        name: { en: "Bada Yakbang", ja: "パダヤクバン 新堂店" },
+        kr: "바다약방 신당점",
+        category: { en: "Seafood · Korean Pub", ja: "海鮮・韓国居酒屋" },
+        tags: ["seafood"],
+        hook: { en: "Fresh Korean seafood plates in a retro apothecary alley bar.", ja: "レトロな路地の人気海鮮居酒屋。旬の海鮮盛り合わせが名物。" },
+        why: {
+          en: "Perfect 5.0 rating in Sindang's 'Hipdang-dong' alley. Fresh Korean seafood plates in a retro apothecary interior.",
+          ja: "「ヒップ堂洞」と呼ばれる新堂の路地で高評価の海鮮居酒屋。レトロな雰囲気と新鮮な海鮮が魅力です。"
+        },
+        dish: { en: "Seasonal Seafood Plate (제철 해산물)", ja: "旬の海鮮盛り合わせ" },
+        menu: [
+          { en: "Seasonal Sashimi & Seafood Platter", ja: "旬の刺身＆海鮮盛り合わせ", kr: "제철 모둠 해산물", price: "₩45,000~" },
+          { en: "Seafood Ramen / Hotpot", ja: "海鮮ラーメン／海鮮鍋", kr: "해물라면", price: "₩12,000" },
+          { en: "Grilled Shellfish / Abalone", ja: "アワビ・貝焼き", kr: "전복버터구이", price: "₩25,000" }
+        ],
+        orderKr: "오늘 추천 해산물 메뉴로 주세요.",
+        orderSub: { en: "Today's recommended seafood plate", ja: "今日のおすすめ海鮮メニューをお願いします。" },
+        tip: { en: "Sindang is Seoul's rising evening foodie neighborhood near Dongdaemun.", ja: "東大門からも近く、夜にゆっくり飲むのにぴったりのエリアです。" },
+        hours: { en: "Evening hours (check map before visiting)", ja: "夕方〜夜営業（訪問前に地図で確認）" }
+      }
+    ];
+
+    let currentLang = sessionStorage.getItem("chop_lang") || "en";
+    let currentArea = sessionStorage.getItem("chop_area") || "all";
+    let currentStation = sessionStorage.getItem("chop_station") || "all";
+    let currentCat = sessionStorage.getItem("chop_cat") || "all";
+    let onlySaved = false;
+    let searchQuery = "";
+
+    function isSaved(id) { return localStorage.getItem("chop_fav_" + id) === "1"; }
+    function toggleSave(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (isSaved(id)) localStorage.removeItem("chop_fav_" + id);
+      else localStorage.setItem("chop_fav_" + id, "1");
+      render();
+    }
+
+    function matchesQuery(place, rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) return true;
+      const expandedTerms = [q];
+      Object.entries(SYNONYMS).forEach(([groupKey, words]) => {
+        if (q.includes(groupKey) || words.some((w) => q.includes(w.toLowerCase()) || w.toLowerCase().includes(q))) {
+          expandedTerms.push(groupKey, ...words.map((w) => w.toLowerCase()));
+        }
+      });
+      const haystack = [
+        place.name.en, place.name.ja, place.kr,
+        place.category.en, place.category.ja,
+        place.dish.en, place.dish.ja,
+        place.why.en, place.why.ja,
+        place.stationLabel.en, place.stationLabel.ja,
+        ...place.tags
+      ].join(" ").toLowerCase();
+      return expandedTerms.some((term) => haystack.includes(term));
+    }
+
+    function openDetail(place) {
+      const t = UI[currentLang];
+      document.getElementById("sheetImg").src = `./photos/${place.id}.jpg`;
+      document.getElementById("sheetImg").alt = place.kr;
+      document.getElementById("sheetTitle").textContent = place.name[currentLang];
+      document.getElementById("sheetKr").textContent = `${place.kr} · ${place.category[currentLang]} · ${place.price}`;
+      document.getElementById("sheetBadges").innerHTML = `
+        <span class="plat-pill">★ ${place.score}</span>
+        <span class="plat-pill">${t.areas[place.area]} · ${place.stationLabel[currentLang]}</span>
+        <span class="plat-pill">${place.access[currentLang]}</span>
+      `;
+      document.getElementById("lblWhy").textContent = t.why;
+      document.getElementById("sheetWhy").textContent = place.why[currentLang];
+      document.getElementById("lblMust").textContent = t.must;
+      document.getElementById("sheetDish").textContent = place.dish[currentLang];
+      document.getElementById("lblMenu").textContent = t.menu;
+      document.getElementById("sheetMenuList").innerHTML = (place.menu || [])
+        .map((m) => `
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-weight:600;">${m[currentLang]}</div>
+              <div style="font-size:11px;color:var(--ink-muted);">${m.kr}</div>
+            </div>
+            <div style="font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap;">${m.price}</div>
+          </div>
+        `).join("");
+      document.getElementById("lblOrder").textContent = t.order;
+      document.getElementById("sheetOrderKr").textContent = place.orderKr;
+      document.getElementById("sheetOrderSub").textContent = place.orderSub[currentLang];
+      document.getElementById("sheetLessSpicy").textContent = t.lessSpicy;
+      document.getElementById("sheetTip").textContent = `${t.tip}: ${place.tip[currentLang]}`;
+      document.getElementById("sheetHours").textContent = `${t.hours}: ${place.hours[currentLang]}`;
+      document.getElementById("lblMap").textContent = t.map;
+
+      document.querySelectorAll(".map-group").forEach((el) => {
+        el.style.display = el.getAttribute("data-id") === place.id ? "grid" : "none";
+      });
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function render() {
+      const t = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
+      document.getElementById("btn-ja").classList.toggle("active", currentLang === "ja");
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("footerText").textContent = t.footer;
+      document.getElementById("expandLink").textContent = t.expandCta;
+
+      const areaSelect = document.getElementById("areaSelect");
+      areaSelect.innerHTML = Object.entries(t.areas)
+        .map(([k, v]) => `<option value="${k}" ${currentArea === k ? "selected" : ""}>${v}</option>`)
+        .join("");
+
+      const stationSelect = document.getElementById("stationSelect");
+      stationSelect.innerHTML = Object.entries(t.stations)
+        .map(([k, v]) => `<option value="${k}" ${currentStation === k ? "selected" : ""}>${v}</option>`)
+        .join("");
+
+      const savedTotal = PLACES.filter((p) => isSaved(p.id)).length;
+      const savedBtn = document.getElementById("savedBtn");
+      savedBtn.textContent = `♥ ${savedTotal}`;
+      savedBtn.classList.toggle("active", onlySaved);
+
+      const catStrip = document.getElementById("catStrip");
+      catStrip.innerHTML = "";
+      Object.entries(t.cats).forEach(([k, label]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (currentCat === k ? " active" : "");
+        btn.textContent = label;
+        btn.onclick = () => {
+          currentCat = k;
+          sessionStorage.setItem("chop_cat", k);
+          render();
+        };
+        catStrip.appendChild(btn);
+      });
+
+      const filtered = PLACES.filter((p) => {
+        if (onlySaved && !isSaved(p.id)) return false;
+        if (currentArea !== "all" && p.area !== currentArea) return false;
+        if (currentStation !== "all" && !p.stations.includes(currentStation)) return false;
+        if (currentCat !== "all" && !p.tags.includes(currentCat)) return false;
+        return matchesQuery(p, searchQuery);
+      });
+
+      document.getElementById("countLabel").textContent = t.count(filtered.length);
+      document.getElementById("hintLabel").textContent = t.hint;
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = t.empty;
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const saved = isSaved(p.id);
+        card.innerHTML = `
+          <div class="photo-wrap">
+            <img src="./photos/${p.id}.jpg" alt="${p.kr}" loading="lazy" />
+            <div class="score-badge"><span class="score-star">★</span> ${p.score}</div>
+            <button type="button" class="fav-btn ${saved ? "saved" : ""}" aria-label="Save">
+              ${saved ? "♥" : "♡"}
+            </button>
+          </div>
+          <div class="card-info">
+            <div class="card-kicker">
+              <span>${t.areas[p.area]} · ${p.stationLabel[currentLang]}</span>
+              <span>${p.price}</span>
+            </div>
+            <h2 class="place-name">${p.name[currentLang]}</h2>
+            <p class="place-hook">${p.hook[currentLang]}</p>
+          </div>
+        `;
+        card.querySelector(".fav-btn").onclick = (e) => toggleSave(p.id, e);
+        card.onclick = () => openDetail(p);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("btn-en").onclick = () => { currentLang = "en"; sessionStorage.setItem("chop_lang", "en"); render(); };
+    document.getElementById("btn-ja").onclick = () => { currentLang = "ja"; sessionStorage.setItem("chop_lang", "ja"); render(); };
+    document.getElementById("areaSelect").onchange = (e) => { currentArea = e.target.value; sessionStorage.setItem("chop_area", currentArea); render(); };
+    document.getElementById("stationSelect").onchange = (e) => { currentStation = e.target.value; sessionStorage.setItem("chop_station", currentStation); render(); };
+    document.getElementById("savedBtn").onclick = () => { onlySaved = !onlySaved; render(); };
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; render(); });
+    document.getElementById("sheetClose").onclick = () => { document.getElementById("detailModal").classList.remove("open"); };
+    document.getElementById("detailModal").onclick = (e) => {
+      if (e.target.id === "detailModal") document.getElementById("detailModal").classList.remove("open");
+    };
+
+    render();
+  </script>
+</body>
+</html>
