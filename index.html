@@ -388,7 +388,247 @@
       flex-wrap: wrap;
     }
 
-    .prompt-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .prompt-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .prompt-link:hover,
+    .prompt-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Request more areas sheet */
+    .req-sheet {
+      position: relative;
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 680px) {
+      .req-sheet { border-radius: 16px; padding-bottom: 20px; }
+    }
+
+    .req-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .req-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .req-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .req-title {
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin: 3px 0 0;
+      text-transform: uppercase;
+    }
+
+    .req-close {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .req-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 8px 0 0;
+    }
+
+    .req-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .req-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .req-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .req-chip {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .req-chip:hover { border-color: var(--accent); }
+
+    .req-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .req-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .req-input {
+      font: inherit;
+      font-size: 14px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      resize: none;
+    }
+
+    .req-input::placeholder { color: var(--ink-muted); }
+
+    .req-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .req-submit {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+    }
+
+    .req-submit:disabled { opacity: 0.6; cursor: default; }
+
+    .req-submit-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      margin-top: 6px;
+    }
+
+    .req-fine {
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    .req-err {
+      display: none;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .req-err.show { display: block; }
+
+    .req-err a {
+      color: var(--accent);
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    .req-hide { display: none !important; }
+
+    .req-done {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 26px 4px 6px;
+    }
+
+    .req-done-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .req-done-title {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 2px 0 0;
+    }
+
+    .req-done-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 36ch;
+    }
 
     /* Detail Sheet Modal */
     .modal-backdrop {
@@ -563,7 +803,7 @@
 
     <footer class="footer-note">
       <span id="footerText"></span>
-      <a class="prompt-link" id="expandLink"></a>
+      <button type="button" class="prompt-link" id="expandLink"></button>
     </footer>
   </div>
 
@@ -701,6 +941,53 @@
     </div>
   </div>
 
+  <!-- Request more areas Sheet -->
+  <div class="modal-backdrop" id="expandModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
+    <div class="req-sheet" role="document">
+      <div class="req-head">
+        <div>
+          <div class="req-kicker" id="reqKicker"></div>
+          <h2 class="req-title" id="reqTitle"></h2>
+        </div>
+        <button type="button" class="req-close" id="reqClose" aria-label="Close">✕</button>
+      </div>
+      <p class="req-sub" id="reqSub"></p>
+
+      <form class="req-form" id="reqForm" novalidate>
+        <div class="req-block">
+          <div class="section-label" id="reqPickLabel"></div>
+          <div class="req-chips" id="reqChips"></div>
+        </div>
+        <div class="req-block">
+          <label class="req-label" id="reqAreaLabel" for="reqArea"></label>
+          <input class="req-input" id="reqArea" type="text" autocomplete="off" />
+        </div>
+        <div class="req-block">
+          <label class="req-label" id="reqNoteLabel" for="reqNote"></label>
+          <textarea class="req-input" id="reqNote" rows="3"></textarea>
+        </div>
+        <div class="req-block">
+          <label class="req-label" id="reqContactLabel" for="reqContact"></label>
+          <input class="req-input" id="reqContact" type="text" autocomplete="off" />
+        </div>
+        <p class="req-err" id="reqErr">
+          <span id="reqErrText"></span>
+          <a id="reqMail" href="#">gripsida@gmail.com</a>
+          <a id="reqPrompt" class="req-hide" href="prompt:Chop에 지역 추가 요청 저장했어 — 요청 내용 확인해서 처리해 줘."></a>
+        </p>
+        <button type="submit" class="req-submit" id="reqSubmit"></button>
+        <p class="req-fine" id="reqFine"></p>
+      </form>
+
+      <div class="req-done req-hide" id="reqDone">
+        <div class="req-done-mark">✓</div>
+        <h3 class="req-done-title" id="reqDoneTitle"></h3>
+        <p class="req-done-sub" id="reqDoneSub"></p>
+        <button type="button" class="req-submit req-submit-ghost" id="reqDoneClose"></button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const UI = {
       en: {
@@ -755,7 +1042,38 @@
         hours: "Hours",
         footer: "Chop · Jung-gu Local Dining Guide · 18 spots",
         expandCta: "+ Request more areas",
-        empty: "No matching spots. Try 'noodle' or 'dumpling'."
+        empty: "No matching spots. Try 'noodle' or 'dumpling'.",
+        req: {
+          kicker: "Area request",
+          title: "Request more areas",
+          sub: "Chop covers Jung-gu for now. Name the neighborhood you want next — we eat through it and add the local spots, menus and map links.",
+          pick: "Quick pick",
+          chips: [
+            { value: "Seongsu (성수)", label: "Seongsu" },
+            { value: "Hongdae (홍대)", label: "Hongdae" },
+            { value: "Jongno · Ikseon (종로·익선)", label: "Jongno · Ikseon" },
+            { value: "Gangnam (강남)", label: "Gangnam" },
+            { value: "Itaewon (이태원)", label: "Itaewon" },
+            { value: "Apgujeong (압구정)", label: "Apgujeong" },
+            { value: "Yeonnam (연남)", label: "Yeonnam" },
+            { value: "Hannam (한남)", label: "Hannam" }
+          ],
+          area: "Or type any area / dish",
+          areaPh: "e.g. Yeonnam-dong, handmade noodle",
+          note: "What should we add? (optional)",
+          notePh: "A spot you love, a dish we're missing, a street worth walking…",
+          contact: "Your email or Instagram (optional · for a reply)",
+          contactPh: "you@example.com or @handle",
+          submit: "Send request",
+          sending: "Sending…",
+          fine: "Goes to the Chop editor. No newsletter, no list.",
+          errNoArea: "Pick an area or type one first.",
+          errFail: "Couldn't send just now. Email it directly:",
+          promptCta: "or send it to your assistant",
+          doneTitle: "Request sent",
+          doneSub: (area) => `Thanks — ${area} is on the list. We'll research it and add the local spots in the next update.`,
+          doneClose: "Close"
+        }
       },
       ja: {
         subtitle: "明洞・乙支路・忠武路・南大門・新堂の「地元民が本当に通う店」18店",
@@ -809,7 +1127,38 @@
         hours: "営業時間",
         footer: "Chop · ソウル中区ローカルグルメ 18店",
         expandCta: "+ エリア追加をリクエスト",
-        empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。"
+        empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。",
+        req: {
+          kicker: "エリアリクエスト",
+          title: "エリア追加リクエスト",
+          sub: "Chopが今カバーしているのは中区です。次に知りたい街を教えてください。実際に歩いて食べて、地元の店・メニュー・地図リンクを追加します。",
+          pick: "クイック選択",
+          chips: [
+            { value: "Seongsu (성수)", label: "聖水 (ソンス)" },
+            { value: "Hongdae (홍대)", label: "弘大 (ホンデ)" },
+            { value: "Jongno · Ikseon (종로·익선)", label: "鍾路・益善 (イクソン)" },
+            { value: "Gangnam (강남)", label: "江南 (カンナム)" },
+            { value: "Itaewon (이태원)", label: "梨泰院 (イテウォン)" },
+            { value: "Apgujeong (압구정)", label: "狎鴎亭 (アックジョン)" },
+            { value: "Yeonnam (연남)", label: "延南 (ヨンナム)" },
+            { value: "Hannam (한남)", label: "漢南 (ハンナム)" }
+          ],
+          area: "エリア・料理名を自由に入力",
+          areaPh: "例：延南洞、手打ち麺",
+          note: "追加してほしいもの（任意）",
+          notePh: "お気に入りの店、抜けている料理、歩く価値のある通り…",
+          contact: "メールまたはInstagram（任意・返信が必要な場合）",
+          contactPh: "you@example.com / @handle",
+          submit: "リクエストを送る",
+          sending: "送信中…",
+          fine: "Chop編集部に直接届きます。メルマガ登録はありません。",
+          errNoArea: "エリアを選ぶか入力してください。",
+          errFail: "送信できませんでした。メールでご連絡ください：",
+          promptCta: "アシスタントに送る",
+          doneTitle: "送信しました",
+          doneSub: (area) => `ありがとうございます。${area} を候補に入れました。次回の更新で地元の店を調べて追加します。`,
+          doneClose: "閉じる"
+        }
       }
     };
 
@@ -1986,7 +2335,11 @@
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
       const expandLinkEl = document.getElementById("expandLink");
-      if (expandLinkEl) expandLinkEl.textContent = t.expandCta;
+      if (expandLinkEl) {
+        expandLinkEl.textContent = t.expandCta;
+        expandLinkEl.setAttribute("aria-label", t.req.title);
+      }
+      renderRequestSheet();
 
       const areaSelect = document.getElementById("areaSelect");
       areaSelect.innerHTML = Object.entries(t.areas)
@@ -2067,6 +2420,159 @@
       });
     }
 
+    /* ---- Request more areas ---- */
+    const AREA_REQUEST_ENDPOINT = "https://formsubmit.co/ajax/gripsida@gmail.com";
+    const IN_MINI_APP = false;
+    let reqSelectedArea = "";
+    let reqSending = false;
+
+    function reqEl(id) { return document.getElementById(id); }
+
+    function buildAreaChips() {
+      const t = UI[currentLang].req;
+      const wrap = reqEl("reqChips");
+      wrap.innerHTML = "";
+      t.chips.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "req-chip" + (reqSelectedArea === c.value ? " active" : "");
+        btn.setAttribute("aria-pressed", reqSelectedArea === c.value ? "true" : "false");
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          reqSelectedArea = reqSelectedArea === c.value ? "" : c.value;
+          if (reqSelectedArea) reqEl("reqArea").value = "";
+          buildAreaChips();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderRequestSheet() {
+      const t = UI[currentLang].req;
+      reqEl("reqKicker").textContent = t.kicker;
+      reqEl("reqTitle").textContent = t.title;
+      reqEl("reqSub").textContent = t.sub;
+      reqEl("reqPickLabel").textContent = t.pick;
+      reqEl("reqAreaLabel").textContent = t.area;
+      reqEl("reqArea").placeholder = t.areaPh;
+      reqEl("reqNoteLabel").textContent = t.note;
+      reqEl("reqNote").placeholder = t.notePh;
+      reqEl("reqContactLabel").textContent = t.contact;
+      reqEl("reqContact").placeholder = t.contactPh;
+      reqEl("reqFine").textContent = t.fine;
+      reqEl("reqDoneTitle").textContent = t.doneTitle;
+      reqEl("reqDoneClose").textContent = t.doneClose;
+      reqEl("reqPrompt").textContent = t.promptCta;
+      if (!reqSending) reqEl("reqSubmit").textContent = t.submit;
+      buildAreaChips();
+    }
+
+    function openRequestSheet() {
+      reqEl("reqErr").classList.remove("show");
+      reqEl("reqMail").style.display = "";
+      reqEl("reqPrompt").classList.add("req-hide");
+      reqEl("reqForm").classList.remove("req-hide");
+      reqEl("reqDone").classList.add("req-hide");
+      renderRequestSheet();
+      reqEl("expandModal").classList.add("open");
+      if (typeof gtag === "function") gtag("event", "area_request_open", { lang: currentLang });
+    }
+
+    function closeRequestSheet() {
+      reqEl("expandModal").classList.remove("open");
+    }
+
+    function showRequestError(area, note, contact) {
+      const t = UI[currentLang].req;
+      const subject = `[Chopseoul] Area request — ${area}`;
+      const body = [
+        `Area: ${area}`,
+        `Details: ${note || "-"}`,
+        `Contact: ${contact || "-"}`,
+        `Language: ${currentLang}`,
+        `Page: ${location.href}`
+      ].join("\n");
+      reqEl("reqErrText").textContent = t.errFail + " ";
+      reqEl("reqMail").href = `mailto:gripsida@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      reqEl("reqMail").textContent = "gripsida@gmail.com";
+      reqEl("reqMail").style.display = "";
+      if (IN_MINI_APP) reqEl("reqPrompt").classList.remove("req-hide");
+      reqEl("reqErr").classList.add("show");
+    }
+
+    async function submitAreaRequest(e) {
+      if (e) e.preventDefault();
+      if (reqSending) return;
+      const t = UI[currentLang].req;
+      const area = reqEl("reqArea").value.trim() || reqSelectedArea;
+      const note = reqEl("reqNote").value.trim();
+      const contact = reqEl("reqContact").value.trim();
+
+      if (!area) {
+        reqEl("reqErrText").textContent = t.errNoArea;
+        reqEl("reqMail").style.display = "none";
+        reqEl("reqErr").classList.add("show");
+        reqEl("reqArea").focus();
+        return;
+      }
+
+      const payload = {
+        _subject: `[Chopseoul] Area request — ${area}`,
+        _template: "table",
+        _captcha: "false",
+        area: area,
+        note: note,
+        contact: contact,
+        lang: currentLang,
+        page: location.href,
+        requested_at: new Date().toISOString()
+      };
+      try { localStorage.setItem("chop_req_last", JSON.stringify(payload)); } catch (err) {}
+
+      reqSending = true;
+      const btn = reqEl("reqSubmit");
+      btn.disabled = true;
+      btn.textContent = t.sending;
+      reqEl("reqErr").classList.remove("show");
+
+      let ok = false;
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      try {
+        const res = await fetch(AREA_REQUEST_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        const data = await res.json().catch(() => null);
+        ok = res.ok && (!data || String(data.success) !== "false");
+      } catch (err) {
+        ok = false;
+      }
+      if (timer) clearTimeout(timer);
+
+      reqSending = false;
+      btn.disabled = false;
+      btn.textContent = t.submit;
+
+      if (typeof gtag === "function") {
+        gtag("event", "area_request", { area: area, lang: currentLang, ok: ok });
+      }
+
+      if (ok) {
+        reqEl("reqForm").classList.add("req-hide");
+        reqEl("reqDoneSub").textContent = t.doneSub(area);
+        reqEl("reqDone").classList.remove("req-hide");
+        reqEl("reqArea").value = "";
+        reqEl("reqNote").value = "";
+        reqEl("reqContact").value = "";
+        reqSelectedArea = "";
+      } else {
+        showRequestError(area, note, contact);
+      }
+    }
+
     function setLang(lang) {
       if (currentLang === lang) return;
       currentLang = lang;
@@ -2080,6 +2586,23 @@
     document.getElementById("stationSelect").onchange = (e) => { currentStation = e.target.value; sessionStorage.setItem("chop_station", currentStation); render(); };
     document.getElementById("savedBtn").onclick = () => { onlySaved = !onlySaved; render(); };
     document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; render(); });
+
+    document.getElementById("expandLink").onclick = openRequestSheet;
+    document.getElementById("reqClose").onclick = closeRequestSheet;
+    document.getElementById("reqDoneClose").onclick = closeRequestSheet;
+    document.getElementById("reqForm").addEventListener("submit", submitAreaRequest);
+    document.getElementById("reqArea").addEventListener("input", (e) => {
+      if (e.target.value.trim() && reqSelectedArea) { reqSelectedArea = ""; buildAreaChips(); }
+    });
+    document.getElementById("expandModal").onclick = (e) => {
+      if (e.target.id === "expandModal") closeRequestSheet();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (document.getElementById("expandModal").classList.contains("open")) closeRequestSheet();
+        if (document.getElementById("detailModal").classList.contains("open")) document.getElementById("detailModal").classList.remove("open");
+      }
+    });
     document.addEventListener("click", (e) => {
       const link = e.target && e.target.closest ? e.target.closest(".map-link-btn") : null;
       if (!link) return;
