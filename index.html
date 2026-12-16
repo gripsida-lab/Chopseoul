@@ -2435,15 +2435,24 @@
       t.chips.forEach((c) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "req-chip" + (reqSelectedArea === c.value ? " active" : "");
-        btn.setAttribute("aria-pressed", reqSelectedArea === c.value ? "true" : "false");
+        btn.className = "req-chip";
+        btn.dataset.value = c.value;
         btn.textContent = c.label;
         btn.onclick = () => {
           reqSelectedArea = reqSelectedArea === c.value ? "" : c.value;
           if (reqSelectedArea) reqEl("reqArea").value = "";
-          buildAreaChips();
+          syncChipStates();
         };
         wrap.appendChild(btn);
+      });
+      syncChipStates();
+    }
+
+    function syncChipStates() {
+      reqEl("reqChips").querySelectorAll(".req-chip").forEach((btn) => {
+        const on = btn.dataset.value === reqSelectedArea;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
     }
 
@@ -2592,7 +2601,7 @@
     document.getElementById("reqDoneClose").onclick = closeRequestSheet;
     document.getElementById("reqForm").addEventListener("submit", submitAreaRequest);
     document.getElementById("reqArea").addEventListener("input", (e) => {
-      if (e.target.value.trim() && reqSelectedArea) { reqSelectedArea = ""; buildAreaChips(); }
+      if (e.target.value.trim() && reqSelectedArea) { reqSelectedArea = ""; syncChipStates(); }
     });
     document.getElementById("expandModal").onclick = (e) => {
       if (e.target.id === "expandModal") closeRequestSheet();
