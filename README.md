@@ -74,6 +74,8 @@ subway-station filters, favourites, per-place Korean menu with prices, a Korean 
 staff, and one-tap Google / Kakao / Naver map links.
 
 Static site, no build step. `index.html` plus `photos/` and the brand set:
-`logo.png` (1024² character logo, also the header mark), `favicon.png` (64²),
-`apple-touch-icon.png` (180²) and `og.png` (1200×630 link preview).
+`logo.png` (1024² character logo with a transparent background, also the header
+mark), `favicon.png` (64², transparent), `apple-touch-icon.png` (180², white tile
+because iOS paints transparency black) and `og.png` (1200×630 link preview on
+cream).
 Analytics: GA4 `G-JBK0YCM78V` with `place_view`, `map_click` and `language_switch` events.
