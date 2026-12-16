@@ -259,6 +259,100 @@
       color: var(--bg);
     }
 
+    .solo-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .solo-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .solo-toggle.active {
+      background: var(--verified);
+      border-color: var(--verified);
+      color: #FFFFFF;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .solo-toggle.active { color: #111110; }
+    }
+
+    .solo-banner {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 8px 10px;
+      width: 100%;
+    }
+
+    .solo-banner.show { display: flex; }
+
+    .solo-note {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .solo-ask-btn {
+      border: 1px solid var(--verified);
+      background: var(--surface);
+      color: var(--verified);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .solo-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--verified-soft);
+      color: var(--verified);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .card-kicker-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .solo-pill { background: var(--verified-soft); color: var(--verified); }
+
+    .solo-ask-body {
+      padding-top: 18px;
+      padding-bottom: 24px;
+      gap: 10px;
+    }
+
+    .solo-ask-kr {
+      font-size: clamp(28px, 8vw, 40px);
+      line-height: 1.28;
+    }
+
     .meta-bar {
       display: flex;
       justify-content: space-between;
@@ -1278,6 +1372,13 @@
         <button type="button" class="saved-toggle" id="savedBtn">♥</button>
       </div>
       <div class="cat-strip" id="catStrip"></div>
+      <div class="solo-row">
+        <button type="button" class="solo-toggle" id="soloBtn" aria-pressed="false">Solo-friendly</button>
+        <div class="solo-banner" id="soloBanner">
+          <div class="solo-note" id="soloNote"></div>
+          <button type="button" class="solo-ask-btn" id="soloAskBtn"></button>
+        </div>
+      </div>
     </section>
 
     <div class="meta-bar">
@@ -1602,6 +1703,26 @@
     </div>
   </div>
 
+  <!-- Solo ask card (large Korean, shown to staff) -->
+  <div class="modal-backdrop staff-backdrop" id="soloAskModal" role="dialog" aria-modal="true" aria-labelledby="soloAskGreeting">
+    <div class="staff-card" role="document">
+      <div class="staff-head">
+        <div class="staff-place" id="soloAskKicker"></div>
+        <button type="button" class="staff-x" id="soloAskCloseX" aria-label="Close">✕</button>
+      </div>
+      <div class="staff-body solo-ask-body">
+        <div class="staff-greeting solo-ask-kr" id="soloAskGreeting">안녕하세요, 한 명인데 괜찮을까요? 🙏</div>
+        <div class="staff-greeting-sub" id="soloAskSubEn">Hi, is a table for one person okay?</div>
+        <div class="staff-greeting-sub" id="soloAskSubJa" lang="ja">こんにちは、1名ですが大丈夫ですか？</div>
+      </div>
+      <div class="staff-foot">
+        <button type="button" class="staff-btn primary" id="soloAskClose">
+          <span>닫기</span><span class="staff-btn-sub" id="soloAskCloseSub"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Request more areas Sheet -->
   <div class="modal-backdrop" id="expandModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle">
     <div class="req-sheet" role="document">
@@ -1709,6 +1830,12 @@
         },
         count: (n) => `${n} places`,
         hint: "Tap a place for menu & map",
+        soloFilter: "Solo-friendly",
+        soloBadge: "Solo OK",
+        soloNote: "Most Korean restaurants are fine for solo diners too — just avoid peak hours (12:00–13:00, 18:30–20:00).",
+        soloAskBtn: 'Show staff: "Table for 1?"',
+        soloAskKicker: "SOLO · ASK AT THE DOOR",
+        soloAskClose: "Close",
         why: "Why Locals Love It",
         must: "Must-Order",
         menu: "Menu & Prices (KRW)",
@@ -1829,6 +1956,12 @@
         },
         count: (n) => `${n}軒`,
         hint: "タップで詳細・地図を表示",
+        soloFilter: "お一人様OK",
+        soloBadge: "お一人様OK",
+        soloNote: "韓国のほとんどのお店は、混み合う時間帯（12:00〜13:00、18:30〜20:00頃）を避ければ、お一人様でも気軽に食事できます。",
+        soloAskBtn: "店員に見せる「1名でも大丈夫？」",
+        soloAskKicker: "お一人様 · 店員さんに見せる",
+        soloAskClose: "閉じる",
         why: "韓国ローカル評価",
         must: "看板メニュー",
         menu: "メニュー表 (目安・ウォン)",
@@ -1908,6 +2041,7 @@
     const PLACES = [
       {
         id: "wooraeok",
+        soloOk: true,
         area: "euljiro",
         stations: ["euljiro4"],
         stationLabel: { en: "Euljiro 4-ga", ja: "乙支路4街駅" },
@@ -1936,6 +2070,7 @@
       },
       {
         id: "yongsam-euljiro",
+        soloOk: false,
         area: "euljiro",
         stations: ["euljiro3", "euljiro4"],
         stationLabel: { en: "Euljiro 3-ga", ja: "乙支路3街駅" },
@@ -1964,6 +2099,7 @@
       },
       {
         id: "myeongdong-kyoza",
+        soloOk: true,
         area: "myeongdong",
         stations: ["myeongdong"],
         stationLabel: { en: "Myeongdong", ja: "明洞駅" },
@@ -1993,6 +2129,7 @@
       },
       {
         id: "yeji-sikdang",
+        soloOk: true,
         area: "myeongdong",
         stations: ["euljiro1", "myeongdong"],
         stationLabel: { en: "Euljiro 1-ga", ja: "乙支路入口駅" },
@@ -2021,6 +2158,7 @@
       },
       {
         id: "geoje-namdaemun",
+        soloOk: true,
         area: "namdaemun",
         stations: ["hoehyeon"],
         stationLabel: { en: "Hoehyeon", ja: "会賢駅" },
@@ -2049,6 +2187,7 @@
       },
       {
         id: "ujeong-namdaemun",
+        soloOk: true,
         area: "namdaemun",
         stations: ["hoehyeon"],
         stationLabel: { en: "Hoehyeon", ja: "会賢駅" },
@@ -2078,6 +2217,7 @@
       },
       {
         id: "yeonhaejang-sindang",
+        soloOk: false,
         area: "sindang",
         stations: ["sindang"],
         stationLabel: { en: "Sindang", ja: "新堂駅" },
@@ -2106,6 +2246,7 @@
       },
       {
         id: "badayakbang-sindang",
+        soloOk: false,
         area: "sindang",
         stations: ["sindang"],
         stationLabel: { en: "Sindang", ja: "新堂駅" },
@@ -2134,6 +2275,7 @@
       },
       {
         "id": "mugyodong-bukeo",
+        soloOk: true,
         "area": "cityhall",
         "stations": [
           "cityhall",
@@ -2207,6 +2349,7 @@
       },
       {
         "id": "miseongok",
+        soloOk: true,
         "area": "myeongdong",
         "stations": [
           "myeongdong"
@@ -2294,6 +2437,7 @@
       },
       {
         "id": "bakssi-hwaro",
+        soloOk: false,
         "area": "cityhall",
         "stations": [
           "cityhall",
@@ -2383,6 +2527,7 @@
       },
       {
         "id": "jeonju-yu-halmeoni",
+        soloOk: true,
         "area": "cityhall",
         "stations": [
           "cityhall",
@@ -2474,6 +2619,7 @@
       },
       {
         "id": "ojang-galbi",
+        soloOk: false,
         "area": "chungmuro",
         "stations": [
           "euljiro4",
@@ -2563,6 +2709,7 @@
       },
       {
         "id": "sarangbang-kalguksu",
+        soloOk: true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -2646,6 +2793,7 @@
       },
       {
         "id": "jikhwa-jangin",
+        soloOk: false,
         "area": "sindang",
         "stations": [
           "sindang"
@@ -2728,6 +2876,7 @@
       },
       {
         "id": "yeongnam-sundae",
+        soloOk: true,
         "area": "sindang",
         "stations": [
           "yaksu",
@@ -2801,6 +2950,7 @@
       },
       {
         "id": "huihui-katsu",
+        soloOk: true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -2890,6 +3040,7 @@
       },
       {
         "id": "yeongdeok-mulhoe",
+        soloOk: true,
         "area": "seoulstation",
         "stations": [
           "seoulstation"
@@ -2979,6 +3130,7 @@
       },
       {
         "id": "bonga-dakhanmari",
+        soloOk: false,
         "area": "euljiro",
         "stations": [
           "euljiro3",
@@ -3069,6 +3221,7 @@
       },
       {
         "id": "dongdae-dakhanmari",
+        soloOk: false,
         "area": "chungmuro",
         "stations": [
           "chungmuro",
@@ -3159,6 +3312,7 @@
       },
       {
         "id": "kamegol-mandu",
+        soloOk: true,
         "area": "namdaemun",
         "stations": [
           "hoehyeon"
@@ -3246,6 +3400,7 @@
       },
       {
         "id": "namhae-kalguksu",
+        soloOk: true,
         "area": "namdaemun",
         "stations": [
           "hoehyeon"
@@ -3333,6 +3488,7 @@
 ,
       {
         "id": "jangchung-jokbal",
+        soloOk: false,
         "area": "jangchung",
         "stations": [
           "dongdaeipgu"
@@ -3421,6 +3577,7 @@
       },
       {
         "id": "geumdwaeji",
+        soloOk: false,
         "area": "sindang",
         "stations": [
           "yaksu"
@@ -3509,6 +3666,7 @@
       },
       {
         "id": "baeksong",
+        soloOk: false,
         "area": "sindang",
         "stations": [
           "sindang"
@@ -3597,6 +3755,7 @@
       },
       {
         "id": "chungmuro-hanyangjip",
+        soloOk: true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -3687,6 +3846,7 @@
       },
       {
         "id": "onsuban",
+        soloOk: true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -3777,6 +3937,7 @@
       },
       {
         "id": "yaksu-dakgalbi",
+        soloOk: false,
         "area": "sindang",
         "stations": [
           "yaksu"
@@ -3865,6 +4026,7 @@
       },
       {
         "id": "tosokchon",
+        soloOk: true,
         "area": "seochon",
         "stations": [
           "gyeongbokgung"
@@ -3955,6 +4117,7 @@
       },
       {
         "id": "seochon-sikdang",
+        soloOk: true,
         "area": "seochon",
         "stations": [
           "gyeongbokgung"
@@ -4045,6 +4208,7 @@
       },
       {
         "id": "mijin",
+        soloOk: true,
         "area": "jongno",
         "stations": [
           "gwanghwamun"
@@ -4134,6 +4298,7 @@
       },
       {
         "id": "eulji-myeonok",
+        soloOk: true,
         "area": "jongno",
         "stations": [
           "jongno3"
@@ -4223,6 +4388,7 @@
       },
       {
         "id": "gyelim",
+        soloOk: false,
         "area": "jongno",
         "stations": [
           "jongno3"
@@ -4312,6 +4478,7 @@
       },
       {
         "id": "ttukbaegi-jip",
+        soloOk: true,
         "area": "jongno",
         "stations": [
           "jonggak"
@@ -4397,6 +4564,7 @@
       },
       {
         "id": "damssot",
+        soloOk: true,
         "area": "jongno",
         "stations": [
           "jongno3"
@@ -4486,6 +4654,7 @@
       },
       {
         "id": "buchon-yukhoe",
+        soloOk: true,
         "area": "jongno",
         "stations": [
           "jongno5"
@@ -4575,6 +4744,7 @@
       },
       {
         "id": "jinokhwa",
+        soloOk: false,
         "area": "dongdaemun",
         "stations": [
           "dongdaemun"
@@ -4664,6 +4834,7 @@
       },
       {
         "id": "daeseongjip",
+        soloOk: true,
         "area": "dongdaemun",
         "stations": [
           "sinseol"
@@ -4754,6 +4925,7 @@
       },
       {
         "id": "yukjeon",
+        soloOk: true,
         "area": "dongdaemun",
         "stations": [
           "sinseol"
@@ -4843,6 +5015,7 @@
       },
       {
         "id": "hyeseong",
+        soloOk: true,
         "area": "dongdaemun",
         "stations": [
           "cheongnyangni"
@@ -4914,6 +5087,7 @@
       },
       {
         "id": "jeongdeunjip",
+        soloOk: false,
         "area": "yongsan",
         "stations": [
           "itaewon"
@@ -4996,6 +5170,7 @@
       },
       {
         "id": "petra",
+        soloOk: true,
         "area": "yongsan",
         "stations": [
           "noksapyeong"
@@ -5085,6 +5260,7 @@
       },
       {
         "id": "locos",
+        soloOk: false,
         "area": "yongsan",
         "stations": [
           "noksapyeong"
@@ -5173,6 +5349,7 @@
       },
       {
         "id": "hannam-bukeotguk",
+        soloOk: true,
         "area": "yongsan",
         "stations": [
           "hannam"
@@ -5268,6 +5445,7 @@
     let currentStation = sessionStorage.getItem("chop_station") || "all";
     let currentCat = sessionStorage.getItem("chop_cat") || "all";
     let onlySaved = false;
+    let soloOnly = false;
     let searchQuery = "";
     let currentPlace = null;
     let orderState = { placeId: null, qty: {}, opts: [] };
@@ -5499,11 +5677,15 @@
       const editorPill = place.editor
         ? `<span class="plat-pill verified-pill">✓ ${place.editor[currentLang]}</span>`
         : "";
+      const soloPill = place.soloOk
+        ? `<span class="plat-pill solo-pill">${t.soloBadge}</span>`
+        : "";
       document.getElementById("sheetBadges").innerHTML = `
         ${scorePill}
         <span class="plat-pill">${t.areas[place.area]} · ${place.stationLabel[currentLang]}</span>
         <span class="plat-pill">${place.access[currentLang]}</span>
         ${editorPill}
+        ${soloPill}
       `;
       document.getElementById("lblWhy").textContent = t.why;
       document.getElementById("sheetWhy").textContent = place.why[currentLang];
@@ -5563,6 +5745,23 @@
       savedBtn.textContent = `♥ ${savedTotal}`;
       savedBtn.classList.toggle("active", onlySaved);
 
+      const soloBtn = document.getElementById("soloBtn");
+      if (soloBtn) {
+        soloBtn.textContent = t.soloFilter;
+        soloBtn.classList.toggle("active", soloOnly);
+        soloBtn.setAttribute("aria-pressed", soloOnly ? "true" : "false");
+      }
+      const soloBanner = document.getElementById("soloBanner");
+      if (soloBanner) soloBanner.classList.toggle("show", soloOnly);
+      const soloNoteEl = document.getElementById("soloNote");
+      if (soloNoteEl) soloNoteEl.textContent = t.soloNote;
+      const soloAskBtn = document.getElementById("soloAskBtn");
+      if (soloAskBtn) soloAskBtn.textContent = t.soloAskBtn;
+      const soloAskKicker = document.getElementById("soloAskKicker");
+      if (soloAskKicker) soloAskKicker.textContent = t.soloAskKicker;
+      const soloAskCloseSub = document.getElementById("soloAskCloseSub");
+      if (soloAskCloseSub) soloAskCloseSub.textContent = t.soloAskClose;
+
       const catStrip = document.getElementById("catStrip");
       catStrip.innerHTML = "";
       Object.entries(t.cats).forEach(([k, label]) => {
@@ -5580,6 +5779,7 @@
 
       const filtered = PLACES.filter((p) => {
         if (onlySaved && !isSaved(p.id)) return false;
+        if (soloOnly && !p.soloOk) return false;
         if (currentArea !== "all" && p.area !== currentArea) return false;
         if (currentStation !== "all" && !p.stations.includes(currentStation)) return false;
         if (currentCat !== "all" && !p.tags.includes(currentCat)) return false;
@@ -5616,7 +5816,7 @@
           <div class="card-info">
             <div class="card-kicker">
               <span>${t.areas[p.area]} · ${p.stationLabel[currentLang]}</span>
-              <span>${p.price}</span>
+              <span class="card-kicker-meta">${p.soloOk ? `<span class="solo-badge">${t.soloBadge}</span>` : ""}<span>${p.price}</span></span>
             </div>
             <h2 class="place-name">${p.name[currentLang]}</h2>
             <p class="place-hook">${p.hook[currentLang]}</p>
@@ -5803,6 +6003,30 @@
     document.getElementById("areaSelect").onchange = (e) => { currentArea = e.target.value; sessionStorage.setItem("chop_area", currentArea); render(); };
     document.getElementById("stationSelect").onchange = (e) => { currentStation = e.target.value; sessionStorage.setItem("chop_station", currentStation); render(); };
     document.getElementById("savedBtn").onclick = () => { onlySaved = !onlySaved; render(); };
+    document.getElementById("soloBtn").onclick = () => {
+      soloOnly = !soloOnly;
+      render();
+      try {
+        if (typeof gtag === "function") gtag("event", "solo_filter_toggle", { enabled: soloOnly, lang: currentLang });
+      } catch (err) {}
+    };
+    function openSoloAsk() {
+      document.getElementById("soloAskModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      try {
+        if (typeof gtag === "function") gtag("event", "solo_ask_open", { lang: currentLang });
+      } catch (err) {}
+    }
+    function closeSoloAsk() {
+      document.getElementById("soloAskModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("soloAskBtn").onclick = openSoloAsk;
+    document.getElementById("soloAskClose").onclick = closeSoloAsk;
+    document.getElementById("soloAskCloseX").onclick = closeSoloAsk;
+    document.getElementById("soloAskModal").onclick = (e) => {
+      if (e.target.id === "soloAskModal") closeSoloAsk();
+    };
     document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; render(); });
 
     document.getElementById("expandLink").onclick = openRequestSheet;
@@ -5817,6 +6041,7 @@
     };
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (document.getElementById("soloAskModal").classList.contains("open")) { closeSoloAsk(); return; }
         if (document.getElementById("staffModal").classList.contains("open")) { closeStaffCard(); return; }
         if (document.getElementById("expandModal").classList.contains("open")) closeRequestSheet();
         if (document.getElementById("detailModal").classList.contains("open")) document.getElementById("detailModal").classList.remove("open");
