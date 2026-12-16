@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gripsida-lab.github.io/Chopseoul/sitemap.xml

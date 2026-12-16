@@ -1344,6 +1344,123 @@
       font-weight: 500;
       opacity: 0.7;
     }
+
+    /* Saved list + share link */
+    .select-row { grid-template-columns: 1fr 1fr; }
+
+    .saved-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .saved-row .saved-toggle {
+      flex: 1;
+      text-align: center;
+    }
+
+    .share-btn {
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .share-btn:disabled { opacity: 0.35; cursor: default; }
+
+    .share-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .share-panel.open { display: flex; }
+    .share-panel-label { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+    .share-panel-row { display: flex; gap: 6px; }
+
+    .share-url {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .share-copy {
+      border: 1px solid var(--border);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .share-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .share-banner.show { display: flex; }
+    .share-banner-text { display: flex; flex-direction: column; gap: 2px; }
+    .share-banner-title { font-size: 12px; font-weight: 700; }
+    .share-banner-sub { font-size: 11px; color: var(--ink-muted); }
+    .share-banner-actions { display: flex; gap: 6px; }
+
+    .share-banner-btn {
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .share-banner-btn.primary { background: var(--accent); color: #FFFFFF; }
+
+    .card.is-shared .photo-wrap { box-shadow: 0 0 0 2px var(--accent); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(8px);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -1369,7 +1486,17 @@
       <div class="select-row">
         <select class="select-box" id="areaSelect" aria-label="Area"></select>
         <select class="select-box" id="stationSelect" aria-label="Subway Station"></select>
-        <button type="button" class="saved-toggle" id="savedBtn">♥</button>
+      </div>
+      <div class="saved-row">
+        <button type="button" class="saved-toggle" id="savedBtn" aria-pressed="false">♥ Saved (0)</button>
+        <button type="button" class="share-btn" id="shareBtn">Share my list</button>
+      </div>
+      <div class="share-panel" id="sharePanel">
+        <div class="share-panel-label" id="sharePanelLabel"></div>
+        <div class="share-panel-row">
+          <input class="share-url" id="shareUrl" type="text" readonly aria-label="Share link" />
+          <button type="button" class="share-copy" id="shareCopyBtn"></button>
+        </div>
       </div>
       <div class="cat-strip" id="catStrip"></div>
       <div class="solo-row">
@@ -1380,6 +1507,17 @@
         </div>
       </div>
     </section>
+
+    <div class="share-banner" id="shareBanner">
+      <div class="share-banner-text">
+        <span class="share-banner-title" id="shareBannerTitle"></span>
+        <span class="share-banner-sub" id="shareBannerSub"></span>
+      </div>
+      <div class="share-banner-actions">
+        <button type="button" class="share-banner-btn primary" id="shareSaveAll"></button>
+        <button type="button" class="share-banner-btn" id="shareShowAll"></button>
+      </div>
+    </div>
 
     <div class="meta-bar">
       <span id="countLabel"></span>
@@ -1393,6 +1531,8 @@
       <button type="button" class="prompt-link" id="expandLink"></button>
     </footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Detail Sheet -->
   <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
@@ -1830,6 +1970,18 @@
         },
         count: (n) => `${n} places`,
         hint: "Tap a place for menu & map",
+        savedFilter: (n) => `♥ Saved (${n})`,
+        shareCta: "Share my list",
+        sharePanelLabel: (n) => `Link to your ${n} saved spots \u2014 whoever opens it sees just these.`,
+        shareCopy: "Copy",
+        shareCopied: "Share link copied",
+        shareCopyFail: "Long-press the link to copy it",
+        shareEmpty: "Tap \u2661 on a spot to start your list.",
+        shareBannerTitle: (n) => `Shared list \u00b7 ${n} spots`,
+        shareBannerSub: "A friend sent you these picks.",
+        shareSaveAll: "Save all to mine",
+        shareShowAll: "Show all 44",
+        shareSavedAll: "Saved to your list",
         soloFilter: "Solo-friendly",
         soloBadge: "Solo OK",
         soloNote: "Most Korean restaurants are fine for solo diners too — just avoid peak hours (12:00–13:00, 18:30–20:00).",
@@ -1956,6 +2108,18 @@
         },
         count: (n) => `${n}軒`,
         hint: "タップで詳細・地図を表示",
+        savedFilter: (n) => `♥ 保存 (${n})`,
+        shareCta: "リストを共有",
+        sharePanelLabel: (n) => `保存した${n}店のリンクです。開いた人にはこのお店だけが表示されます。`,
+        shareCopy: "コピー",
+        shareCopied: "共有リンクをコピーしました",
+        shareCopyFail: "リンクを長押ししてコピーしてください",
+        shareEmpty: "まずお店の♡をタップしてリストを作りましょう。",
+        shareBannerTitle: (n) => `共有リスト \u00b7 ${n}店`,
+        shareBannerSub: "友達から届いたお店だけを表示しています。",
+        shareSaveAll: "自分のリストに保存",
+        shareShowAll: "すべて表示",
+        shareSavedAll: "自分のリストに保存しました",
         soloFilter: "お一人様OK",
         soloBadge: "お一人様OK",
         soloNote: "韓国のほとんどのお店は、混み合う時間帯（12:00〜13:00、18:30〜20:00頃）を避ければ、お一人様でも気軽に食事できます。",
@@ -5446,17 +5610,127 @@
     let currentStation = sessionStorage.getItem("chop_station") || "all";
     let currentCat = sessionStorage.getItem("chop_cat") || "all";
     let onlySaved = false;
+    let sharedIds = readSharedIds();
+    let sharedMode = sharedIds.length > 0;
     let soloOnly = false;
     let searchQuery = "";
     let currentPlace = null;
     let orderState = { placeId: null, qty: {}, opts: [] };
     let staffMode = "menu";
 
-    function isSaved(id) { return localStorage.getItem("chop_fav_" + id) === "1"; }
+    /* ---- Saved list + share link ---- */
+    const SAVED_PREFIX = "chop_fav_";
+    const LEGACY_PREFIX = "";
+    const SHARE_BASE = "https://gripsida-lab.github.io/Chopseoul/";
+
+    function track(name, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", name, params || {});
+      } catch (err) {}
+    }
+
+    function isSaved(id) {
+      if (localStorage.getItem(SAVED_PREFIX + id) === "1") return true;
+      return !!LEGACY_PREFIX && localStorage.getItem(LEGACY_PREFIX + id) === "1";
+    }
     function toggleSave(id, ev) {
       if (ev) ev.stopPropagation();
-      if (isSaved(id)) localStorage.removeItem("chop_fav_" + id);
-      else localStorage.setItem("chop_fav_" + id, "1");
+      if (isSaved(id)) {
+        localStorage.removeItem(SAVED_PREFIX + id);
+        if (LEGACY_PREFIX) localStorage.removeItem(LEGACY_PREFIX + id);
+      } else {
+        localStorage.setItem(SAVED_PREFIX + id, "1");
+      }
+      render();
+      track("saved_toggle", { place_id: id, saved: isSaved(id), count: savedIds().length, lang: currentLang });
+    }
+    function savedIds() {
+      return PLACES.filter((p) => isSaved(p.id)).map((p) => p.id);
+    }
+    function readSharedIds() {
+      let raw = "";
+      try {
+        raw = new URLSearchParams(window.location.search).get("saved") || "";
+      } catch (err) { raw = ""; }
+      const ids = raw.split(",").map((s) => s.trim()).filter((s) => !!s && PLACES.some((p) => p.id === s));
+      return ids.filter((id, i) => ids.indexOf(id) === i);
+    }
+    function shareUrl() {
+      const ids = savedIds();
+      if (!ids.length) return "";
+      return `${SHARE_BASE}?saved=${ids.join(",")}`;
+    }
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+    function copyToClipboard(text) {
+      const input = document.getElementById("shareUrl");
+      const onOk = () => {
+        showToast(UI[currentLang].shareCopied);
+        track("saved_share_copy", { count: savedIds().length, lang: currentLang });
+      };
+      const onFail = () => {
+        try { input.focus(); input.select(); } catch (err) {}
+        showToast(UI[currentLang].shareCopyFail);
+      };
+      const legacyCopy = () => {
+        try {
+          input.focus();
+          input.select();
+          const ok = document.execCommand && document.execCommand("copy");
+          if (ok) onOk(); else onFail();
+        } catch (err) { onFail(); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onOk, legacyCopy);
+          return;
+        }
+      } catch (err) {}
+      legacyCopy();
+    }
+    function toggleSharePanel() {
+      const panel = document.getElementById("sharePanel");
+      const t = UI[currentLang];
+      const ids = savedIds();
+      if (panel.classList.contains("open")) {
+        panel.classList.remove("open");
+        return;
+      }
+      if (!ids.length) {
+        showToast(t.shareEmpty);
+        return;
+      }
+      const url = shareUrl();
+      document.getElementById("sharePanelLabel").textContent = t.sharePanelLabel(ids.length);
+      document.getElementById("shareCopyBtn").textContent = t.shareCopy;
+      document.getElementById("shareUrl").value = url;
+      panel.classList.add("open");
+      copyToClipboard(url);
+    }
+    function clearSharedParam() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("saved");
+        history.replaceState(null, "", url.toString());
+      } catch (err) {}
+    }
+    function saveAllShared() {
+      sharedIds.forEach((id) => localStorage.setItem(SAVED_PREFIX + id, "1"));
+      showToast(UI[currentLang].shareSavedAll);
+      track("saved_share_save_all", { count: sharedIds.length, lang: currentLang });
+      render();
+    }
+    function showAllPlaces() {
+      sharedMode = false;
+      clearSharedParam();
+      track("saved_share_show_all", { count: sharedIds.length, lang: currentLang });
       render();
     }
 
@@ -5743,8 +6017,35 @@
 
       const savedTotal = PLACES.filter((p) => isSaved(p.id)).length;
       const savedBtn = document.getElementById("savedBtn");
-      savedBtn.textContent = `♥ ${savedTotal}`;
+      savedBtn.textContent = t.savedFilter(savedTotal);
       savedBtn.classList.toggle("active", onlySaved);
+      savedBtn.setAttribute("aria-pressed", onlySaved ? "true" : "false");
+
+      const shareBtn = document.getElementById("shareBtn");
+      if (shareBtn) {
+        shareBtn.textContent = t.shareCta;
+        shareBtn.disabled = savedTotal === 0;
+      }
+      const sharePanel = document.getElementById("sharePanel");
+      if (sharePanel && sharePanel.classList.contains("open")) {
+        if (savedTotal === 0) sharePanel.classList.remove("open");
+        else {
+          document.getElementById("sharePanelLabel").textContent = t.sharePanelLabel(savedTotal);
+          document.getElementById("shareUrl").value = shareUrl();
+          document.getElementById("shareCopyBtn").textContent = t.shareCopy;
+        }
+      }
+      const shareBanner = document.getElementById("shareBanner");
+      if (shareBanner) {
+        const shareOn = sharedMode && sharedIds.length > 0;
+        shareBanner.classList.toggle("show", shareOn);
+        if (shareOn) {
+          document.getElementById("shareBannerTitle").textContent = t.shareBannerTitle(sharedIds.length);
+          document.getElementById("shareBannerSub").textContent = t.shareBannerSub;
+          document.getElementById("shareSaveAll").textContent = t.shareSaveAll;
+          document.getElementById("shareShowAll").textContent = t.shareShowAll;
+        }
+      }
 
       const soloBtn = document.getElementById("soloBtn");
       if (soloBtn) {
@@ -5779,6 +6080,7 @@
       });
 
       const filtered = PLACES.filter((p) => {
+        if (sharedMode && sharedIds.length && sharedIds.indexOf(p.id) === -1) return false;
         if (onlySaved && !isSaved(p.id)) return false;
         if (soloOnly && !p.soloOk) return false;
         if (currentArea !== "all" && p.area !== currentArea) return false;
@@ -5803,7 +6105,7 @@
 
       filtered.forEach((p) => {
         const card = document.createElement("article");
-        card.className = "card";
+        card.className = "card" + (sharedMode && sharedIds.indexOf(p.id) >= 0 ? " is-shared" : "");
         const saved = isSaved(p.id);
         card.innerHTML = `
           <div class="photo-wrap">
@@ -6003,7 +6305,22 @@
     document.getElementById("btn-ja").onclick = () => setLang("ja");
     document.getElementById("areaSelect").onchange = (e) => { currentArea = e.target.value; sessionStorage.setItem("chop_area", currentArea); render(); };
     document.getElementById("stationSelect").onchange = (e) => { currentStation = e.target.value; sessionStorage.setItem("chop_station", currentStation); render(); };
-    document.getElementById("savedBtn").onclick = () => { onlySaved = !onlySaved; render(); };
+    document.getElementById("savedBtn").onclick = () => {
+      onlySaved = !onlySaved;
+      if (onlySaved && sharedMode) {
+        sharedMode = false;
+        clearSharedParam();
+      }
+      render();
+      track("saved_filter_toggle", { enabled: onlySaved, lang: currentLang, count: savedIds().length });
+    };
+    document.getElementById("shareBtn").onclick = toggleSharePanel;
+    document.getElementById("shareCopyBtn").onclick = () => {
+      const url = document.getElementById("shareUrl").value;
+      if (url) copyToClipboard(url);
+    };
+    document.getElementById("shareSaveAll").onclick = saveAllShared;
+    document.getElementById("shareShowAll").onclick = showAllPlaces;
     document.getElementById("soloBtn").onclick = () => {
       soloOnly = !soloOnly;
       render();
