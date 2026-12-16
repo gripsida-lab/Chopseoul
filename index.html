@@ -9,6 +9,8 @@
   <meta name="description" content="44 local-loved spots across Jung-gu, Jongno, Dongdaemun &amp; Yongsan — KakaoMap and Google ratings, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <link rel="canonical" href="https://gripsida-lab.github.io/Chopseoul/" />
   <meta name="theme-color" content="#E03C1F" />
+  <link rel="icon" href="favicon.png" sizes="64x64" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <!-- Web fonts (the app provides these by name; on the web they load from Google Fonts and fall back to system sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,16 +21,17 @@
   <meta property="og:description" content="44 local-loved spots across Jung-gu, Jongno, Dongdaemun &amp; Yongsan — KakaoMap and Google ratings, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gripsida-lab.github.io/Chopseoul/" />
-  <meta property="og:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
-  <meta property="og:image:width" content="800" />
-  <meta property="og:image:height" content="450" />
-  <meta property="og:image:alt" content="Chop — Seoul local food guide" />
+  <meta property="og:image" content="https://gripsida-lab.github.io/Chopseoul/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Chop — Seoul local food guide, cat in a ramen bowl" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Chop — Seoul Local Food Guide (44 spots)" />
   <meta name="twitter:description" content="44 local-loved spots across Jung-gu, Jongno, Dongdaemun &amp; Yongsan — KakaoMap and Google ratings, plus EN/JP menus, Korean review summaries, and one-tap map links." />
-  <meta name="twitter:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
+  <meta name="twitter:image" content="https://gripsida-lab.github.io/Chopseoul/og.png" />
+  <meta name="twitter:image:alt" content="Chop — Seoul local food guide, cat in a ramen bowl" />
 
   <!-- Google Analytics 4 (web only: the mini-app blocks outside scripts, so this is inert there) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JBK0YCM78V"></script>
@@ -104,6 +107,16 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: block;
+      flex: none;
+      align-self: center;
+      box-shadow: 0 0 0 1px var(--border);
     }
 
     .brand-title {
@@ -1244,6 +1257,7 @@
     <header class="header">
       <div>
         <div class="brand-row">
+          <img class="brand-logo" src="logo.png" alt="Chop" width="46" height="46" />
           <h1 class="brand-title">CHOP</h1>
           <span class="brand-city">SEOUL · 44 SPOTS</span>
         </div>

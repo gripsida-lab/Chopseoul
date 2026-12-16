@@ -73,5 +73,7 @@ Features: EN/日本語 toggle, synonym search (English, Japanese, Korean, romani
 subway-station filters, favourites, per-place Korean menu with prices, a Korean phrase to show
 staff, and one-tap Google / Kakao / Naver map links.
 
-Static site, no build step. `index.html` plus `photos/`.
+Static site, no build step. `index.html` plus `photos/` and the brand set:
+`logo.png` (1024² character logo, also the header mark), `favicon.png` (64²),
+`apple-touch-icon.png` (180²) and `og.png` (1200×630 link preview).
 Analytics: GA4 `G-JBK0YCM78V` with `place_view`, `map_click` and `language_switch` events.
