@@ -796,6 +796,447 @@
       font-size: 14px;
       grid-column: 1 / -1;
     }
+
+    /* ---- Menu picker (order quantities) ---- */
+    .menu-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-info { flex: 1; min-width: 0; }
+    .menu-name { font-weight: 600; line-height: 1.3; }
+    .menu-kr { font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+
+    .menu-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .menu-price {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .qty-btn.plus {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .qty-btn.minus { border-color: var(--accent); color: var(--accent); }
+    .qty-btn:active { transform: scale(0.93); }
+
+    .qty-num {
+      min-width: 20px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .classic-order-btn {
+      margin-top: 10px;
+      width: 100%;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .classic-order-btn:active { background: var(--surface); }
+
+    /* Sticky selection bar inside the detail sheet */
+    .detail-sheet.has-order { padding-bottom: 0; }
+
+    .order-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .order-bar[hidden] { display: none; }
+    .order-bar-info { min-width: 0; }
+
+    .order-bar-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .order-bar-total {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .order-bar-cta {
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .order-bar-cta:active { transform: scale(0.98); }
+
+    @media (prefers-color-scheme: dark) {
+      .order-bar-cta { color: #141413; }
+    }
+
+    /* ---- Staff order card (high-contrast Korean, shown to staff) ---- */
+    .staff-backdrop {
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .staff-card {
+      --s-bg: #FFFDF8;
+      --s-ink: #141413;
+      --s-muted: #6B6A64;
+      --s-line: #E7E3DA;
+      --s-accent: #D6351A;
+      background: var(--s-bg);
+      color: var(--s-ink);
+      color-scheme: light;
+      width: 100%;
+      max-width: 560px;
+      max-height: 94vh;
+      max-height: 94dvh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (min-width: 680px) {
+      .staff-card { border-radius: 20px; max-height: 90vh; max-height: 90dvh; }
+    }
+
+    .staff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px 0;
+    }
+
+    .staff-place {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--s-muted);
+    }
+
+    .staff-x {
+      border: none;
+      background: transparent;
+      color: var(--s-muted);
+      font-size: 18px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .staff-body {
+      padding: 8px 20px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .staff-greeting {
+      font-size: clamp(22px, 5.8vw, 28px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+
+    .staff-greeting-sub {
+      font-size: 13px;
+      color: var(--s-muted);
+      margin-top: -8px;
+      line-height: 1.4;
+    }
+
+    .staff-items {
+      display: flex;
+      flex-direction: column;
+      border-top: 2px solid var(--s-ink);
+    }
+
+    .staff-items[hidden] { display: none; }
+
+    .staff-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--s-line);
+    }
+
+    .staff-item-main {
+      font-size: clamp(22px, 5.6vw, 28px);
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .staff-item-qty {
+      color: var(--s-accent);
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+
+    .staff-item-sub {
+      font-size: 12px;
+      color: var(--s-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .staff-item-amt {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-top: 7px;
+    }
+
+    .staff-classic {
+      padding: 12px 0;
+      border-top: 2px solid var(--s-ink);
+      border-bottom: 1px solid var(--s-line);
+    }
+
+    .staff-classic[hidden] { display: none; }
+
+    .staff-classic-kr {
+      font-size: clamp(22px, 5.6vw, 28px);
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .staff-classic-sub {
+      font-size: 12px;
+      color: var(--s-muted);
+      margin-top: 5px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .staff-requests {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .staff-requests[hidden] { display: none; }
+
+    .staff-req-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--s-accent);
+      text-transform: uppercase;
+    }
+
+    .staff-req-line {
+      font-size: clamp(19px, 4.8vw, 23px);
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .staff-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 2px solid var(--s-ink);
+    }
+
+    .staff-total[hidden] { display: none; }
+
+    .staff-total-label {
+      font-size: 16px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+
+    .staff-total-amt {
+      font-family: var(--display);
+      font-size: clamp(30px, 7.4vw, 38px);
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .staff-note {
+      font-size: 11px;
+      color: var(--s-muted);
+      margin-top: -8px;
+      line-height: 1.4;
+    }
+
+    .staff-note[hidden] { display: none; }
+
+    .staff-opts {
+      border-top: 1px dashed var(--s-line);
+      padding-top: 12px;
+    }
+
+    .staff-opts-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--s-muted);
+      margin-bottom: 8px;
+    }
+
+    .staff-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .staff-chip {
+      border: 1px solid var(--s-line);
+      background: #FFFFFF;
+      color: var(--s-ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .staff-chip-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--s-muted);
+    }
+
+    .staff-chip.on {
+      border-color: var(--s-accent);
+      background: #FDF0ED;
+    }
+
+    .staff-chip.on .staff-chip-sub { color: var(--s-accent); }
+
+    .staff-foot {
+      display: flex;
+      gap: 8px;
+      padding: 10px 20px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--s-line);
+      background: var(--s-bg);
+      flex-shrink: 0;
+    }
+
+    .staff-btn {
+      flex: 1;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--s-line);
+      background: #FFFFFF;
+      color: var(--s-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      touch-action: manipulation;
+    }
+
+    .staff-btn.primary {
+      background: var(--s-ink);
+      border-color: var(--s-ink);
+      color: var(--s-bg);
+    }
+
+    .staff-btn-sub {
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
   </style>
 </head>
 <body>
@@ -868,6 +1309,7 @@
           <div class="kr-big" id="sheetOrderKr"></div>
           <div class="kr-sub" id="sheetOrderSub"></div>
           <div class="kr-sub" id="sheetLessSpicy" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);"></div>
+          <button type="button" class="classic-order-btn" id="sheetClassicBtn"></button>
         </div>
         <div style="font-size:13px;color:var(--ink-muted);">
           <div id="sheetTip"></div>
@@ -1099,6 +1541,50 @@
           </div>
         </div>
       </div>
+      <div class="order-bar" id="orderBar" hidden>
+        <div class="order-bar-info">
+          <div class="order-bar-count" id="orderBarCount"></div>
+          <div class="order-bar-total" id="orderBarTotal"></div>
+        </div>
+        <button type="button" class="order-bar-cta" id="orderBarCta"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Order Card (large Korean, show the phone to staff) -->
+  <div class="modal-backdrop staff-backdrop" id="staffModal" role="dialog" aria-modal="true" aria-labelledby="staffGreeting">
+    <div class="staff-card" role="document">
+      <div class="staff-head">
+        <div class="staff-place" id="staffPlace"></div>
+        <button type="button" class="staff-x" id="staffCloseX" aria-label="Close">✕</button>
+      </div>
+      <div class="staff-body">
+        <div class="staff-greeting" id="staffGreeting">안녕하세요, 이렇게 주문할게요 🙏</div>
+        <div class="staff-greeting-sub" id="staffGreetingSub"></div>
+        <div class="staff-items" id="staffItems"></div>
+        <div class="staff-classic" id="staffClassic" hidden>
+          <div class="staff-classic-kr" id="staffClassicKr"></div>
+          <div class="staff-classic-sub" id="staffClassicSub"></div>
+        </div>
+        <div class="staff-requests" id="staffRequests" hidden></div>
+        <div class="staff-total" id="staffTotal" hidden>
+          <span class="staff-total-label" id="staffTotalLabel"></span>
+          <span class="staff-total-amt" id="staffTotalAmt"></span>
+        </div>
+        <div class="staff-note" id="staffNote" hidden></div>
+        <div class="staff-opts">
+          <div class="staff-opts-label" id="staffOptsLabel"></div>
+          <div class="staff-chips" id="staffChips"></div>
+        </div>
+      </div>
+      <div class="staff-foot">
+        <button type="button" class="staff-btn" id="staffReset">
+          <span>초기화</span><span class="staff-btn-sub" id="staffResetSub"></span>
+        </button>
+        <button type="button" class="staff-btn primary" id="staffClose">
+          <span>닫기</span><span class="staff-btn-sub" id="staffCloseSub"></span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1221,6 +1707,24 @@
         footer: "Chop · Seoul Local Dining Guide · 44 spots",
         expandCta: "+ Request more areas",
         empty: "No matching spots. Try 'noodle' or 'dumpling'.",
+        staff: {
+          barCount: (n) => `${n} selected`,
+          barCta: "Show order to staff",
+          classicBtn: "Show to staff",
+          inc: "Add one",
+          dec: "Remove one",
+          greetingSub: "Hello, here's what I'd like to order.",
+          estimateNote: "Estimated from listed menu prices — for reference only. Final price may differ.",
+          optionsLabel: "Quick requests · tap to add to the order",
+          options: [
+            { kr: "덜 맵게 해주세요", sub: "Less spicy" },
+            { kr: "포장해 주세요", sub: "To go" }
+          ],
+          requestsLabel: "요청사항",
+          totalLabel: "예상 합계",
+          resetSub: "Reset",
+          closeSub: "Close"
+        },
         req: {
           kicker: "Area request",
           title: "Request more areas",
@@ -1323,6 +1827,24 @@
         footer: "Chop · ソウルローカルグルメ 44店",
         expandCta: "+ エリア追加をリクエスト",
         empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。",
+        staff: {
+          barCount: (n) => `${n}点選択中`,
+          barCta: "店員に見せる",
+          classicBtn: "店員に見せる",
+          inc: "1つ追加",
+          dec: "1つ減らす",
+          greetingSub: "こんにちは、こちらを注文します。",
+          estimateNote: "メニュー表の価格をもとにした目安です（参考価格）。実際の金額と異なる場合があります。",
+          optionsLabel: "リクエスト · タップで注文に追加",
+          options: [
+            { kr: "덜 맵게 해주세요", sub: "辛さ控えめで" },
+            { kr: "포장해 주세요", sub: "お持ち帰りで" }
+          ],
+          requestsLabel: "요청사항",
+          totalLabel: "예상 합계",
+          resetSub: "リセット",
+          closeSub: "閉じる"
+        },
         req: {
           kicker: "エリアリクエスト",
           title: "エリア追加リクエスト",
@@ -4733,6 +5255,9 @@
     let currentCat = sessionStorage.getItem("chop_cat") || "all";
     let onlySaved = false;
     let searchQuery = "";
+    let currentPlace = null;
+    let orderState = { placeId: null, qty: {}, opts: [] };
+    let staffMode = "menu";
 
     function isSaved(id) { return localStorage.getItem("chop_fav_" + id) === "1"; }
     function toggleSave(id, ev) {
@@ -4762,8 +5287,194 @@
       return expandedTerms.some((term) => haystack.includes(term));
     }
 
+    /* ---- Menu picker + staff order card ---- */
+    function priceToNumber(str) {
+      const digits = String(str || "").replace(/[^\d]/g, "");
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function formatKrw(n) {
+      return "₩" + Number(n || 0).toLocaleString("en-US");
+    }
+
+    function trackOrderEvent(name, params) {
+      try {
+        if (typeof gtag === "function") gtag("event", name, params || {});
+      } catch (err) {}
+    }
+
+    function selectedItems() {
+      const out = [];
+      if (!currentPlace) return out;
+      (currentPlace.menu || []).forEach((m, i) => {
+        const q = orderState.qty[i] || 0;
+        if (q > 0) out.push({ menu: m, qty: q, idx: i });
+      });
+      return out;
+    }
+
+    function orderTotals() {
+      let count = 0;
+      let total = 0;
+      selectedItems().forEach((it) => {
+        count += it.qty;
+        total += priceToNumber(it.menu.price) * it.qty;
+      });
+      return { count: count, total: total };
+    }
+
+    function renderMenuList() {
+      if (!currentPlace) return;
+      const t = UI[currentLang].staff;
+      document.getElementById("sheetMenuList").innerHTML = (currentPlace.menu || [])
+        .map((m, i) => {
+          const q = orderState.qty[i] || 0;
+          return `
+          <div class="menu-row${q > 0 ? " selected" : ""}">
+            <div class="menu-info">
+              <div class="menu-name">${m[currentLang]}</div>
+              <div class="menu-kr">${m.kr}</div>
+            </div>
+            <div class="menu-side">
+              <div class="menu-price">${m.price}</div>
+              <div class="qty-ctrl">
+                ${q > 0 ? `<button type="button" class="qty-btn minus" data-idx="${i}" data-act="minus" aria-label="${t.dec}">−</button><span class="qty-num">${q}</span>` : ""}
+                <button type="button" class="qty-btn plus" data-idx="${i}" data-act="plus" aria-label="${t.inc}">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    function updateOrderBar() {
+      const t = UI[currentLang].staff;
+      const totals = orderTotals();
+      const bar = document.getElementById("orderBar");
+      const sheet = document.querySelector(".detail-sheet");
+      if (totals.count > 0) {
+        document.getElementById("orderBarCount").textContent = t.barCount(totals.count);
+        document.getElementById("orderBarTotal").textContent = formatKrw(totals.total);
+        document.getElementById("orderBarCta").textContent = t.barCta;
+        bar.hidden = false;
+        if (sheet) sheet.classList.add("has-order");
+      } else {
+        bar.hidden = true;
+        if (sheet) sheet.classList.remove("has-order");
+      }
+    }
+
+    function renderStaffCard() {
+      if (!currentPlace) return;
+      const place = currentPlace;
+      const t = UI[currentLang].staff;
+      document.getElementById("staffPlace").textContent = place.kr;
+      document.getElementById("staffGreetingSub").textContent = t.greetingSub;
+      document.getElementById("staffCloseX").setAttribute("aria-label", t.closeSub);
+      document.getElementById("staffResetSub").textContent = t.resetSub;
+      document.getElementById("staffCloseSub").textContent = t.closeSub;
+
+      const itemsEl = document.getElementById("staffItems");
+      const classicEl = document.getElementById("staffClassic");
+      const totalEl = document.getElementById("staffTotal");
+      const noteEl = document.getElementById("staffNote");
+
+      if (staffMode === "menu") {
+        const items = selectedItems();
+        itemsEl.innerHTML = items.map((it) => `
+          <div class="staff-item">
+            <div>
+              <div class="staff-item-main">${it.menu.kr} <span class="staff-item-qty">× ${it.qty}</span></div>
+              <div class="staff-item-sub">${it.menu[currentLang]}</div>
+            </div>
+            <div class="staff-item-amt">${formatKrw(priceToNumber(it.menu.price) * it.qty)}</div>
+          </div>
+        `).join("");
+        itemsEl.hidden = false;
+        classicEl.hidden = true;
+        document.getElementById("staffTotalLabel").textContent = t.totalLabel;
+        document.getElementById("staffTotalAmt").textContent = formatKrw(orderTotals().total);
+        totalEl.hidden = false;
+        noteEl.textContent = t.estimateNote;
+        noteEl.hidden = false;
+      } else {
+        itemsEl.innerHTML = "";
+        itemsEl.hidden = true;
+        document.getElementById("staffClassicKr").textContent = place.orderKr;
+        document.getElementById("staffClassicSub").textContent = place.orderSub[currentLang];
+        classicEl.hidden = false;
+        totalEl.hidden = true;
+        noteEl.hidden = true;
+      }
+
+      const reqEl = document.getElementById("staffRequests");
+      const activeOpts = orderState.opts
+        .map((i) => t.options[parseInt(i, 10)])
+        .filter(Boolean);
+      if (activeOpts.length) {
+        reqEl.innerHTML = `<div class="staff-req-label">${t.requestsLabel}</div>` +
+          activeOpts.map((o) => `<div class="staff-req-line">${o.kr}</div>`).join("");
+        reqEl.hidden = false;
+      } else {
+        reqEl.innerHTML = "";
+        reqEl.hidden = true;
+      }
+
+      document.getElementById("staffOptsLabel").textContent = t.optionsLabel;
+      document.getElementById("staffChips").innerHTML = t.options.map((o, i) => {
+        const on = orderState.opts.indexOf(String(i)) >= 0;
+        return `<button type="button" class="staff-chip${on ? " on" : ""}" data-opt="${i}" aria-pressed="${on ? "true" : "false"}">
+          <span class="staff-chip-kr">${o.kr}</span>
+          <span class="staff-chip-sub">${o.sub}</span>
+        </button>`;
+      }).join("");
+    }
+
+    function openStaffCard(mode) {
+      if (!currentPlace) return;
+      if (mode !== "classic") {
+        if (orderTotals().count < 1) return;
+        mode = "menu";
+      }
+      staffMode = mode;
+      renderStaffCard();
+      document.getElementById("staffModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      const totals = orderTotals();
+      trackOrderEvent("order_card_open", {
+        place_id: currentPlace.id,
+        place_name: currentPlace.name[currentLang],
+        lang: currentLang,
+        mode: mode,
+        item_count: mode === "menu" ? totals.count : 0,
+        total_krw: mode === "menu" ? totals.total : 0,
+        items: mode === "menu"
+          ? selectedItems().map((it) => it.menu.kr + " x" + it.qty).join(", ")
+          : currentPlace.kr,
+        options: orderState.opts.map((i) => UI[currentLang].staff.options[parseInt(i, 10)] ? UI[currentLang].staff.options[parseInt(i, 10)].kr : "").join(", ")
+      });
+    }
+
+    function closeStaffCard() {
+      document.getElementById("staffModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function resetOrder() {
+      orderState.qty = {};
+      orderState.opts = [];
+      renderMenuList();
+      updateOrderBar();
+      closeStaffCard();
+    }
+
     function openDetail(place) {
       const t = UI[currentLang];
+      currentPlace = place;
+      if (orderState.placeId !== place.id) {
+        orderState = { placeId: place.id, qty: {}, opts: [] };
+      }
       document.getElementById("sheetImg").src = `./photos/${place.id}.jpg`;
       document.getElementById("sheetImg").alt = place.kr;
       document.getElementById("sheetTitle").textContent = place.name[currentLang];
@@ -4785,20 +5496,13 @@
       document.getElementById("lblMust").textContent = t.must;
       document.getElementById("sheetDish").textContent = place.dish[currentLang];
       document.getElementById("lblMenu").textContent = t.menu;
-      document.getElementById("sheetMenuList").innerHTML = (place.menu || [])
-        .map((m) => `
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);">
-            <div>
-              <div style="font-weight:600;">${m[currentLang]}</div>
-              <div style="font-size:11px;color:var(--ink-muted);">${m.kr}</div>
-            </div>
-            <div style="font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap;">${m.price}</div>
-          </div>
-        `).join("");
+      renderMenuList();
+      updateOrderBar();
       document.getElementById("lblOrder").textContent = t.order;
       document.getElementById("sheetOrderKr").textContent = place.orderKr;
       document.getElementById("sheetOrderSub").textContent = place.orderSub[currentLang];
       document.getElementById("sheetLessSpicy").textContent = t.lessSpicy;
+      document.getElementById("sheetClassicBtn").textContent = t.staff.classicBtn;
       document.getElementById("sheetTip").textContent = `${t.tip}: ${place.tip[currentLang]}`;
       document.getElementById("sheetHours").textContent = `${t.hours}: ${place.hours[currentLang]}`;
       document.getElementById("lblMap").textContent = t.map;
@@ -5099,6 +5803,7 @@
     };
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (document.getElementById("staffModal").classList.contains("open")) { closeStaffCard(); return; }
         if (document.getElementById("expandModal").classList.contains("open")) closeRequestSheet();
         if (document.getElementById("detailModal").classList.contains("open")) document.getElementById("detailModal").classList.remove("open");
       }
@@ -5121,6 +5826,37 @@
     document.getElementById("detailModal").onclick = (e) => {
       if (e.target.id === "detailModal") document.getElementById("detailModal").classList.remove("open");
     };
+
+    document.getElementById("sheetMenuList").addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".qty-btn") : null;
+      if (!btn || !currentPlace) return;
+      const idx = btn.getAttribute("data-idx");
+      const act = btn.getAttribute("data-act");
+      const cur = orderState.qty[idx] || 0;
+      const next = act === "plus" ? Math.min(cur + 1, 20) : Math.max(cur - 1, 0);
+      if (next === 0) delete orderState.qty[idx];
+      else orderState.qty[idx] = next;
+      renderMenuList();
+      updateOrderBar();
+    });
+
+    document.getElementById("orderBarCta").onclick = () => openStaffCard("menu");
+    document.getElementById("sheetClassicBtn").onclick = () => openStaffCard("classic");
+    document.getElementById("staffClose").onclick = closeStaffCard;
+    document.getElementById("staffCloseX").onclick = closeStaffCard;
+    document.getElementById("staffReset").onclick = resetOrder;
+    document.getElementById("staffModal").onclick = (e) => {
+      if (e.target.id === "staffModal") closeStaffCard();
+    };
+    document.getElementById("staffChips").addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".staff-chip") : null;
+      if (!btn) return;
+      const i = String(btn.getAttribute("data-opt"));
+      const pos = orderState.opts.indexOf(i);
+      if (pos >= 0) orderState.opts.splice(pos, 1);
+      else orderState.opts.push(i);
+      renderStaffCard();
+    });
 
     render();
   </script>
