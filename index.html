@@ -6,7 +6,7 @@
   <title>Chop · 중구 로컬 맛집 가이드</title>
 
   <!-- Link previews (X / Threads / messages) -->
-  <meta name="description" content="20 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — 12 of them with a KakaoMap rating of 4.0+, plus EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta name="description" content="22 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — KakaoMap and Google ratings, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <link rel="canonical" href="https://gripsida-lab.github.io/Chopseoul/" />
   <meta name="theme-color" content="#E03C1F" />
 
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   <meta property="og:site_name" content="Chop" />
   <meta property="og:title" content="Chop — Seoul Local Food Guide (Junggu)" />
-  <meta property="og:description" content="20 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — 12 of them with a KakaoMap rating of 4.0+, plus EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta property="og:description" content="22 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — KakaoMap and Google ratings, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gripsida-lab.github.io/Chopseoul/" />
   <meta property="og:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
@@ -27,7 +27,7 @@
   <meta property="og:locale:alternate" content="ko_KR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Chop — Seoul Local Food Guide (Junggu)" />
-  <meta name="twitter:description" content="20 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — 12 of them with a KakaoMap rating of 4.0+, plus EN/JP menus, Korean review summaries, and one-tap map links." />
+  <meta name="twitter:description" content="22 local-loved spots across Myeongdong, Euljiro, Chungmuro, Bukchang-dong, Namdaemun &amp; Sindang — KakaoMap and Google ratings, plus EN/JP menus, Korean review summaries, and one-tap map links." />
   <meta name="twitter:image" content="https://gripsida-lab.github.io/Chopseoul/photos/wooraeok.jpg" />
 
   <!-- Google Analytics 4 (web only: the mini-app blocks outside scripts, so this is inert there) -->
@@ -49,6 +49,8 @@
       --accent: #E03C1F;
       --accent-soft: #FDF0ED;
       --gold: #D97706;
+      --verified: #1B7F3B;
+      --verified-soft: #E9F7EE;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --display: "Barlow Condensed", "Do Hyeon", sans-serif;
       --body: Pretendard, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
@@ -65,6 +67,8 @@
         --accent: #F2573C;
         --accent-soft: rgba(242, 87, 60, 0.16);
         --gold: #F59E0B;
+        --verified: #6EE7A0;
+        --verified-soft: rgba(110, 231, 160, 0.16);
       }
     }
 
@@ -310,6 +314,34 @@
     }
 
     .kakao-pill { background: var(--accent-soft); color: var(--accent); }
+
+    .google-pill { background: var(--surface-alt); color: var(--ink-muted); }
+
+    .verified-pill { background: var(--verified-soft); color: var(--verified); }
+
+    .verified-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(20, 20, 19, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+    }
+
+    .verified-badge::before {
+      content: "✓";
+      color: #8CE99A;
+      font-weight: 700;
+    }
 
     .score-note {
       font-family: var(--mono);
@@ -944,6 +976,16 @@
               <a class="map-link-btn" href="https://place.map.kakao.com/25085251">Kakao</a>
               <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC%20%EB%B3%B8%EC%A0%90">Naver</a>
             </div>
+            <div class="map-links-row map-group" data-id="kamegol-mandu" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=16262243630439324989">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/11486129">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EA%B0%80%EB%A9%94%EA%B3%A8%EC%86%90%EC%99%95%EB%A7%8C%EB%91%90%20%EB%82%A8%EB%8C%80%EB%AC%B8%EB%B3%B8%EC%A0%90">Naver</a>
+            </div>
+            <div class="map-links-row map-group" data-id="namhae-kalguksu" style="display:none;">
+              <a class="map-link-btn primary" href="https://maps.google.com/?cid=737637581897102483">Google</a>
+              <a class="map-link-btn" href="https://place.map.kakao.com/17079122">Kakao</a>
+              <a class="map-link-btn" href="https://map.naver.com/p/search/%EB%82%A8%ED%95%B4%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5">Naver</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1000,8 +1042,8 @@
   <script>
     const UI = {
       en: {
-        subtitle: "20 local favorites across Myeongdong, Euljiro, Chungmuro, Namdaemun & Sindang",
-        scoreNote: "★ KakaoMap rating · 12 spots at 4.0+",
+        subtitle: "22 local favorites across Myeongdong, Euljiro, Chungmuro, Namdaemun & Sindang",
+        scoreNote: "★ Kakao & Google ratings · 12 Kakao picks at 4.0+",
         searchPlaceholder: "Search: dumpling, noodle, bbq, stew, breakfast...",
         areas: {
           all: "All Areas",
@@ -1049,7 +1091,7 @@
         lessSpicy: "Less spicy: 안 맵게 해주세요",
         tip: "Tip",
         hours: "Hours",
-        footer: "Chop · Jung-gu Local Dining Guide · 20 spots",
+        footer: "Chop · Jung-gu Local Dining Guide · 22 spots",
         expandCta: "+ Request more areas",
         empty: "No matching spots. Try 'noodle' or 'dumpling'.",
         req: {
@@ -1085,8 +1127,8 @@
         }
       },
       ja: {
-        subtitle: "明洞・乙支路・忠武路・南大門・新堂の「地元民が本当に通う店」20店",
-        scoreNote: "★ カカオマップ評価 · 4.0以上の12店",
+        subtitle: "明洞・乙支路・忠武路・南大門・新堂の「地元民が本当に通う店」22店",
+        scoreNote: "★ カカオ・Googleの評価 · カカオ4.0以上12店",
         searchPlaceholder: "検索：餃子、麺、焼肉、チゲ、朝ごはん...",
         areas: {
           all: "すべてのエリア",
@@ -1134,7 +1176,7 @@
         lessSpicy: "辛さ控えめ：안 맵게 해주세요",
         tip: "コツ",
         hours: "営業時間",
-        footer: "Chop · ソウル中区ローカルグルメ 20店",
+        footer: "Chop · ソウル中区ローカルグルメ 22店",
         expandCta: "+ エリア追加をリクエスト",
         empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。",
         req: {
@@ -1248,6 +1290,7 @@
         price: "₩",
         score: "4.2 (15k+)",
         access: { en: "Fast Turnover · Solo OK", ja: "回転速い・おひとり様OK" },
+        editor: { en: "Editor Verified", ja: "運営者実食認定" },
         name: { en: "Myeongdong Kyoja", ja: "明洞餃子 本店" },
         kr: "명동교자 본점",
         category: { en: "Kalguksu · Mandu", ja: "カルグクス・蒸し餃子" },
@@ -1332,6 +1375,7 @@
         price: "₩",
         score: "4.7 (62)",
         access: { en: "Market Alley · Solo OK", ja: "市場路地・おひとり様OK" },
+        editor: { en: "Editor Verified", ja: "運営者実食認定" },
         name: { en: "Ujeong Sikdang", ja: "ウジョン食堂" },
         kr: "우정식당",
         category: { en: "Korean Home Cooking", ja: "韓国市場定食" },
@@ -2428,6 +2472,179 @@
           "en": "Daily 11:00–22:30 · Last order 21:20",
           "ja": "毎日 11:00〜22:30・ラストオーダー21:20"
         }
+      },
+      {
+        "id": "kamegol-mandu",
+        "area": "namdaemun",
+        "stations": [
+          "hoehyeon"
+        ],
+        "stationLabel": {
+          "en": "Hoehyeon",
+          "ja": "会賢駅"
+        },
+        "price": "₩",
+        "score": "4.3 (951)",
+        "scoreSrc": "google",
+        "scoreCount": 951,
+        "access": {
+          "en": "Market Stall · 2F Sit-down",
+          "ja": "市場の店・2階で食事"
+        },
+        "editor": {
+          "en": "20-Yr Regular",
+          "ja": "20年常連認定"
+        },
+        "name": {
+          "en": "Kamegol Son Wang Mandu",
+          "ja": "カメゴル ソンワンマンドゥ"
+        },
+        "kr": "가메골손왕만두 남대문본점",
+        "category": {
+          "en": "Wang Mandu · Kalguksu",
+          "ja": "王マンドゥ・カルグクス"
+        },
+        "tags": [
+          "dumpling",
+          "noodle"
+        ],
+        "hook": {
+          "en": "Editor's 20-year go-to: fist-sized mandu, and kalguksu upstairs away from the takeout queue.",
+          "ja": "運営者が20年通う、こぶし大の王マンドゥ。テイクアウトの列をよけて2階でカルグクスと一緒に。"
+        },
+        "why": {
+          "en": "Chop's editor has been a regular here for 20+ years. The shop has been folding these by hand since 1978: a thin, chewy skin over minced pork, glass noodles and chive, or a kimchi version with a real chilli edge. The queue outside is takeout packing only — skip it and go up to the 2nd floor, where you can sit down with kalguksu and mandu together (the 3rd floor is floor-sitting). Google 4.3 across 951 reviews. The day's mandu can run out before closing, so earlier is safer.",
+          "ja": "Chop編集者が20年以上通い続ける店。1978年から手包みを続ける市場のマンドゥ屋です。薄くてもちもちの皮に、豚ひき肉・春雨・ニラの餡、またはしっかり辛いキムチ餡。店前の行列はテイクアウト専用なので、そのまま2階へ上がれば座ってカルグクスとマンドゥを一緒に食べられます（3階は座敷）。Google 4.3（951件）。その日のマンドゥが売り切れると早く閉まるので、午前中のほうが確実です。"
+        },
+        "dish": {
+          "en": "Wang Mandu (왕만두) 4 pcs — half meat, half kimchi",
+          "ja": "王マンドゥ4個（肉とキムチのハーフ＆ハーフ）"
+        },
+        "menu": [
+          {
+            "en": "Meat Wang Mandu, 4 pcs (eat in)",
+            "ja": "肉の王マンドゥ4個（店内）",
+            "kr": "고기왕만두",
+            "price": "₩6,000"
+          },
+          {
+            "en": "Kimchi Wang Mandu, 4 pcs (eat in)",
+            "ja": "キムチ王マンドゥ4個（店内）",
+            "kr": "김치왕만두",
+            "price": "₩6,000"
+          },
+          {
+            "en": "Son Kalguksu (2F dining room)",
+            "ja": "手打ちカルグクス（2階）",
+            "kr": "손칼국수",
+            "price": "₩8,000"
+          },
+          {
+            "en": "Takeout mandu, 10 pcs",
+            "ja": "テイクアウト用マンドゥ10個",
+            "kr": "만두 10개",
+            "price": "₩12,000"
+          }
+        ],
+        "orderKr": "고기왕만두 반, 김치왕만두 반 주세요. 손칼국수 하나 같이 주세요. 2층에서 먹을게요.",
+        "orderSub": {
+          "en": "Half meat, half kimchi mandu, plus 1 kalguksu — eating in on the 2nd floor",
+          "ja": "肉とキムチの王マンドゥを半分ずつ、カルグクス1つ。2階で食べます。"
+        },
+        "tip": {
+          "en": "Skip just the takeout line downstairs — walk in and go straight up to the 2nd floor for kalguksu and mandu together. Water and kimchi are self-serve, and you pay at the counter on the way out. The stairs are narrow and steep.",
+          "ja": "1階の行列はテイクアウト専用。そのまま店内に入って2階へ上がれば、カルグクスとマンドゥを一緒に食べられます。水とキムチはセルフ、会計は1階のカウンターで。階段は狭くて急なので注意。"
+        },
+        "hours": {
+          "en": "Mon–Sat 08:20–19:30 (Closed Sun)",
+          "ja": "月〜土 08:20〜19:30（日休）"
+        }
+      },
+      {
+        "id": "namhae-kalguksu",
+        "area": "namdaemun",
+        "stations": [
+          "hoehyeon"
+        ],
+        "stationLabel": {
+          "en": "Hoehyeon",
+          "ja": "会賢駅"
+        },
+        "price": "₩",
+        "score": "3.7 (120)",
+        "scoreSrc": "google",
+        "scoreCount": 120,
+        "access": {
+          "en": "Kalguksu Alley · Cash Only",
+          "ja": "カルグクス横丁・現金のみ"
+        },
+        "editor": {
+          "en": "20-Yr Regular",
+          "ja": "20年常連認定"
+        },
+        "name": {
+          "en": "Namhae Sikdang (Three Sisters)",
+          "ja": "ナムヘ食堂（三姉妹）"
+        },
+        "kr": "남해식당",
+        "category": {
+          "en": "Kalguksu · Boribap",
+          "ja": "カルグクス・ポリパプ"
+        },
+        "tags": [
+          "noodle"
+        ],
+        "hook": {
+          "en": "Editor's 20-year go-to: order boribap and the kalguksu and cold noodles come with it.",
+          "ja": "運営者が20年通う店。ポリパプを頼むとカルグクスと冷麺まで付いてきます。"
+        },
+        "why": {
+          "en": "Chop's editor has been eating in this covered alley for 20+ years. Three sisters from Namhae have run the stall since 1989, and Korean food shows have been through it many times over. Order boribap or chal-bap and the kalguksu and a small bibim naengmyeon arrive with it — three dishes for one price. The noodles are cut to order and the anchovy broth is the point. It is a cramped, loud market stall: cash or bank transfer only, one menu per person. Google 3.7 across 120 reviews — that score is about the squeeze and the hygiene, not the noodles.",
+          "ja": "Chop編集者が20年以上通う、屋根付きのカルグクス横丁の店。1989年から慶南・南海出身の三姉妹が切り盛りし、韓国のグルメ番組にも何度も紹介されています。ポリパプかチャルパプを頼むと、カルグクスと小さなビビン冷麺が付いてきます。料理3品で1人分の値段。麺は注文ごとに包丁で切り、いりこの効いたスープが身上です。狭くて賑やかな市場の屋台で、現金か口座振込のみ、1人1メニュー制。Google 3.7（120件）は麺ではなく、混雑と衛生面についての評価です。"
+        },
+        "dish": {
+          "en": "Boribap + kalguksu + bibim naengmyeon set (보리밥 세트)",
+          "ja": "ポリパプ＋カルグクス＋ビビン冷麺のセット"
+        },
+        "menu": [
+          {
+            "en": "Boribap + kalguksu + naengmyeon set",
+            "ja": "ポリパプ＋カルグクス＋冷麺セット",
+            "kr": "보리밥+칼국수+냉면",
+            "price": "₩10,000"
+          },
+          {
+            "en": "Chal-bap + kalguksu + naengmyeon set",
+            "ja": "チャルパプ＋カルグクス＋冷麺セット",
+            "kr": "찰밥+칼국수+냉면",
+            "price": "₩11,000"
+          },
+          {
+            "en": "Kalguksu + naengmyeon",
+            "ja": "カルグクス＋冷麺",
+            "kr": "칼국수+냉면",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Sujebi + naengmyeon",
+            "ja": "スジェビ＋冷麺",
+            "kr": "수제비+냉면",
+            "price": "₩9,000"
+          }
+        ],
+        "orderKr": "보리밥 세트 하나 주세요. 칼국수랑 냉면 같이 나오는 거요.",
+        "orderSub": {
+          "en": "One boribap set — with kalguksu and naengmyeon alongside",
+          "ja": "ポリパプのセットを1つ。カルグクスと冷麺付きでお願いします。"
+        },
+        "tip": {
+          "en": "Cash or bank transfer only — cards are not accepted. One menu per person, and the set already covers three dishes, so do not over-order. Sit wherever a seat opens and the sisters will wave you in. Closed Sundays, open from 6 AM.",
+          "ja": "現金か口座振込のみで、カードは使えません。1人1メニュー制で、セットだけで3品分あるので頼みすぎ注意。空いた席に座れば大丈夫、おばさんたちが案内してくれます。日曜定休、朝6時から。"
+        },
+        "hours": {
+          "en": "Mon–Sat 06:00–21:00 (Closed Sun)",
+          "ja": "月〜土 06:00〜21:00（日休）"
+        }
       }
     ];
 
@@ -2472,13 +2689,17 @@
       document.getElementById("sheetImg").alt = place.kr;
       document.getElementById("sheetTitle").textContent = place.name[currentLang];
       document.getElementById("sheetKr").textContent = `${place.kr} · ${place.category[currentLang]} · ${place.price}`;
-      const scorePill = place.scoreSrc === "kakao"
-        ? `<span class="plat-pill kakao-pill">KAKAO ★ ${place.score} · ${place.scoreCount} ${t.reviews}</span>`
+      const scorePill = (place.scoreSrc === "kakao" || place.scoreSrc === "google")
+        ? `<span class="plat-pill ${place.scoreSrc}-pill">${place.scoreSrc.toUpperCase()} ★ ${place.score} · ${place.scoreCount} ${t.reviews}</span>`
         : `<span class="plat-pill">★ ${place.score}</span>`;
+      const editorPill = place.editor
+        ? `<span class="plat-pill verified-pill">✓ ${place.editor[currentLang]}</span>`
+        : "";
       document.getElementById("sheetBadges").innerHTML = `
         ${scorePill}
         <span class="plat-pill">${t.areas[place.area]} · ${place.stationLabel[currentLang]}</span>
         <span class="plat-pill">${place.access[currentLang]}</span>
+        ${editorPill}
       `;
       document.getElementById("lblWhy").textContent = t.why;
       document.getElementById("sheetWhy").textContent = place.why[currentLang];
@@ -2589,7 +2810,8 @@
         card.innerHTML = `
           <div class="photo-wrap">
             <img src="./photos/${p.id}.jpg" alt="${p.kr}" loading="lazy" />
-            <div class="score-badge"><span class="score-star">★</span> ${p.score}${p.scoreSrc === "kakao" ? ' <span class="score-src">KAKAO</span>' : ""}</div>
+            ${p.editor ? `<div class="verified-badge">${p.editor[currentLang]}</div>` : ""}
+            <div class="score-badge"><span class="score-star">★</span> ${p.score}${p.scoreSrc === "kakao" ? ' <span class="score-src">KAKAO</span>' : p.scoreSrc === "google" ? ' <span class="score-src">GOOGLE</span>' : ""}</div>
             <button type="button" class="fav-btn ${saved ? "saved" : ""}" aria-label="Save">
               ${saved ? "♥" : "♡"}
             </button>

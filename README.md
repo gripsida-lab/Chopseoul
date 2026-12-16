@@ -1,10 +1,10 @@
 # Chop — Seoul Local Food Guide (Jung-gu)
 
-A single-page food guide to eighteen locally-loved restaurants in Jung-gu, Seoul —
+A single-page food guide to twenty-two locally-loved spots in Jung-gu, Seoul —
 Myeongdong, Euljiro, Chungmuro, Bukchang-dong / City Hall, Namdaemun, Jungnim / Seoul Station
 and Sindang — made for travelers.
 
-Ten of the eighteen are **KakaoMap 4.0+ picks** (rating and review count taken from KakaoMap's
+Twelve of the twenty-two are **KakaoMap 4.0+ picks** (rating and review count taken from KakaoMap's
 place data), labelled `KAKAO ★x.x` on the card and in the detail sheet:
 
 | Place | Kakao | Reviews | Station |
@@ -19,6 +19,18 @@ place data), labelled `KAKAO ★x.x` on the card and in the detail sheet:
 | Yeongnam Sundaeguk | 4.4 | 104 | Yaksu |
 | Heehee Katsu | 4.6 | 107 | Chungmuro |
 | Yeongdeok Mulhoe Makhoe | 4.1 | 46 | Seoul Station |
+| Bonga Dakhanmari | 4.5 | 137 | Euljiro 3-ga |
+| Dongdae Dakhanmari | 4.3 | 201 | Chungmuro |
+
+Two spots added 2026-12-16 are rated on Google instead and carry `GOOGLE ★x.x`:
+
+| Place | Google | Reviews | Note |
+| --- | --- | --- | --- |
+| Kamegol Son Wang Mandu (Namdaemun) | 4.3 | 951 | ✓ 20-Yr Regular · kalguksu on 2F |
+| Namhae Sikdang (Namdaemun kalguksu alley) | 3.7 | 120 | ✓ 20-Yr Regular · boribap set, cash only |
+
+The editor's own verified spots (`✓ 20-Yr Regular` / `✓ Editor Verified`) are Kamegol Son Wang Mandu,
+Namhae Sikdang, Ujeong Sikdang and Myeongdong Kyoja.
 
 Features: EN/日本語 toggle, synonym search (English, Japanese, Korean, romanised), area and
 subway-station filters, favourites, per-place Korean menu with prices, a Korean phrase to show
