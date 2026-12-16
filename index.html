@@ -1390,11 +1390,15 @@
       min-width: 0;
       font-family: var(--mono);
       font-size: 11px;
+      line-height: 1.4;
       padding: 7px 8px;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface);
       color: var(--ink);
+      word-break: break-all;
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .share-copy {
@@ -1494,7 +1498,7 @@
       <div class="share-panel" id="sharePanel">
         <div class="share-panel-label" id="sharePanelLabel"></div>
         <div class="share-panel-row">
-          <input class="share-url" id="shareUrl" type="text" readonly aria-label="Share link" />
+          <div class="share-url" id="shareUrl" role="textbox" aria-readonly="true" aria-label="Share link"></div>
           <button type="button" class="share-copy" id="shareCopyBtn"></button>
         </div>
       </div>
@@ -5669,20 +5673,30 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
+    function selectShareUrl() {
+      const el = document.getElementById("shareUrl");
+      if (!el) return false;
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return true;
+      } catch (err) { return false; }
+    }
     function copyToClipboard(text) {
-      const input = document.getElementById("shareUrl");
       const onOk = () => {
         showToast(UI[currentLang].shareCopied);
         track("saved_share_copy", { count: savedIds().length, lang: currentLang });
       };
       const onFail = () => {
-        try { input.focus(); input.select(); } catch (err) {}
+        selectShareUrl();
         showToast(UI[currentLang].shareCopyFail);
       };
       const legacyCopy = () => {
         try {
-          input.focus();
-          input.select();
+          selectShareUrl();
           const ok = document.execCommand && document.execCommand("copy");
           if (ok) onOk(); else onFail();
         } catch (err) { onFail(); }
@@ -5710,7 +5724,7 @@
       const url = shareUrl();
       document.getElementById("sharePanelLabel").textContent = t.sharePanelLabel(ids.length);
       document.getElementById("shareCopyBtn").textContent = t.shareCopy;
-      document.getElementById("shareUrl").value = url;
+      document.getElementById("shareUrl").textContent = url;
       panel.classList.add("open");
       copyToClipboard(url);
     }
@@ -6031,7 +6045,7 @@
         if (savedTotal === 0) sharePanel.classList.remove("open");
         else {
           document.getElementById("sharePanelLabel").textContent = t.sharePanelLabel(savedTotal);
-          document.getElementById("shareUrl").value = shareUrl();
+          document.getElementById("shareUrl").textContent = shareUrl();
           document.getElementById("shareCopyBtn").textContent = t.shareCopy;
         }
       }
@@ -6316,7 +6330,7 @@
     };
     document.getElementById("shareBtn").onclick = toggleSharePanel;
     document.getElementById("shareCopyBtn").onclick = () => {
-      const url = document.getElementById("shareUrl").value;
+      const url = document.getElementById("shareUrl").textContent;
       if (url) copyToClipboard(url);
     };
     document.getElementById("shareSaveAll").onclick = saveAllShared;
