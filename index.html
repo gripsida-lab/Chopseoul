@@ -1350,13 +1350,13 @@
 
     .saved-row {
       display: flex;
+      align-items: stretch;
       gap: 8px;
     }
 
-    .saved-row .saved-toggle {
-      flex: 1;
-      text-align: center;
-    }
+    .saved-row .saved-toggle { flex: 0 0 auto; }
+
+    .saved-row .share-btn { margin-left: auto; }
 
     .share-btn {
       border: 1px solid var(--ink);
@@ -1972,12 +1972,12 @@
         hint: "Tap a place for menu & map",
         savedFilter: (n) => `♥ Saved (${n})`,
         shareCta: "Share my list",
-        sharePanelLabel: (n) => `Link to your ${n} saved spots \u2014 whoever opens it sees just these.`,
+        sharePanelLabel: (n) => `Link to your ${n} saved ${n === 1 ? "spot" : "spots"} \u2014 whoever opens it sees just these.`,
         shareCopy: "Copy",
         shareCopied: "Share link copied",
         shareCopyFail: "Long-press the link to copy it",
         shareEmpty: "Tap \u2661 on a spot to start your list.",
-        shareBannerTitle: (n) => `Shared list \u00b7 ${n} spots`,
+        shareBannerTitle: (n) => `Shared list \u00b7 ${n} ${n === 1 ? "spot" : "spots"}`,
         shareBannerSub: "A friend sent you these picks.",
         shareSaveAll: "Save all to mine",
         shareShowAll: "Show all 44",
