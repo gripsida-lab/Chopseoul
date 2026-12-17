@@ -6220,12 +6220,13 @@
     /* ---- Editorial guide cards, mixed into the restaurant grid ---- */
     const GUIDE_SLOTS = [3, 12, 23];
 
-    /* Cover photo for each guide card: a dish from the guide itself, so the card
-       reads as food at a glance and still matches the restaurant cards around it. */
+    /* Cover photo for each guide card. Each one is a dish that carries the guide's
+       subject in the same frame as the restaurant cards, and none repeats the photo
+       of a card sitting near it in the grid (slots 3, 12 and 23). */
     const GUIDE_PHOTOS = {
       "solo-dining.html": "./photos/hyeseong.jpg",
       "myeongdong-breakfast.html": "./photos/ttukbaegi-jip.jpg",
-      "namdaemun.html": "./photos/kamegol-mandu.jpg"
+      "namdaemun.html": "./photos/hannam-bukeotguk.jpg"
     };
 
     function buildGuideCard(g) {
