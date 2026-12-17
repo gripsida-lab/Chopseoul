@@ -528,37 +528,116 @@
       flex-wrap: wrap;
     }
 
-    .guide-links {
-      margin-top: 30px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .guide-links-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-right: 3px;
-    }
-
-    .guide-links a {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
+    /* Editorial guide cards, laid into the restaurant grid */
+    .guide-card {
       text-decoration: none;
-      padding: 6px 11px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
+      color: inherit;
+      border-radius: 12px;
     }
 
-    .guide-links a:hover,
-    .guide-links a:focus-visible {
-      border-color: var(--accent);
+    .guide-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .guide-cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13px 14px 12px;
+      background: var(--guide-bg, #23211D);
+    }
+
+    .guide-cover::before,
+    .guide-cover::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      pointer-events: none;
+    }
+
+    .guide-cover::before {
+      width: 180px;
+      height: 180px;
+      right: -62px;
+      top: -70px;
+    }
+
+    .guide-cover::after {
+      width: 104px;
+      height: 104px;
+      right: -22px;
+      top: -16px;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .guide-solo { --guide-bg: linear-gradient(148deg, #E2421F 0%, #8C2512 100%); }
+    .guide-dawn { --guide-bg: linear-gradient(148deg, #F0A21A 0%, #AC550B 100%); }
+    .guide-market { --guide-bg: linear-gradient(148deg, #1F7A55 0%, #0B3827 100%); }
+
+    .guide-flag {
+      position: relative;
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+
+    .guide-cover-body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-right: 34px;
+    }
+
+    .guide-figure {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 44px;
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+    }
+
+    .guide-figure-sub {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .guide-arrow {
+      position: absolute;
+      right: 12px;
+      bottom: 11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #141413;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .guide-card .place-name {
+      transition: color 0.18s ease;
+    }
+
+    .guide-card:hover .place-name,
+    .guide-card:focus-visible .place-name {
       color: var(--accent);
     }
 
@@ -1565,8 +1644,6 @@
 
     <main class="grid" id="grid"></main>
 
-    <nav class="guide-links" id="guideLinks"></nav>
-
     <footer class="footer-note">
       <span id="footerText"></span>
       <button type="button" class="prompt-link" id="expandLink"></button>
@@ -2041,9 +2118,39 @@
         footer: "Chop · Seoul Local Dining Guide · 44 spots",
         guideNavLabel: "Seoul guides",
         guides: [
-          { href: "solo-dining.html", label: "Solo Dining Guide (25)" },
-          { href: "myeongdong-breakfast.html", label: "Myeongdong Breakfast" },
-          { href: "namdaemun.html", label: "Namdaemun Market Guide" }
+          {
+            href: "solo-dining.html",
+            label: "Solo Dining Guide (25)",
+            kicker: "Myeongdong · Jongno",
+            meta: "Table for one",
+            flag: "Guide",
+            figure: "25",
+            figureSub: "spots where one person is normal",
+            hook: "Kalguksu counters, naengmyeon and market seats priced for one — plus the Korean phrase for a table for one.",
+            tone: "solo"
+          },
+          {
+            href: "myeongdong-breakfast.html",
+            label: "Myeongdong Breakfast",
+            kicker: "Myeongdong · City Hall",
+            meta: "5:30 a.m.",
+            flag: "Guide",
+            figure: "05:30",
+            figureSub: "first kimchi stew of the day",
+            hook: "Where to eat before 8 a.m. — 6 a.m. seolleongtang, market kalguksu, 7 a.m. pollack soup.",
+            tone: "dawn"
+          },
+          {
+            href: "namdaemun.html",
+            label: "Namdaemun Market Guide",
+            kicker: "Namdaemun · Hoehyeon",
+            meta: "Cash only",
+            flag: "Guide",
+            figure: "2F",
+            figureSub: "kalguksu alley, cash in hand",
+            hook: "How locals eat in the market: 2nd-floor wang mandu, barley-rice sets, home-style stews.",
+            tone: "market"
+          }
         ],
         expandCta: "+ Request more areas",
         empty: "No matching spots. Try 'noodle' or 'dumpling'.",
@@ -2185,9 +2292,39 @@
         footer: "Chop · ソウルローカルグルメ 44店",
         guideNavLabel: "ソウルガイド",
         guides: [
-          { href: "solo-dining.html", label: "お一人様ガイド (25)" },
-          { href: "myeongdong-breakfast.html", label: "明洞・市庁 朝ごはん" },
-          { href: "namdaemun.html", label: "南大門市場ガイド" }
+          {
+            href: "solo-dining.html",
+            label: "お一人様ガイド (25)",
+            kicker: "明洞・鐘路",
+            meta: "お一人様OK",
+            flag: "ガイド",
+            figure: "25",
+            figureSub: "ひとりでも普通の店",
+            hook: "カルグクスのカウンター、冷麺、市場の席。ひとり分の値段で食べられる店と、店員に渡す韓国語つき。",
+            tone: "solo"
+          },
+          {
+            href: "myeongdong-breakfast.html",
+            label: "明洞・市庁 朝ごはん",
+            kicker: "明洞・市庁",
+            meta: "5:30から",
+            flag: "ガイド",
+            figure: "05:30",
+            figureSub: "その日の最初のキムチチゲ",
+            hook: "8時前に入れる店。6時のソルロンタン、市場のカルグクス、7時のスケトウダラ鍋。",
+            tone: "dawn"
+          },
+          {
+            href: "namdaemun.html",
+            label: "南大門市場ガイド",
+            kicker: "南大門・会賢",
+            meta: "現金のみ",
+            flag: "ガイド",
+            figure: "2F",
+            figureSub: "カルグクス横丁、現金で",
+            hook: "市場の食べ方。2階のワンマンドゥ、麦飯定食、家庭的なチゲ。",
+            tone: "market"
+          }
         ],
         expandCta: "+ エリア追加をリクエスト",
         empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。",
@@ -6051,6 +6188,41 @@
       }
     }
 
+    /* ---- Editorial guide cards, mixed into the restaurant grid ---- */
+    const GUIDE_SLOTS = [2, 11, 22];
+
+    function buildGuideCard(g) {
+      const card = document.createElement("a");
+      card.className = `card guide-card guide-${g.tone}`;
+      card.href = g.href;
+      if (typeof IN_MINI_APP !== "undefined" && IN_MINI_APP) {
+        card.target = "_blank";
+        card.rel = "noopener";
+      }
+      card.innerHTML = `
+        <div class="photo-wrap guide-cover">
+          <span class="guide-flag">${g.flag}</span>
+          <div class="guide-cover-body">
+            <span class="guide-figure">${g.figure}</span>
+            <span class="guide-figure-sub">${g.figureSub}</span>
+          </div>
+          <span class="guide-arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="card-info">
+          <div class="card-kicker">
+            <span>${g.kicker}</span>
+            <span class="card-kicker-meta">${g.meta}</span>
+          </div>
+          <h2 class="place-name">${g.label}</h2>
+          <p class="place-hook">${g.hook}</p>
+        </div>
+      `;
+      if (typeof gtag === "function") {
+        card.addEventListener("click", () => gtag("event", "guide_open", { guide: g.href, lang: currentLang }));
+      }
+      return card;
+    }
+
     function render() {
       const t = UI[currentLang];
       document.documentElement.lang = currentLang;
@@ -6061,12 +6233,6 @@
       if (scoreNoteEl) scoreNoteEl.textContent = t.scoreNote;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
-      const guideLinksEl = document.getElementById("guideLinks");
-      if (guideLinksEl) {
-        guideLinksEl.setAttribute("aria-label", t.guideNavLabel);
-        guideLinksEl.innerHTML = `<span class="guide-links-label" aria-hidden="true">${t.guideNavLabel}</span>` +
-          t.guides.map((g) => `<a href="${g.href}">${g.label}</a>`).join("");
-      }
       const expandLinkEl = document.getElementById("expandLink");
       if (expandLinkEl) {
         expandLinkEl.textContent = t.expandCta;
@@ -6172,7 +6338,11 @@
         return;
       }
 
-      filtered.forEach((p) => {
+      /* Guide cards only appear on the unfiltered feed, so filters and counts stay honest. */
+      const guidesVisible = !onlySaved && !soloOnly && currentArea === "all" && currentStation === "all" && currentCat === "all" && !(sharedMode && sharedIds.length > 0) && searchQuery.trim() === "";
+      let guideNext = 0;
+
+      filtered.forEach((p, idx) => {
         const card = document.createElement("article");
         card.className = "card" + (sharedMode && sharedIds.indexOf(p.id) >= 0 ? " is-shared" : "");
         const saved = isSaved(p.id);
@@ -6197,6 +6367,11 @@
         card.querySelector(".fav-btn").onclick = (e) => toggleSave(p.id, e);
         card.onclick = () => openDetail(p);
         grid.appendChild(card);
+
+        if (guidesVisible && guideNext < t.guides.length && GUIDE_SLOTS.indexOf(idx + 1) !== -1) {
+          grid.appendChild(buildGuideCard(t.guides[guideNext]));
+          guideNext += 1;
+        }
       });
     }
 
