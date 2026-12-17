@@ -527,6 +527,40 @@
       flex-wrap: wrap;
     }
 
+    .guide-links {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .guide-links-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 3px;
+    }
+
+    .guide-links a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 6px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .guide-links a:hover,
+    .guide-links a:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .prompt-link {
       background: none;
       border: none;
@@ -1530,6 +1564,8 @@
 
     <main class="grid" id="grid"></main>
 
+    <nav class="guide-links" id="guideLinks"></nav>
+
     <footer class="footer-note">
       <span id="footerText"></span>
       <button type="button" class="prompt-link" id="expandLink"></button>
@@ -2002,6 +2038,12 @@
         tip: "Tip",
         hours: "Hours",
         footer: "Chop · Seoul Local Dining Guide · 44 spots",
+        guideNavLabel: "Seoul guides",
+        guides: [
+          { href: "solo-dining.html", label: "Solo Dining Guide (25)" },
+          { href: "myeongdong-breakfast.html", label: "Myeongdong Breakfast" },
+          { href: "namdaemun.html", label: "Namdaemun Market Guide" }
+        ],
         expandCta: "+ Request more areas",
         empty: "No matching spots. Try 'noodle' or 'dumpling'.",
         staff: {
@@ -2140,6 +2182,12 @@
         tip: "コツ",
         hours: "営業時間",
         footer: "Chop · ソウルローカルグルメ 44店",
+        guideNavLabel: "ソウルガイド",
+        guides: [
+          { href: "solo-dining.html", label: "お一人様ガイド (25)" },
+          { href: "myeongdong-breakfast.html", label: "明洞・市庁 朝ごはん" },
+          { href: "namdaemun.html", label: "南大門市場ガイド" }
+        ],
         expandCta: "+ エリア追加をリクエスト",
         empty: "条件に合うお店がありません。「麺」「餃子」などでお試しください。",
         staff: {
@@ -6012,6 +6060,12 @@
       if (scoreNoteEl) scoreNoteEl.textContent = t.scoreNote;
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
+      const guideLinksEl = document.getElementById("guideLinks");
+      if (guideLinksEl) {
+        guideLinksEl.setAttribute("aria-label", t.guideNavLabel);
+        guideLinksEl.innerHTML = `<span class="guide-links-label" aria-hidden="true">${t.guideNavLabel}</span>` +
+          t.guides.map((g) => `<a href="${g.href}">${g.label}</a>`).join("");
+      }
       const expandLinkEl = document.getElementById("expandLink");
       if (expandLinkEl) {
         expandLinkEl.textContent = t.expandCta;
