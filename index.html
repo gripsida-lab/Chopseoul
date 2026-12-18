@@ -601,6 +601,11 @@
       --guide-tint: radial-gradient(120% 95% at 100% 0%, rgba(31, 122, 85, 0.5) 0%, rgba(11, 56, 39, 0) 58%);
     }
 
+    .guide-pay {
+      --guide-bg: linear-gradient(148deg, #2C5C8F 0%, #12263E 100%);
+      --guide-tint: radial-gradient(120% 95% at 100% 0%, rgba(44, 92, 143, 0.5) 0%, rgba(18, 38, 62, 0) 58%);
+    }
+
     .guide-flag {
       position: relative;
       align-self: flex-start;
@@ -2179,6 +2184,17 @@
             figureSub: "kalguksu alley, cash in hand",
             hook: "How locals eat in the market: 2nd-floor wang mandu, barley-rice sets, home-style stews.",
             tone: "market"
+          },
+          {
+            href: "card-payment.html",
+            label: "Paying by Card",
+            kicker: "Seoul · paying",
+            meta: "Visa · Mastercard",
+            flag: "Guide",
+            figure: "1/44",
+            figureSub: "spot that takes cash only",
+            hook: "Where your Visa works, where it doesn't, and how much cash a day in Seoul actually needs.",
+            tone: "pay"
           }
         ],
         expandCta: "+ Request more areas",
@@ -2353,6 +2369,17 @@
             figureSub: "カルグクス横丁、現金で",
             hook: "市場の食べ方。2階のワンマンドゥ、麦飯定食、家庭的なチゲ。",
             tone: "market"
+          },
+          {
+            href: "card-payment.html",
+            label: "カード決済ガイド",
+            kicker: "ソウル・支払い",
+            meta: "Visa・Mastercard",
+            flag: "ガイド",
+            figure: "1/44",
+            figureSub: "現金のみの1店",
+            hook: "Visaが使える店、使えない店、1日に必要な現金の目安。キオスクとカウンターの支払い方つき。",
+            tone: "pay"
           }
         ],
         expandCta: "+ エリア追加をリクエスト",
@@ -6218,16 +6245,23 @@
     }
 
     /* ---- Editorial guide cards, mixed into the restaurant grid ---- */
-    const GUIDE_SLOTS = [3, 12, 23];
+    const GUIDE_SLOTS = [3, 12, 23, 34];
 
     /* Cover photo for each guide card. Each one is a dish that carries the guide's
        subject in the same frame as the restaurant cards, and none repeats the photo
-       of a card sitting near it in the grid (slots 3, 12 and 23). */
+       of a card sitting near it in the grid (slots 3, 12, 23 and 34). */
     const GUIDE_PHOTOS = {
       "solo-dining.html": "./photos/hyeseong.jpg",
       "myeongdong-breakfast.html": "./photos/ttukbaegi-jip.jpg",
-      "namdaemun.html": "./photos/hannam-bukeotguk.jpg"
+      "namdaemun.html": "./photos/hannam-bukeotguk.jpg",
+      "card-payment.html": "./photos/myeongdong-kyoza.jpg"
     };
+
+    /* Guide hrefs are relative on the web build and absolute in the mini-app; look the
+       cover up by file name so both builds find the same photo. */
+    function guidePhoto(href) {
+      return GUIDE_PHOTOS[href] || GUIDE_PHOTOS[String(href).split("/").pop()] || "";
+    }
 
     function buildGuideCard(g) {
       const card = document.createElement("a");
@@ -6239,7 +6273,7 @@
       }
       card.innerHTML = `
         <div class="photo-wrap guide-cover">
-          ${GUIDE_PHOTOS[g.href] ? `<img class="guide-photo" src="${GUIDE_PHOTOS[g.href]}" alt="" loading="lazy" decoding="async" />` : ""}
+          ${guidePhoto(g.href) ? `<img class="guide-photo" src="${guidePhoto(g.href)}" alt="" loading="lazy" decoding="async" />` : ""}
           <span class="guide-flag">${g.flag}</span>
           <div class="guide-cover-body">
             <span class="guide-figure">${g.figure}</span>
