@@ -1,11 +1,11 @@
 # Chop — Seoul Local Food Guide
 
-A single-page food guide to forty-four locally-loved spots in Seoul — **Jung-gu**
+A single-page food guide to forty-eight locally-loved spots in Seoul — **Jung-gu**
 (Myeongdong, Euljiro, Chungmuro, Bukchang-dong / City Hall, Namdaemun, Jungnim / Seoul Station,
 Sindang / Yaksu, Jangchung-dong), **Jongno-gu** (Jongno / Gwanghwamun, Ikseon-dong,
-Seochon / Gyeongbokgung, Gwangjang Market), **Dongdaemun** (Dongdaemun chicken alley,
-Sinseol-dong, Cheongnyangni) and **Yongsan-gu** (Itaewon, Noksapyeong / Gyeongnidan-gil,
-Hannam-dong) — made for travelers.
+Seochon / Gyeongbokgung, Gwangjang Market, Anguk / Bukchon), **Dongdaemun** (Dongdaemun chicken alley,
+Sinseol-dong, Cheongnyangni, Dapsimni) and **Yongsan-gu** (Itaewon, Noksapyeong / Gyeongnidan-gil,
+Hannam-dong, Samgakji / Sookmyung) — made for travelers.
 
 Every spot is rated 4.0 or higher on KakaoMap or Google, except Namhae Sikdang (3.7 on Google,
 kept as a 20-year editor regular) and Woo Lae Oak (a 1946 institution listed without a score).
@@ -65,6 +65,15 @@ Four are rated on Google instead and carry `GOOGLE ★x.x`:
 | Petra | Noksapyeong | 4.6 | 2,376 | Jordanian hummus, falafel, mansaf |
 | Locos BBQ | Gyeongnidan-gil | 4.4 | 1,177 | BBQ sampler for two ₩49,900 |
 | Hannam Bukeotguk | Hannam-dong | 4.1 | 1,220 | pollack soup ₩10,000, jeon from evening |
+
+## The 4 spots added 2026-12-19 (Kakao 4.0+ and Google 4.0+)
+
+| Place | Area | Kakao | Reviews | Signature |
+| --- | --- | --- | --- | --- |
+| Gaya Haejang (Yongsan) | Sookmyung Univ. | 4.5 | 209 | beef-bone haejang-guk ₩11,000 (Google 4.9 / 154) |
+| Hoisik | Anguk · Bukchon | 4.6 | 285 | grilled-chicken kalguksu ₩12,000, dakhanmari ₩31,000 (Google 4.7 / 105) |
+| Seongcheon Makguksu | Dapsimni | 4.2 | 311 | mul/bibim makguksu ₩9,000, jeyuk ₩13,000 (Google 4.1 / 959) |
+| Taeyang (Yongsan) | Samgakji | 4.7 | 366 | whole-squid jjamppong ₩16,000 (Google 4.5 / 242) |
 
 The editor's own verified spots (`✓ 20-Yr Regular` / `✓ Editor Verified`) are Kamegol Son Wang Mandu,
 Namhae Sikdang, Ujeong Sikdang, Myeongdong Kyoja and Miseongok.
