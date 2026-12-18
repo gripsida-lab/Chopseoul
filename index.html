@@ -5860,6 +5860,7 @@
     let sharedMode = sharedIds.length > 0;
     let soloOnly = false;
     let searchQuery = "";
+    let visibleCount = 0;
     let currentPlace = null;
     let orderState = { placeId: null, qty: {}, opts: [] };
     let staffMode = "menu";
@@ -6396,6 +6397,7 @@
         if (currentCat !== "all" && !p.tags.includes(currentCat)) return false;
         return matchesQuery(p, searchQuery);
       });
+      visibleCount = filtered.length;
 
       document.getElementById("countLabel").textContent = t.count(filtered.length);
       document.getElementById("hintLabel").textContent = t.hint;
@@ -6662,7 +6664,20 @@
     document.getElementById("soloAskModal").onclick = (e) => {
       if (e.target.id === "soloAskModal") closeSoloAsk();
     };
-    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; render(); });
+    let searchTrackTimer = null;
+    let lastSearchSent = "";
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      render();
+      clearTimeout(searchTrackTimer);
+      searchTrackTimer = setTimeout(() => {
+        const q = searchQuery.trim();
+        if (q.replace(/\s+/g, "").length < 2) return;
+        if (q === lastSearchSent) return;
+        lastSearchSent = q;
+        track("search", { search_term: q, result_count: visibleCount, lang: currentLang });
+      }, 1000);
+    });
 
     document.getElementById("expandLink").onclick = openRequestSheet;
     document.getElementById("reqClose").onclick = closeRequestSheet;
