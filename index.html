@@ -916,6 +916,210 @@
       max-width: 36ch;
     }
 
+    /* Sort row + distance badge + location consent modal */
+    .sort-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sort-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .sort-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      min-width: 0;
+      scrollbar-width: none;
+    }
+    .sort-chips::-webkit-scrollbar { display: none; }
+
+    .sort-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sort-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .sort-shuffle {
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--body);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .dist-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .minprice-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .loc-sheet {
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .loc-sheet { border-radius: 16px; padding-bottom: 18px; }
+    }
+
+    .loc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .loc-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .loc-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .loc-close {
+      border: none;
+      background: var(--surface-alt);
+      color: var(--ink);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .loc-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .loc-terms {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loc-term {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .loc-term-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .loc-term-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .loc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .loc-btn {
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .loc-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
     /* Detail Sheet Modal */
     .modal-backdrop {
       position: fixed;
@@ -1658,6 +1862,11 @@
           <button type="button" class="solo-ask-btn" id="soloAskBtn"></button>
         </div>
       </div>
+
+      <div class="sort-row" id="sortRow">
+        <span class="sort-label" id="sortLabel"></span>
+        <div class="sort-chips" id="sortChips" role="group"></div>
+      </div>
     </section>
 
     <div class="share-banner" id="shareBanner">
@@ -2035,6 +2244,38 @@
     </div>
   </div>
 
+  <!-- Location consent modal: shown BEFORE any navigator.geolocation call -->
+  <div class="modal-backdrop" id="locModal" role="dialog" aria-modal="true" aria-labelledby="locTitle" aria-describedby="locSub">
+    <div class="loc-sheet" role="document">
+      <div class="loc-head">
+        <div>
+          <div class="loc-kicker" id="locKicker"></div>
+          <h2 class="loc-title" id="locTitle"></h2>
+        </div>
+        <button type="button" class="loc-close" id="locClose" aria-label="Close">✕</button>
+      </div>
+      <p class="loc-sub" id="locSub"></p>
+      <div class="loc-terms">
+        <div class="loc-term">
+          <div class="loc-term-label" id="locLblPurpose"></div>
+          <div class="loc-term-text" id="locPurpose"></div>
+        </div>
+        <div class="loc-term">
+          <div class="loc-term-label" id="locLblData"></div>
+          <div class="loc-term-text" id="locData"></div>
+        </div>
+        <div class="loc-term">
+          <div class="loc-term-label" id="locLblRefuse"></div>
+          <div class="loc-term-text" id="locRefuse"></div>
+        </div>
+      </div>
+      <div class="loc-actions">
+        <button type="button" class="loc-btn" id="locCancel"></button>
+        <button type="button" class="loc-btn primary" id="locAgree"></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Solo ask card (large Korean, shown to staff) -->
   <div class="modal-backdrop staff-backdrop" id="soloAskModal" role="dialog" aria-modal="true" aria-labelledby="soloAskGreeting">
     <div class="staff-card" role="document">
@@ -2185,6 +2426,30 @@
         shareSaveAll: "Save all to mine",
         shareShowAll: "Show all 52",
         shareSavedAll: "Saved to your list",
+        sorts: {
+          label: "Sort",
+          random: "Random",
+          popular: "Popular",
+          price: "Price: Low",
+          nearest: "Nearest",
+          shuffle: "Shuffle again"
+        },
+        fromPrice: (n) => `from ₩${n.toLocaleString("en-US")}`,
+        loc: {
+          kicker: "Location",
+          title: "Use your location for Nearest?",
+          sub: "Chop will sort the spots by how close they are to you and show each distance on its card.",
+          lPurpose: "Purpose",
+          purpose: "Your current location is used to sort restaurants by distance and to show each distance.",
+          lData: "Handling",
+          data: "Distance is calculated inside your browser only. Your location is never sent to a server and is not stored.",
+          lRefuse: "If you decline",
+          refuse: "You don't have to agree. Random, Popular and Price sorting work without your location.",
+          cancel: "Cancel",
+          agree: "Agree & Use Location",
+          denied: "Location permission was blocked. Showing the previous sort.",
+          error: "Couldn't get your location. Showing the previous sort."
+        },
         soloFilter: "Solo-friendly",
         soloBadge: "Solo OK",
         soloNote: "Most Korean restaurants are fine for solo diners too — just avoid peak hours (12:00–13:00, 18:30–20:00).",
@@ -2381,6 +2646,30 @@
         shareSaveAll: "自分のリストに保存",
         shareShowAll: "すべて表示",
         shareSavedAll: "自分のリストに保存しました",
+        sorts: {
+          label: "並び順",
+          random: "ランダム",
+          popular: "人気順",
+          price: "価格の安い順",
+          nearest: "近い順",
+          shuffle: "もう一度シャッフル"
+        },
+        fromPrice: (n) => `₩${n.toLocaleString("en-US")}〜`,
+        loc: {
+          kicker: "位置情報",
+          title: "現在地を使って「近い順」に並べますか？",
+          sub: "現在地からの距離でお店を並び替え、各カードに距離を表示します。",
+          lPurpose: "利用目的",
+          purpose: "現在地は、近い順の並び替えと距離の表示にのみ使います。",
+          lData: "取り扱い",
+          data: "距離の計算はブラウザ内だけで行い、位置情報はサーバーへ送信せず、保存もしません。",
+          lRefuse: "同意しない場合",
+          refuse: "同意しなくても、ランダム・人気順・価格の安い順はそのまま使えます。",
+          cancel: "キャンセル",
+          agree: "同意して近い順に見る",
+          denied: "位置情報の利用がブロックされました。元の並び順に戻します。",
+          error: "現在地を取得できませんでした。元の並び順に戻します。"
+        },
         soloFilter: "お一人様OK",
         soloBadge: "お一人様OK",
         soloNote: "韓国のほとんどのお店は、混み合う時間帯（12:00〜13:00、18:30〜20:00頃）を避ければ、お一人様でも気軽に食事できます。",
@@ -2512,244 +2801,672 @@
 
     const PLACES = [
       {
-        id: "wooraeok",
-        soloOk: true,
-        area: "euljiro",
-        stations: ["euljiro4"],
-        stationLabel: { en: "Euljiro 4-ga", ja: "乙支路4街駅" },
-        price: "₩₩",
-        score: "LEGEND · 1946",
-        access: { en: "Walk-in / Queue", ja: "現地ウェイティング" },
-        name: { en: "Woo Lae Oak", ja: "又来屋 本店 (ウレオク)" },
-        kr: "우래옥 본점",
-        category: { en: "Pyongyang Naengmyeon · Bulgogi", ja: "平壌冷麺・プルコギ" },
-        tags: ["noodle", "bbq"],
-        hook: { en: "1946 heritage beef-broth cold noodles & Hanwoo bulgogi.", ja: "1946年創業、深い牛骨スープの平壌冷麺と韓牛プルコギ。" },
-        why: {
-          en: "1946 heritage spot. Korean office workers and foodies praise its deep beef broth and Hanwoo bulgogi.",
-          ja: "1946年創業の老舗。深い牛骨スープの平壌冷麺と韓牛プルコギは韓国人の定番です。"
-        },
-        dish: { en: "Pyongyang Naengmyeon (평양냉면) & Bulgogi", ja: "平壌冷麺 ＆ 韓牛プルコギ" },
-        menu: [
-          { en: "Pyongyang Naengmyeon (Cold Buckwheat Noodles)", ja: "平壌冷麺 (ピョンヤンネンミョン)", kr: "평양냉면", price: "₩18,000" },
-          { en: "Bibim Naengmyeon (Spicy Mixed Noodles)", ja: "ビビン冷麺 (辛口混ぜ冷麺)", kr: "비빔냉면", price: "₩18,000" },
-          { en: "Hanwoo Bulgogi (1 serving)", ja: "韓牛プルコギ (1人前)", kr: "불고기", price: "₩42,000" }
+        "id": "wooraeok",
+        "soloOk": true,
+        "area": "euljiro",
+        "stations": [
+          "euljiro4"
         ],
-        orderKr: "평양냉면 1개랑 불고기 2인분 주세요.",
-        orderSub: { en: "1 Pyongyang Naengmyeon & 2 Bulgogi", ja: "平壌冷麺1つとプルコギ2人前ください。" },
-        tip: { en: "Visit 14:30–16:30 to avoid the 1-hour lunch queue. Solo diners can order a bowl of naengmyeon; at busy times you may be seated at a shared table.", ja: "14:30〜16:30が待ち時間少なくて狙い目です。冷麺一杯ならお一人様でも注文できます。混雑時は相席になることがあります。" },
-        hours: { en: "Tue–Sun 11:30–21:00 (Closed Mon)", ja: "火〜日 11:30〜21:00（月休）" }
+        "stationLabel": {
+          "en": "Euljiro 4-ga",
+          "ja": "乙支路4街駅"
+        },
+        "price": "₩₩",
+        "lat": 37.568212,
+        "lng": 126.998719,
+        "minPrice": 18000,
+        "reviewsTotal": 8335,
+        "score": "LEGEND · 1946",
+        "access": {
+          "en": "Walk-in / Queue",
+          "ja": "現地ウェイティング"
+        },
+        "name": {
+          "en": "Woo Lae Oak",
+          "ja": "又来屋 本店 (ウレオク)"
+        },
+        "kr": "우래옥 본점",
+        "category": {
+          "en": "Pyongyang Naengmyeon · Bulgogi",
+          "ja": "平壌冷麺・プルコギ"
+        },
+        "tags": [
+          "noodle",
+          "bbq"
+        ],
+        "hook": {
+          "en": "1946 heritage beef-broth cold noodles & Hanwoo bulgogi.",
+          "ja": "1946年創業、深い牛骨スープの平壌冷麺と韓牛プルコギ。"
+        },
+        "why": {
+          "en": "1946 heritage spot. Korean office workers and foodies praise its deep beef broth and Hanwoo bulgogi.",
+          "ja": "1946年創業の老舗。深い牛骨スープの平壌冷麺と韓牛プルコギは韓国人の定番です。"
+        },
+        "dish": {
+          "en": "Pyongyang Naengmyeon (평양냉면) & Bulgogi",
+          "ja": "平壌冷麺 ＆ 韓牛プルコギ"
+        },
+        "menu": [
+          {
+            "en": "Pyongyang Naengmyeon (Cold Buckwheat Noodles)",
+            "ja": "平壌冷麺 (ピョンヤンネンミョン)",
+            "kr": "평양냉면",
+            "price": "₩18,000"
+          },
+          {
+            "en": "Bibim Naengmyeon (Spicy Mixed Noodles)",
+            "ja": "ビビン冷麺 (辛口混ぜ冷麺)",
+            "kr": "비빔냉면",
+            "price": "₩18,000"
+          },
+          {
+            "en": "Hanwoo Bulgogi (1 serving)",
+            "ja": "韓牛プルコギ (1人前)",
+            "kr": "불고기",
+            "price": "₩42,000"
+          }
+        ],
+        "orderKr": "평양냉면 1개랑 불고기 2인분 주세요.",
+        "orderSub": {
+          "en": "1 Pyongyang Naengmyeon & 2 Bulgogi",
+          "ja": "平壌冷麺1つとプルコギ2人前ください。"
+        },
+        "tip": {
+          "en": "Visit 14:30–16:30 to avoid the 1-hour lunch queue. Solo diners can order a bowl of naengmyeon; at busy times you may be seated at a shared table.",
+          "ja": "14:30〜16:30が待ち時間少なくて狙い目です。冷麺一杯ならお一人様でも注文できます。混雑時は相席になることがあります。"
+        },
+        "hours": {
+          "en": "Tue–Sun 11:30–21:00 (Closed Mon)",
+          "ja": "火〜日 11:30〜21:00（月休）"
+        }
       },
       {
-        id: "yongsam-euljiro",
-        soloOk: false,
-        area: "euljiro",
-        stations: ["euljiro3", "euljiro4"],
-        stationLabel: { en: "Euljiro 3-ga", ja: "乙支路3街駅" },
-        price: "₩₩",
-        score: "5.0 (154)",
-        access: { en: "Evening Dining", ja: "ディナー中心" },
-        name: { en: "Yongsam Sikdang", ja: "ヨンサム食堂 乙支路" },
-        kr: "용삼식당 을지로",
-        category: { en: "Korean BBQ · Yukhoe", ja: "韓国焼肉・ユッケ" },
-        tags: ["bbq"],
-        hook: { en: "Retro Euljiro alley spot for aged pork belly & fresh yukhoe.", ja: "乙支路の路地で評判の熟成サムギョプサルと新鮮ユッケ。" },
-        why: {
-          en: "High local praise in Euljiro's retro alleys for fresh beef tartare and aged pork belly.",
-          ja: "乙支路の路地で地元評価が高い焼肉店。新鮮なユッケと熟成サムギョプサルが人気。"
-        },
-        dish: { en: "Aged Samgyeopsal & Yukhoe", ja: "熟成サムギョプサル ＆ ユッケ" },
-        menu: [
-          { en: "Aged Samgyeopsal (Pork Belly)", ja: "熟成サムギョプサル", kr: "숙성 삼겹살", price: "₩18,000" },
-          { en: "Hanwoo Yukhoe (Beef Tartare)", ja: "韓牛ユッケ", kr: "한우 육회", price: "₩28,000" },
-          { en: "Doenjang Jjigae (Soybean Stew)", ja: "テンジャンチゲ (味噌チゲ)", kr: "된장찌개", price: "₩8,000" }
+        "id": "yongsam-euljiro",
+        "soloOk": false,
+        "area": "euljiro",
+        "stations": [
+          "euljiro3",
+          "euljiro4"
         ],
-        orderKr: "삼겹살 2인분이랑 육회 1개 주세요.",
-        orderSub: { en: "2 Samgyeopsal & 1 Yukhoe", ja: "サムギョプサル2人前とユッケ1つください。" },
-        tip: { en: "Opens at 16:30. Great starting spot before Euljiro beer alleys.", ja: "16:30開店。食後に乙支路のビール通り散策もおすすめ。" },
-        hours: { en: "Daily 16:30–22:30", ja: "毎日 16:30〜22:30" }
+        "stationLabel": {
+          "en": "Euljiro 3-ga",
+          "ja": "乙支路3街駅"
+        },
+        "price": "₩₩",
+        "lat": 37.565741,
+        "lng": 126.992338,
+        "minPrice": 18000,
+        "reviewsTotal": 180,
+        "score": "5.0 (154)",
+        "access": {
+          "en": "Evening Dining",
+          "ja": "ディナー中心"
+        },
+        "name": {
+          "en": "Yongsam Sikdang",
+          "ja": "ヨンサム食堂 乙支路"
+        },
+        "kr": "용삼식당 을지로",
+        "category": {
+          "en": "Korean BBQ · Yukhoe",
+          "ja": "韓国焼肉・ユッケ"
+        },
+        "tags": [
+          "bbq"
+        ],
+        "hook": {
+          "en": "Retro Euljiro alley spot for aged pork belly & fresh yukhoe.",
+          "ja": "乙支路の路地で評判の熟成サムギョプサルと新鮮ユッケ。"
+        },
+        "why": {
+          "en": "High local praise in Euljiro's retro alleys for fresh beef tartare and aged pork belly.",
+          "ja": "乙支路の路地で地元評価が高い焼肉店。新鮮なユッケと熟成サムギョプサルが人気。"
+        },
+        "dish": {
+          "en": "Aged Samgyeopsal & Yukhoe",
+          "ja": "熟成サムギョプサル ＆ ユッケ"
+        },
+        "menu": [
+          {
+            "en": "Aged Samgyeopsal (Pork Belly)",
+            "ja": "熟成サムギョプサル",
+            "kr": "숙성 삼겹살",
+            "price": "₩18,000"
+          },
+          {
+            "en": "Hanwoo Yukhoe (Beef Tartare)",
+            "ja": "韓牛ユッケ",
+            "kr": "한우 육회",
+            "price": "₩28,000"
+          },
+          {
+            "en": "Doenjang Jjigae (Soybean Stew)",
+            "ja": "テンジャンチゲ (味噌チゲ)",
+            "kr": "된장찌개",
+            "price": "₩8,000"
+          }
+        ],
+        "orderKr": "삼겹살 2인분이랑 육회 1개 주세요.",
+        "orderSub": {
+          "en": "2 Samgyeopsal & 1 Yukhoe",
+          "ja": "サムギョプサル2人前とユッケ1つください。"
+        },
+        "tip": {
+          "en": "Opens at 16:30. Great starting spot before Euljiro beer alleys.",
+          "ja": "16:30開店。食後に乙支路のビール通り散策もおすすめ。"
+        },
+        "hours": {
+          "en": "Daily 16:30–22:30",
+          "ja": "毎日 16:30〜22:30"
+        }
       },
       {
-        id: "myeongdong-kyoza",
-        soloOk: true,
-        area: "myeongdong",
-        stations: ["myeongdong"],
-        stationLabel: { en: "Myeongdong", ja: "明洞駅" },
-        price: "₩",
-        score: "4.2 (15k+)",
-        access: { en: "Fast Turnover · Solo OK", ja: "回転速い・おひとり様OK" },
-        editor: { en: "Editor Verified", ja: "運営者実食認定" },
-        name: { en: "Myeongdong Kyoja", ja: "明洞餃子 本店" },
-        kr: "명동교자 본점",
-        category: { en: "Kalguksu · Mandu", ja: "カルグクス・蒸し餃子" },
-        tags: ["noodle", "dumpling", "solo"],
-        hook: { en: "Silky chicken-broth noodles, dumplings & punchy garlic kimchi.", ja: "濃厚鶏スープのカルグクスとジューシーな蒸し餃子。" },
-        why: {
-          en: "Rich chicken broth noodles and famous garlic kimchi. Fast service even when there's a short line.",
-          ja: "濃厚鶏スープのカルグクスと名物ニンニクキムチ。行列でも回転がとても速いです。"
-        },
-        dish: { en: "Kalguksu (칼국수) + Mandu (만두)", ja: "カルグクス ＋ マンドゥ" },
-        menu: [
-          { en: "Kalguksu (Knife-cut Chicken Noodles)", ja: "カルグクス (手打ち麺)", kr: "칼국수", price: "₩11,000" },
-          { en: "Mandu (Steamed Pork Dumplings, 10pcs)", ja: "マンドゥ (蒸し餃子 10個)", kr: "만두", price: "₩13,000" },
-          { en: "Bibim Guksu (Spicy Cold Noodles)", ja: "ビビングクス (辛口混ぜ麺)", kr: "비빔국수", price: "₩11,000" }
+        "id": "myeongdong-kyoza",
+        "soloOk": true,
+        "area": "myeongdong",
+        "stations": [
+          "myeongdong"
         ],
-        orderKr: "칼국수 1개랑 만두 1판 주세요.",
-        orderSub: { en: "1 Kalguksu & 1 Mandu", ja: "カルグクス1つとマンドゥ1皿ください。" },
-        tip: { en: "Solo dining OK. Free noodle & rice refills upon request. At peak hours solo diners may be seated at a shared table.", ja: "おひとり様OK。麺とご飯のおかわりが無料です。ピーク時は相席になることがあります。" },
-        hours: { en: "Daily 10:30–21:00", ja: "毎日 10:30〜21:00" }
+        "stationLabel": {
+          "en": "Myeongdong",
+          "ja": "明洞駅"
+        },
+        "price": "₩",
+        "lat": 37.561181,
+        "lng": 126.986083,
+        "minPrice": 11000,
+        "reviewsTotal": 15556,
+        "score": "4.2 (15k+)",
+        "access": {
+          "en": "Fast Turnover · Solo OK",
+          "ja": "回転速い・おひとり様OK"
+        },
+        "editor": {
+          "en": "Editor Verified",
+          "ja": "運営者実食認定"
+        },
+        "name": {
+          "en": "Myeongdong Kyoja",
+          "ja": "明洞餃子 本店"
+        },
+        "kr": "명동교자 본점",
+        "category": {
+          "en": "Kalguksu · Mandu",
+          "ja": "カルグクス・蒸し餃子"
+        },
+        "tags": [
+          "noodle",
+          "dumpling",
+          "solo"
+        ],
+        "hook": {
+          "en": "Silky chicken-broth noodles, dumplings & punchy garlic kimchi.",
+          "ja": "濃厚鶏スープのカルグクスとジューシーな蒸し餃子。"
+        },
+        "why": {
+          "en": "Rich chicken broth noodles and famous garlic kimchi. Fast service even when there's a short line.",
+          "ja": "濃厚鶏スープのカルグクスと名物ニンニクキムチ。行列でも回転がとても速いです。"
+        },
+        "dish": {
+          "en": "Kalguksu (칼국수) + Mandu (만두)",
+          "ja": "カルグクス ＋ マンドゥ"
+        },
+        "menu": [
+          {
+            "en": "Kalguksu (Knife-cut Chicken Noodles)",
+            "ja": "カルグクス (手打ち麺)",
+            "kr": "칼국수",
+            "price": "₩11,000"
+          },
+          {
+            "en": "Mandu (Steamed Pork Dumplings, 10pcs)",
+            "ja": "マンドゥ (蒸し餃子 10個)",
+            "kr": "만두",
+            "price": "₩13,000"
+          },
+          {
+            "en": "Bibim Guksu (Spicy Cold Noodles)",
+            "ja": "ビビングクス (辛口混ぜ麺)",
+            "kr": "비빔국수",
+            "price": "₩11,000"
+          }
+        ],
+        "orderKr": "칼국수 1개랑 만두 1판 주세요.",
+        "orderSub": {
+          "en": "1 Kalguksu & 1 Mandu",
+          "ja": "カルグクス1つとマンドゥ1皿ください。"
+        },
+        "tip": {
+          "en": "Solo dining OK. Free noodle & rice refills upon request. At peak hours solo diners may be seated at a shared table.",
+          "ja": "おひとり様OK。麺とご飯のおかわりが無料です。ピーク時は相席になることがあります。"
+        },
+        "hours": {
+          "en": "Daily 10:30–21:00",
+          "ja": "毎日 10:30〜21:00"
+        }
       },
       {
-        id: "yeji-sikdang",
-        soloOk: true,
-        area: "myeongdong",
-        stations: ["euljiro1", "myeongdong"],
-        stationLabel: { en: "Euljiro 1-ga", ja: "乙支路入口駅" },
-        price: "₩",
-        score: "4.5 (752)",
-        access: { en: "Open 05:30 · Solo OK", ja: "朝5:30〜・おひとり様OK" },
-        name: { en: "Yeji Sikdang", ja: "イェジ食堂" },
-        kr: "예지식당",
-        category: { en: "Kimchi Stew · Breakfast", ja: "キムチチゲ・朝食" },
-        tags: ["stew", "breakfast", "solo"],
-        hook: { en: "Hidden Myeongdong alley spot for 5:30 AM kimchi stew & egg roll.", ja: "明洞の路地裏で朝5時半から食べられる濃厚キムチチゲ。" },
-        why: {
-          en: "Tucked inside a tiny Myeongdong alley. Regulars love the pork kimchi jjigae and rolled omelette.",
-          ja: "明洞の路地裏にある朝5時半開店の名店。濃厚キムチチゲと玉子焼きが定番です。"
-        },
-        dish: { en: "Kimchi Jjigae (김치찌개) & Rolled Egg", ja: "キムチチゲ ＆ ケランマリ" },
-        menu: [
-          { en: "Pork Kimchi Jjigae (with Rice)", ja: "豚キムチチゲ (ご飯付き)", kr: "김치찌개", price: "₩10,000" },
-          { en: "Gyeranmari (Rolled Omelette)", ja: "ケランマリ (韓国風玉子焼き)", kr: "계란말이", price: "₩9,000" },
-          { en: "Sundubu Jjigae (Soft Tofu Stew)", ja: "スンドゥブチゲ", kr: "순두부찌개", price: "₩10,000" }
+        "id": "yeji-sikdang",
+        "soloOk": true,
+        "area": "myeongdong",
+        "stations": [
+          "euljiro1",
+          "myeongdong"
         ],
-        orderKr: "김치찌개 1인분이랑 계란말이 주세요.",
-        orderSub: { en: "1 Kimchi Stew & Rolled Egg", ja: "キムチチゲ1人前とケランマリください。" },
-        tip: { en: "Opens 05:30 AM. Rare real Korean breakfast spot in Myeongdong. Recent reviews mention cash only — bring cash.", ja: "朝5:30〜営業。明洞で本格的な韓国朝食が食べられる貴重なお店。最近の口コミでは現金のみとのこと、現金をご用意ください。" },
-        hours: { en: "Mon–Sat 05:30–21:00 (Sun ~14:00)", ja: "月〜土 05:30〜21:00（日 〜14:00）" }
+        "stationLabel": {
+          "en": "Euljiro 1-ga",
+          "ja": "乙支路入口駅"
+        },
+        "price": "₩",
+        "lat": 37.564636,
+        "lng": 126.98455,
+        "minPrice": 10000,
+        "reviewsTotal": 773,
+        "score": "4.5 (752)",
+        "access": {
+          "en": "Open 05:30 · Solo OK",
+          "ja": "朝5:30〜・おひとり様OK"
+        },
+        "name": {
+          "en": "Yeji Sikdang",
+          "ja": "イェジ食堂"
+        },
+        "kr": "예지식당",
+        "category": {
+          "en": "Kimchi Stew · Breakfast",
+          "ja": "キムチチゲ・朝食"
+        },
+        "tags": [
+          "stew",
+          "breakfast",
+          "solo"
+        ],
+        "hook": {
+          "en": "Hidden Myeongdong alley spot for 5:30 AM kimchi stew & egg roll.",
+          "ja": "明洞の路地裏で朝5時半から食べられる濃厚キムチチゲ。"
+        },
+        "why": {
+          "en": "Tucked inside a tiny Myeongdong alley. Regulars love the pork kimchi jjigae and rolled omelette.",
+          "ja": "明洞の路地裏にある朝5時半開店の名店。濃厚キムチチゲと玉子焼きが定番です。"
+        },
+        "dish": {
+          "en": "Kimchi Jjigae (김치찌개) & Rolled Egg",
+          "ja": "キムチチゲ ＆ ケランマリ"
+        },
+        "menu": [
+          {
+            "en": "Pork Kimchi Jjigae (with Rice)",
+            "ja": "豚キムチチゲ (ご飯付き)",
+            "kr": "김치찌개",
+            "price": "₩10,000"
+          },
+          {
+            "en": "Gyeranmari (Rolled Omelette)",
+            "ja": "ケランマリ (韓国風玉子焼き)",
+            "kr": "계란말이",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Sundubu Jjigae (Soft Tofu Stew)",
+            "ja": "スンドゥブチゲ",
+            "kr": "순두부찌개",
+            "price": "₩10,000"
+          }
+        ],
+        "orderKr": "김치찌개 1인분이랑 계란말이 주세요.",
+        "orderSub": {
+          "en": "1 Kimchi Stew & Rolled Egg",
+          "ja": "キムチチゲ1人前とケランマリください。"
+        },
+        "tip": {
+          "en": "Opens 05:30 AM. Rare real Korean breakfast spot in Myeongdong. Recent reviews mention cash only — bring cash.",
+          "ja": "朝5:30〜営業。明洞で本格的な韓国朝食が食べられる貴重なお店。最近の口コミでは現金のみとのこと、現金をご用意ください。"
+        },
+        "hours": {
+          "en": "Mon–Sat 05:30–21:00 (Sun ~14:00)",
+          "ja": "月〜土 05:30〜21:00（日 〜14:00）"
+        }
       },
       {
-        id: "geoje-namdaemun",
-        soloOk: true,
-        area: "namdaemun",
-        stations: ["hoehyeon"],
-        stationLabel: { en: "Hoehyeon", ja: "会賢駅" },
-        price: "₩",
-        score: "4.0 (232)",
-        access: { en: "Kalguksu Alley · Counter seats", ja: "カルグクス横丁・カウンター席" },
-        name: { en: "Geoje Sikdang", ja: "巨済食堂 (コジェ食堂)" },
-        kr: "거제식당",
-        category: { en: "Kalguksu · Boribap", ja: "カルグクス・ポリパプ" },
-        tags: ["noodle", "rice", "breakfast", "solo"],
-        hook: { en: "Namdaemun kalguksu-alley regular: one order brings kalguksu, boribap and a small naengmyeon.", ja: "南大門カルグクス横丁の定番。1つ頼むとカルグクス・ポリパプ・小さな冷麺が付いてきます。" },
-        why: {
-          en: "One of the old stalls in Namdaemun Market's covered kalguksu alley: order boribap, chal-bap or kalguksu and the set comes with noodles, a small naengmyeon and doenjang soup — three dishes for one price (around ₩9,000–10,000). Counter seating in a tight, busy market lane, open from 6 a.m., and unlike most of the alley it opens Sundays too. Google 4.0 across 232 reviews.",
-          ja: "南大門市場の屋根付きカルグクス横丁にある老舗のひとつ。ポリパプ・チャルパプ・カルグクスを頼むと、麺に小さな冷麺、味噌汁が付いたセットになり、3品で1人分の値段（9,000〜10,000ウォンほど）。狭く賑やかな市場の路地のカウンター席で、朝6時開店。横丁の多くと違い日曜も営業します。Google 4.0（232件）。"
-        },
-        dish: { en: "Boribap set (보리밥+칼국수+냉면)", ja: "ポリパプセット（ポリパプ＋カルグクス＋冷麺）" },
-        menu: [
-          { en: "Boribap + kalguksu + naengmyeon set", ja: "ポリパプ＋カルグクス＋冷麺セット", kr: "보리밥+칼국수+냉면", price: "₩9,000" },
-          { en: "Chal-bap + kalguksu + naengmyeon set", ja: "チャルパプ＋カルグクス＋冷麺セット", kr: "찰밥+칼국수+냉면", price: "₩12,000" },
-          { en: "Kalguksu + naengmyeon", ja: "カルグクス＋冷麺", kr: "칼국수+냉면", price: "₩9,000" },
-          { en: "Kalguksu (knife-cut noodles)", ja: "カルグクス", kr: "칼국수", price: "₩4,500" },
-          { en: "Boribap (barley rice)", ja: "ポリパプ（麦ご飯）", kr: "보리밥", price: "₩7,000" }
+        "id": "geoje-namdaemun",
+        "soloOk": true,
+        "area": "namdaemun",
+        "stations": [
+          "hoehyeon"
         ],
-        orderKr: "보리밥+칼국수+냉면 세트 하나 주세요.",
-        orderSub: { en: "One boribap set with kalguksu and naengmyeon", ja: "ポリパプ＋カルグクス＋冷麺セットを1つください。" },
-        tip: { en: "Mon–Sat 06:00–20:30, Sun 07:00–20:00. One order per person — the set alone is a full meal. Sit at the counter wherever a seat opens.", ja: "月〜土 06:00〜20:30、日 07:00〜20:00。1人1注文制で、セットだけで十分な量です。空いたカウンター席に座ってください。" },
-        hours: { en: "Mon–Sat 06:00–20:30 / Sun 07:00–20:00", ja: "月〜土 06:00〜20:30 / 日 07:00〜20:00" }
+        "stationLabel": {
+          "en": "Hoehyeon",
+          "ja": "会賢駅"
+        },
+        "price": "₩",
+        "lat": 37.558291,
+        "lng": 126.977115,
+        "minPrice": 4500,
+        "reviewsTotal": 239,
+        "score": "4.0 (232)",
+        "access": {
+          "en": "Kalguksu Alley · Counter seats",
+          "ja": "カルグクス横丁・カウンター席"
+        },
+        "name": {
+          "en": "Geoje Sikdang",
+          "ja": "巨済食堂 (コジェ食堂)"
+        },
+        "kr": "거제식당",
+        "category": {
+          "en": "Kalguksu · Boribap",
+          "ja": "カルグクス・ポリパプ"
+        },
+        "tags": [
+          "noodle",
+          "rice",
+          "breakfast",
+          "solo"
+        ],
+        "hook": {
+          "en": "Namdaemun kalguksu-alley regular: one order brings kalguksu, boribap and a small naengmyeon.",
+          "ja": "南大門カルグクス横丁の定番。1つ頼むとカルグクス・ポリパプ・小さな冷麺が付いてきます。"
+        },
+        "why": {
+          "en": "One of the old stalls in Namdaemun Market's covered kalguksu alley: order boribap, chal-bap or kalguksu and the set comes with noodles, a small naengmyeon and doenjang soup — three dishes for one price (around ₩9,000–10,000). Counter seating in a tight, busy market lane, open from 6 a.m., and unlike most of the alley it opens Sundays too. Google 4.0 across 232 reviews.",
+          "ja": "南大門市場の屋根付きカルグクス横丁にある老舗のひとつ。ポリパプ・チャルパプ・カルグクスを頼むと、麺に小さな冷麺、味噌汁が付いたセットになり、3品で1人分の値段（9,000〜10,000ウォンほど）。狭く賑やかな市場の路地のカウンター席で、朝6時開店。横丁の多くと違い日曜も営業します。Google 4.0（232件）。"
+        },
+        "dish": {
+          "en": "Boribap set (보리밥+칼국수+냉면)",
+          "ja": "ポリパプセット（ポリパプ＋カルグクス＋冷麺）"
+        },
+        "menu": [
+          {
+            "en": "Boribap + kalguksu + naengmyeon set",
+            "ja": "ポリパプ＋カルグクス＋冷麺セット",
+            "kr": "보리밥+칼국수+냉면",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Chal-bap + kalguksu + naengmyeon set",
+            "ja": "チャルパプ＋カルグクス＋冷麺セット",
+            "kr": "찰밥+칼국수+냉면",
+            "price": "₩12,000"
+          },
+          {
+            "en": "Kalguksu + naengmyeon",
+            "ja": "カルグクス＋冷麺",
+            "kr": "칼국수+냉면",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Kalguksu (knife-cut noodles)",
+            "ja": "カルグクス",
+            "kr": "칼국수",
+            "price": "₩4,500"
+          },
+          {
+            "en": "Boribap (barley rice)",
+            "ja": "ポリパプ（麦ご飯）",
+            "kr": "보리밥",
+            "price": "₩7,000"
+          }
+        ],
+        "orderKr": "보리밥+칼국수+냉면 세트 하나 주세요.",
+        "orderSub": {
+          "en": "One boribap set with kalguksu and naengmyeon",
+          "ja": "ポリパプ＋カルグクス＋冷麺セットを1つください。"
+        },
+        "tip": {
+          "en": "Mon–Sat 06:00–20:30, Sun 07:00–20:00. One order per person — the set alone is a full meal. Sit at the counter wherever a seat opens.",
+          "ja": "月〜土 06:00〜20:30、日 07:00〜20:00。1人1注文制で、セットだけで十分な量です。空いたカウンター席に座ってください。"
+        },
+        "hours": {
+          "en": "Mon–Sat 06:00–20:30 / Sun 07:00–20:00",
+          "ja": "月〜土 06:00〜20:30 / 日 07:00〜20:00"
+        }
       },
       {
-        id: "ujeong-namdaemun",
-        soloOk: true,
-        area: "namdaemun",
-        stations: ["hoehyeon"],
-        stationLabel: { en: "Hoehyeon", ja: "会賢駅" },
-        price: "₩",
-        score: "4.7 (62)",
-        access: { en: "Market Alley · Solo OK", ja: "市場路地・おひとり様OK" },
-        editor: { en: "Editor Verified", ja: "運営者実食認定" },
-        name: { en: "Ujeong Sikdang", ja: "ウジョン食堂" },
-        kr: "우정식당",
-        category: { en: "Korean Home Cooking", ja: "韓国市場定食" },
-        tags: ["stew", "solo"],
-        hook: { en: "Honest, affordable Korean stews tucked inside Namdaemun Market.", ja: "南大門市場の穴場食堂。気取らない本場のチゲ定食。" },
-        why: {
-          en: "High local rating tucked in Hoehyeon / Namdaemun Market. Honest, affordable Korean comfort stews.",
-          ja: "南大門市場内で地元評価が高い穴場食堂。気取らない本場の韓国定食が味わえます。"
-        },
-        dish: { en: "Today's Korean Stew & Side Dishes", ja: "日替わりチゲ定食" },
-        menu: [
-          { en: "Kkori Gomtang (Oxtail Soup)", ja: "コリコムタン (牛テールスープ)", kr: "꼬리곰탕", price: "₩22,000" },
-          { en: "Kimchi / Doenjang Jjigae Set", ja: "キムチ／テンジャンチゲ定食", kr: "김치/된장찌개", price: "₩9,000" },
-          { en: "Jeyuk Bokkeum (Spicy Stir-fried Pork)", ja: "チェユクポックム (豚の辛炒め)", kr: "제육볶음", price: "₩10,000" }
+        "id": "ujeong-namdaemun",
+        "soloOk": true,
+        "area": "namdaemun",
+        "stations": [
+          "hoehyeon"
         ],
-        orderKr: "식사 1인분 추천 메뉴로 주세요.",
-        orderSub: { en: "1 recommended meal set", ja: "おすすめの定食を1人前ください。" },
-        tip: { en: "Weekday break 15:00–16:30. Closed Sundays.", ja: "平日15:00〜16:30は休憩時間、日曜定休です。" },
-        hours: { en: "Mon–Fri 10:00–20:30 (Sat ~16:00)", ja: "月〜金 10:00〜20:30（土 〜16:00）" }
+        "stationLabel": {
+          "en": "Hoehyeon",
+          "ja": "会賢駅"
+        },
+        "price": "₩",
+        "lat": 37.559801,
+        "lng": 126.976785,
+        "minPrice": 9000,
+        "reviewsTotal": 105,
+        "score": "4.7 (62)",
+        "access": {
+          "en": "Market Alley · Solo OK",
+          "ja": "市場路地・おひとり様OK"
+        },
+        "editor": {
+          "en": "Editor Verified",
+          "ja": "運営者実食認定"
+        },
+        "name": {
+          "en": "Ujeong Sikdang",
+          "ja": "ウジョン食堂"
+        },
+        "kr": "우정식당",
+        "category": {
+          "en": "Korean Home Cooking",
+          "ja": "韓国市場定食"
+        },
+        "tags": [
+          "stew",
+          "solo"
+        ],
+        "hook": {
+          "en": "Honest, affordable Korean stews tucked inside Namdaemun Market.",
+          "ja": "南大門市場の穴場食堂。気取らない本場のチゲ定食。"
+        },
+        "why": {
+          "en": "High local rating tucked in Hoehyeon / Namdaemun Market. Honest, affordable Korean comfort stews.",
+          "ja": "南大門市場内で地元評価が高い穴場食堂。気取らない本場の韓国定食が味わえます。"
+        },
+        "dish": {
+          "en": "Today's Korean Stew & Side Dishes",
+          "ja": "日替わりチゲ定食"
+        },
+        "menu": [
+          {
+            "en": "Kkori Gomtang (Oxtail Soup)",
+            "ja": "コリコムタン (牛テールスープ)",
+            "kr": "꼬리곰탕",
+            "price": "₩22,000"
+          },
+          {
+            "en": "Kimchi / Doenjang Jjigae Set",
+            "ja": "キムチ／テンジャンチゲ定食",
+            "kr": "김치/된장찌개",
+            "price": "₩9,000"
+          },
+          {
+            "en": "Jeyuk Bokkeum (Spicy Stir-fried Pork)",
+            "ja": "チェユクポックム (豚の辛炒め)",
+            "kr": "제육볶음",
+            "price": "₩10,000"
+          }
+        ],
+        "orderKr": "식사 1인분 추천 메뉴로 주세요.",
+        "orderSub": {
+          "en": "1 recommended meal set",
+          "ja": "おすすめの定食を1人前ください。"
+        },
+        "tip": {
+          "en": "Weekday break 15:00–16:30. Closed Sundays.",
+          "ja": "平日15:00〜16:30は休憩時間、日曜定休です。"
+        },
+        "hours": {
+          "en": "Mon–Fri 10:00–20:30 (Sat ~16:00)",
+          "ja": "月〜金 10:00〜20:30（土 〜16:00）"
+        }
       },
       {
-        id: "yeonhaejang-sindang",
-        soloOk: false,
-        area: "sindang",
-        stations: ["sindang"],
-        stationLabel: { en: "Sindang", ja: "新堂駅" },
-        price: "₩₩",
-        score: "4.7 (299)",
-        access: { en: "Naver Local Hot Spot", ja: "新堂の人気ローカル店" },
-        name: { en: "Yeonhaejang", ja: "ヨンヘジャン (新堂)" },
-        kr: "연해장",
-        category: { en: "Gopchang Hotpot", ja: "コプチャン鍋・韓食" },
-        tags: ["stew", "bbq"],
-        hook: { en: "Trending Sindang spot for rich beef intestine hotpot.", ja: "いま韓国の若者に人気の新堂エリア、濃厚ホルモン鍋。" },
-        why: {
-          en: "Trending Sindang neighborhood spot loved by Seoul locals for rich beef intestine hotpot and cozy drinks.",
-          ja: "いま韓国の若者に人気の新堂エリアにある名店。濃厚なホルモン鍋とお酒の相性が最高です。"
-        },
-        dish: { en: "Gopchang Jeongol (곱창전골)", ja: "コプチャンチョンゴル（ホルモン鍋）" },
-        menu: [
-          { en: "Hanwoo Gopchang Jeongol (Small / Med)", ja: "韓牛コプチャン鍋 (小・中)", kr: "한우 곱창전골", price: "₩39,000~" },
-          { en: "Yukhoe (Beef Tartare)", ja: "韓牛ユッケ", kr: "육회", price: "₩26,000" },
-          { en: "Fried Rice Add-on (Bokkeumbap)", ja: "シメのポックンパ (焼き飯)", kr: "볶음밥", price: "₩4,000" }
+        "id": "yeonhaejang-sindang",
+        "soloOk": false,
+        "area": "sindang",
+        "stations": [
+          "sindang"
         ],
-        orderKr: "곱창전골 소자 1개 주세요.",
-        orderSub: { en: "1 Small Gopchang Hotpot", ja: "コプチャンチョンゴル小サイズを1つください。" },
-        tip: { en: "Opens 16:00 weekdays, 12:00 weekends.", ja: "平日は16:00〜、週末は12:00〜営業しています。" },
-        hours: { en: "Mon–Fri 16:00–23:00 / Sat–Sun 12:00–23:00", ja: "平日 16:00〜23:00 / 土日 12:00〜23:00" }
+        "stationLabel": {
+          "en": "Sindang",
+          "ja": "新堂駅"
+        },
+        "price": "₩₩",
+        "lat": 37.564833,
+        "lng": 127.021868,
+        "minPrice": 26000,
+        "reviewsTotal": 457,
+        "score": "4.7 (299)",
+        "access": {
+          "en": "Naver Local Hot Spot",
+          "ja": "新堂の人気ローカル店"
+        },
+        "name": {
+          "en": "Yeonhaejang",
+          "ja": "ヨンヘジャン (新堂)"
+        },
+        "kr": "연해장",
+        "category": {
+          "en": "Gopchang Hotpot",
+          "ja": "コプチャン鍋・韓食"
+        },
+        "tags": [
+          "stew",
+          "bbq"
+        ],
+        "hook": {
+          "en": "Trending Sindang spot for rich beef intestine hotpot.",
+          "ja": "いま韓国の若者に人気の新堂エリア、濃厚ホルモン鍋。"
+        },
+        "why": {
+          "en": "Trending Sindang neighborhood spot loved by Seoul locals for rich beef intestine hotpot and cozy drinks.",
+          "ja": "いま韓国の若者に人気の新堂エリアにある名店。濃厚なホルモン鍋とお酒の相性が最高です。"
+        },
+        "dish": {
+          "en": "Gopchang Jeongol (곱창전골)",
+          "ja": "コプチャンチョンゴル（ホルモン鍋）"
+        },
+        "menu": [
+          {
+            "en": "Hanwoo Gopchang Jeongol (Small / Med)",
+            "ja": "韓牛コプチャン鍋 (小・中)",
+            "kr": "한우 곱창전골",
+            "price": "₩39,000~"
+          },
+          {
+            "en": "Yukhoe (Beef Tartare)",
+            "ja": "韓牛ユッケ",
+            "kr": "육회",
+            "price": "₩26,000"
+          },
+          {
+            "en": "Fried Rice Add-on (Bokkeumbap)",
+            "ja": "シメのポックンパ (焼き飯)",
+            "kr": "볶음밥",
+            "price": "₩4,000"
+          }
+        ],
+        "orderKr": "곱창전골 소자 1개 주세요.",
+        "orderSub": {
+          "en": "1 Small Gopchang Hotpot",
+          "ja": "コプチャンチョンゴル小サイズを1つください。"
+        },
+        "tip": {
+          "en": "Opens 16:00 weekdays, 12:00 weekends.",
+          "ja": "平日は16:00〜、週末は12:00〜営業しています。"
+        },
+        "hours": {
+          "en": "Mon–Fri 16:00–23:00 / Sat–Sun 12:00–23:00",
+          "ja": "平日 16:00〜23:00 / 土日 12:00〜23:00"
+        }
       },
       {
-        id: "badayakbang-sindang",
-        soloOk: false,
-        area: "sindang",
-        stations: ["sindang"],
-        stationLabel: { en: "Sindang", ja: "新堂駅" },
-        price: "₩₩",
-        score: "5.0 (72)",
-        access: { en: "Sindang Hip Alley", ja: "新堂ヒップ路地" },
-        name: { en: "Bada Yakbang", ja: "パダヤクバン 新堂店" },
-        kr: "바다약방 신당점",
-        category: { en: "Seafood · Korean Pub", ja: "海鮮・韓国居酒屋" },
-        tags: ["seafood"],
-        hook: { en: "Fresh Korean seafood plates in a retro apothecary alley bar.", ja: "レトロな路地の人気海鮮居酒屋。旬の海鮮盛り合わせが名物。" },
-        why: {
-          en: "Perfect 5.0 rating in Sindang's 'Hipdang-dong' alley. Fresh Korean seafood plates in a retro apothecary interior.",
-          ja: "「ヒップ堂洞」と呼ばれる新堂の路地で高評価の海鮮居酒屋。レトロな雰囲気と新鮮な海鮮が魅力です。"
-        },
-        dish: { en: "Seasonal Seafood Plate (제철 해산물)", ja: "旬の海鮮盛り合わせ" },
-        menu: [
-          { en: "Seasonal Sashimi & Seafood Platter", ja: "旬の刺身＆海鮮盛り合わせ", kr: "제철 모둠 해산물", price: "₩45,000~" },
-          { en: "Seafood Ramen / Hotpot", ja: "海鮮ラーメン／海鮮鍋", kr: "해물라면", price: "₩12,000" },
-          { en: "Grilled Shellfish / Abalone", ja: "アワビ・貝焼き", kr: "전복버터구이", price: "₩25,000" }
+        "id": "badayakbang-sindang",
+        "soloOk": false,
+        "area": "sindang",
+        "stations": [
+          "sindang"
         ],
-        orderKr: "오늘 추천 해산물 메뉴로 주세요.",
-        orderSub: { en: "Today's recommended seafood plate", ja: "今日のおすすめ海鮮メニューをお願いします。" },
-        tip: { en: "Sindang is Seoul's rising evening foodie neighborhood near Dongdaemun.", ja: "東大門からも近く、夜にゆっくり飲むのにぴったりのエリアです。" },
-        hours: { en: "Evening hours (check map before visiting)", ja: "夕方〜夜営業（訪問前に地図で確認）" }
+        "stationLabel": {
+          "en": "Sindang",
+          "ja": "新堂駅"
+        },
+        "price": "₩₩",
+        "lat": 37.563998,
+        "lng": 127.017409,
+        "minPrice": 12000,
+        "reviewsTotal": 79,
+        "score": "5.0 (72)",
+        "access": {
+          "en": "Sindang Hip Alley",
+          "ja": "新堂ヒップ路地"
+        },
+        "name": {
+          "en": "Bada Yakbang",
+          "ja": "パダヤクバン 新堂店"
+        },
+        "kr": "바다약방 신당점",
+        "category": {
+          "en": "Seafood · Korean Pub",
+          "ja": "海鮮・韓国居酒屋"
+        },
+        "tags": [
+          "seafood"
+        ],
+        "hook": {
+          "en": "Fresh Korean seafood plates in a retro apothecary alley bar.",
+          "ja": "レトロな路地の人気海鮮居酒屋。旬の海鮮盛り合わせが名物。"
+        },
+        "why": {
+          "en": "Perfect 5.0 rating in Sindang's 'Hipdang-dong' alley. Fresh Korean seafood plates in a retro apothecary interior.",
+          "ja": "「ヒップ堂洞」と呼ばれる新堂の路地で高評価の海鮮居酒屋。レトロな雰囲気と新鮮な海鮮が魅力です。"
+        },
+        "dish": {
+          "en": "Seasonal Seafood Plate (제철 해산물)",
+          "ja": "旬の海鮮盛り合わせ"
+        },
+        "menu": [
+          {
+            "en": "Seasonal Sashimi & Seafood Platter",
+            "ja": "旬の刺身＆海鮮盛り合わせ",
+            "kr": "제철 모둠 해산물",
+            "price": "₩45,000~"
+          },
+          {
+            "en": "Seafood Ramen / Hotpot",
+            "ja": "海鮮ラーメン／海鮮鍋",
+            "kr": "해물라면",
+            "price": "₩12,000"
+          },
+          {
+            "en": "Grilled Shellfish / Abalone",
+            "ja": "アワビ・貝焼き",
+            "kr": "전복버터구이",
+            "price": "₩25,000"
+          }
+        ],
+        "orderKr": "오늘 추천 해산물 메뉴로 주세요.",
+        "orderSub": {
+          "en": "Today's recommended seafood plate",
+          "ja": "今日のおすすめ海鮮メニューをお願いします。"
+        },
+        "tip": {
+          "en": "Sindang is Seoul's rising evening foodie neighborhood near Dongdaemun.",
+          "ja": "東大門からも近く、夜にゆっくり飲むのにぴったりのエリアです。"
+        },
+        "hours": {
+          "en": "Evening hours (check map before visiting)",
+          "ja": "夕方〜夜営業（訪問前に地図で確認）"
+        }
       },
       {
         "id": "mugyodong-bukeo",
-        soloOk: true,
+        "soloOk": true,
         "area": "cityhall",
         "stations": [
           "cityhall",
@@ -2760,6 +3477,10 @@
           "ja": "市庁駅"
         },
         "price": "₩",
+        "lat": 37.567734,
+        "lng": 126.979852,
+        "minPrice": 11000,
+        "reviewsTotal": 4540,
         "score": "4.6",
         "scoreSrc": "kakao",
         "scoreCount": 517,
@@ -2823,7 +3544,7 @@
       },
       {
         "id": "miseongok",
-        soloOk: true,
+        "soloOk": true,
         "area": "myeongdong",
         "stations": [
           "myeongdong"
@@ -2833,6 +3554,10 @@
           "ja": "明洞駅"
         },
         "price": "₩₩",
+        "lat": 37.564171,
+        "lng": 126.983937,
+        "minPrice": 13000,
+        "reviewsTotal": 1928,
         "score": "4.0",
         "scoreSrc": "kakao",
         "scoreCount": 357,
@@ -2911,7 +3636,7 @@
       },
       {
         "id": "bakssi-hwaro",
-        soloOk: false,
+        "soloOk": false,
         "area": "cityhall",
         "stations": [
           "cityhall",
@@ -2922,6 +3647,10 @@
           "ja": "市庁駅"
         },
         "price": "₩₩₩",
+        "lat": 37.562346,
+        "lng": 126.978065,
+        "minPrice": 17000,
+        "reviewsTotal": 612,
         "score": "4.9",
         "scoreSrc": "kakao",
         "scoreCount": 423,
@@ -3001,7 +3730,7 @@
       },
       {
         "id": "jeonju-yu-halmeoni",
-        soloOk: true,
+        "soloOk": true,
         "area": "cityhall",
         "stations": [
           "cityhall",
@@ -3012,6 +3741,10 @@
           "ja": "市庁駅"
         },
         "price": "₩₩",
+        "lat": 37.562978,
+        "lng": 126.978342,
+        "minPrice": 9000,
+        "reviewsTotal": 658,
         "score": "4.8",
         "scoreSrc": "kakao",
         "scoreCount": 318,
@@ -3093,7 +3826,7 @@
       },
       {
         "id": "ojang-galbi",
-        soloOk: false,
+        "soloOk": false,
         "area": "chungmuro",
         "stations": [
           "euljiro4",
@@ -3104,6 +3837,10 @@
           "ja": "乙支路4街駅"
         },
         "price": "₩₩₩",
+        "lat": 37.564633,
+        "lng": 127.000045,
+        "minPrice": 21000,
+        "reviewsTotal": 395,
         "score": "4.9",
         "scoreSrc": "kakao",
         "scoreCount": 96,
@@ -3183,7 +3920,7 @@
       },
       {
         "id": "sarangbang-kalguksu",
-        soloOk: true,
+        "soloOk": true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -3193,6 +3930,10 @@
           "ja": "忠武路駅"
         },
         "price": "₩",
+        "lat": 37.563267,
+        "lng": 126.99133,
+        "minPrice": 8000,
+        "reviewsTotal": 1792,
         "score": "4.3",
         "scoreSrc": "kakao",
         "scoreCount": 504,
@@ -3267,7 +4008,7 @@
       },
       {
         "id": "jikhwa-jangin",
-        soloOk: false,
+        "soloOk": false,
         "area": "sindang",
         "stations": [
           "sindang"
@@ -3277,6 +4018,10 @@
           "ja": "新堂駅"
         },
         "price": "₩₩",
+        "lat": 37.56572,
+        "lng": 127.023161,
+        "minPrice": 16000,
+        "reviewsTotal": 667,
         "score": "4.8",
         "scoreSrc": "kakao",
         "scoreCount": 325,
@@ -3350,7 +4095,7 @@
       },
       {
         "id": "yeongnam-sundae",
-        soloOk: true,
+        "soloOk": true,
         "area": "sindang",
         "stations": [
           "yaksu",
@@ -3361,6 +4106,10 @@
           "ja": "薬水駅"
         },
         "price": "₩",
+        "lat": 37.564816,
+        "lng": 127.017377,
+        "minPrice": 10000,
+        "reviewsTotal": 362,
         "score": "4.4",
         "scoreSrc": "kakao",
         "scoreCount": 104,
@@ -3424,7 +4173,7 @@
       },
       {
         "id": "huihui-katsu",
-        soloOk: true,
+        "soloOk": true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -3434,6 +4183,10 @@
           "ja": "忠武路駅"
         },
         "price": "₩₩",
+        "lat": 37.560306,
+        "lng": 126.995185,
+        "minPrice": 12000,
+        "reviewsTotal": 188,
         "score": "4.6",
         "scoreSrc": "kakao",
         "scoreCount": 107,
@@ -3514,7 +4267,7 @@
       },
       {
         "id": "yeongdeok-mulhoe",
-        soloOk: true,
+        "soloOk": true,
         "area": "seoulstation",
         "stations": [
           "seoulstation"
@@ -3524,6 +4277,10 @@
           "ja": "ソウル駅"
         },
         "price": "₩₩",
+        "lat": 37.557932,
+        "lng": 126.969052,
+        "minPrice": 8000,
+        "reviewsTotal": 168,
         "score": "4.1",
         "scoreSrc": "kakao",
         "scoreCount": 46,
@@ -3604,7 +4361,7 @@
       },
       {
         "id": "bonga-dakhanmari",
-        soloOk: false,
+        "soloOk": false,
         "area": "euljiro",
         "stations": [
           "euljiro3",
@@ -3615,6 +4372,10 @@
           "ja": "乙支路3街駅"
         },
         "price": "₩₩",
+        "lat": 37.563528,
+        "lng": 126.991964,
+        "minPrice": 24000,
+        "reviewsTotal": 341,
         "score": "4.5",
         "scoreSrc": "kakao",
         "scoreCount": 137,
@@ -3695,7 +4456,7 @@
       },
       {
         "id": "dongdae-dakhanmari",
-        soloOk: false,
+        "soloOk": false,
         "area": "chungmuro",
         "stations": [
           "chungmuro",
@@ -3706,6 +4467,10 @@
           "ja": "忠武路駅"
         },
         "price": "₩₩",
+        "lat": 37.560993,
+        "lng": 126.997424,
+        "minPrice": 32000,
+        "reviewsTotal": 679,
         "score": "4.3",
         "scoreSrc": "kakao",
         "scoreCount": 201,
@@ -3786,7 +4551,7 @@
       },
       {
         "id": "kamegol-mandu",
-        soloOk: true,
+        "soloOk": true,
         "area": "namdaemun",
         "stations": [
           "hoehyeon"
@@ -3796,6 +4561,10 @@
           "ja": "会賢駅"
         },
         "price": "₩",
+        "lat": 37.558355,
+        "lng": 126.977115,
+        "minPrice": 6000,
+        "reviewsTotal": 1376,
         "score": "3.9",
         "scoreSrc": "kakao",
         "scoreCount": 422,
@@ -3874,7 +4643,7 @@
       },
       {
         "id": "namhae-kalguksu",
-        soloOk: true,
+        "soloOk": true,
         "area": "namdaemun",
         "stations": [
           "hoehyeon"
@@ -3884,6 +4653,10 @@
           "ja": "会賢駅"
         },
         "price": "₩",
+        "lat": 37.558309,
+        "lng": 126.977009,
+        "minPrice": 9000,
+        "reviewsTotal": 163,
         "score": "3.7 (120)",
         "scoreSrc": "google",
         "scoreCount": 120,
@@ -3958,11 +4731,10 @@
           "en": "Mon–Sat 06:00–21:00 (Closed Sun)",
           "ja": "月〜土 06:00〜21:00（日休）"
         }
-      }
-,
+      },
       {
         "id": "jangchung-jokbal",
-        soloOk: false,
+        "soloOk": false,
         "area": "jangchung",
         "stations": [
           "dongdaeipgu"
@@ -3972,6 +4744,10 @@
           "ja": "東大入口駅"
         },
         "price": "₩₩₩",
+        "lat": 37.560285,
+        "lng": 127.006066,
+        "minPrice": 30000,
+        "reviewsTotal": 1827,
         "score": "4.2",
         "scoreSrc": "google",
         "scoreCount": 1490,
@@ -4051,7 +4827,7 @@
       },
       {
         "id": "geumdwaeji",
-        soloOk: false,
+        "soloOk": false,
         "area": "sindang",
         "stations": [
           "yaksu"
@@ -4061,6 +4837,10 @@
           "ja": "薬水駅"
         },
         "price": "₩₩₩",
+        "lat": 37.557059,
+        "lng": 127.01168,
+        "minPrice": 19000,
+        "reviewsTotal": 3103,
         "score": "4.3",
         "scoreSrc": "google",
         "scoreCount": 3101,
@@ -4140,7 +4920,7 @@
       },
       {
         "id": "baeksong",
-        soloOk: false,
+        "soloOk": false,
         "area": "sindang",
         "stations": [
           "sindang"
@@ -4150,6 +4930,10 @@
           "ja": "新堂駅"
         },
         "price": "₩₩₩",
+        "lat": 37.564766,
+        "lng": 127.013469,
+        "minPrice": 34000,
+        "reviewsTotal": 875,
         "score": "4.7",
         "scoreSrc": "google",
         "scoreCount": 765,
@@ -4229,7 +5013,7 @@
       },
       {
         "id": "chungmuro-hanyangjip",
-        soloOk: false,
+        "soloOk": false,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -4239,6 +5023,10 @@
           "ja": "忠武路駅"
         },
         "price": "₩₩",
+        "lat": 37.561808,
+        "lng": 126.992392,
+        "minPrice": 10000,
+        "reviewsTotal": 121,
         "score": "4.9",
         "scoreSrc": "google",
         "scoreCount": 97,
@@ -4320,7 +5108,7 @@
       },
       {
         "id": "onsuban",
-        soloOk: true,
+        "soloOk": true,
         "area": "chungmuro",
         "stations": [
           "chungmuro"
@@ -4330,6 +5118,10 @@
           "ja": "忠武路駅"
         },
         "price": "₩",
+        "lat": 37.560023,
+        "lng": 126.992734,
+        "minPrice": 11000,
+        "reviewsTotal": 275,
         "score": "4.7",
         "scoreSrc": "google",
         "scoreCount": 192,
@@ -4411,7 +5203,7 @@
       },
       {
         "id": "yaksu-dakgalbi",
-        soloOk: false,
+        "soloOk": false,
         "area": "sindang",
         "stations": [
           "yaksu"
@@ -4421,6 +5213,10 @@
           "ja": "薬水駅"
         },
         "price": "₩₩",
+        "lat": 37.555086,
+        "lng": 127.009676,
+        "minPrice": 17000,
+        "reviewsTotal": 138,
         "score": "4.8",
         "scoreSrc": "google",
         "scoreCount": 92,
@@ -4500,7 +5296,7 @@
       },
       {
         "id": "tosokchon",
-        soloOk: true,
+        "soloOk": true,
         "area": "seochon",
         "stations": [
           "gyeongbokgung"
@@ -4510,6 +5306,10 @@
           "ja": "景福宮駅"
         },
         "price": "₩₩",
+        "lat": 37.577723,
+        "lng": 126.971494,
+        "minPrice": 20000,
+        "reviewsTotal": 12990,
         "score": "4.2",
         "scoreSrc": "google",
         "scoreCount": 12265,
@@ -4591,7 +5391,7 @@
       },
       {
         "id": "seochon-sikdang",
-        soloOk: true,
+        "soloOk": true,
         "area": "seochon",
         "stations": [
           "gyeongbokgung"
@@ -4601,6 +5401,10 @@
           "ja": "景福宮駅"
         },
         "price": "₩₩",
+        "lat": 37.581471,
+        "lng": 126.969999,
+        "minPrice": 11000,
+        "reviewsTotal": 182,
         "score": "4.8",
         "scoreSrc": "google",
         "scoreCount": 181,
@@ -4682,7 +5486,7 @@
       },
       {
         "id": "mijin",
-        soloOk: true,
+        "soloOk": true,
         "area": "jongno",
         "stations": [
           "gwanghwamun"
@@ -4692,6 +5496,10 @@
           "ja": "光化門駅"
         },
         "price": "₩₩",
+        "lat": 37.570845,
+        "lng": 126.979923,
+        "minPrice": 12000,
+        "reviewsTotal": 4492,
         "score": "4.1",
         "scoreSrc": "google",
         "scoreCount": 3613,
@@ -4772,7 +5580,7 @@
       },
       {
         "id": "eulji-myeonok",
-        soloOk: true,
+        "soloOk": true,
         "area": "jongno",
         "stations": [
           "jongno3"
@@ -4782,6 +5590,10 @@
           "ja": "鍾路3街駅"
         },
         "price": "₩₩",
+        "lat": 37.573727,
+        "lng": 126.988567,
+        "minPrice": 13000,
+        "reviewsTotal": 533,
         "score": "4.2",
         "scoreSrc": "google",
         "scoreCount": 244,
@@ -4862,7 +5674,7 @@
       },
       {
         "id": "gyelim",
-        soloOk: false,
+        "soloOk": false,
         "area": "jongno",
         "stations": [
           "jongno3"
@@ -4872,6 +5684,10 @@
           "ja": "鍾路3街駅"
         },
         "price": "₩₩",
+        "lat": 37.570158,
+        "lng": 126.994503,
+        "minPrice": 30000,
+        "reviewsTotal": 2103,
         "score": "4.1",
         "scoreSrc": "google",
         "scoreCount": 1747,
@@ -4952,7 +5768,7 @@
       },
       {
         "id": "ttukbaegi-jip",
-        soloOk: true,
+        "soloOk": true,
         "area": "jongno",
         "stations": [
           "jonggak"
@@ -4962,6 +5778,10 @@
           "ja": "鍾閣駅"
         },
         "price": "₩",
+        "lat": 37.569556,
+        "lng": 126.988508,
+        "minPrice": 7000,
+        "reviewsTotal": 1733,
         "score": "4.5",
         "scoreSrc": "google",
         "scoreCount": 1470,
@@ -5038,7 +5858,7 @@
       },
       {
         "id": "damssot",
-        soloOk: true,
+        "soloOk": true,
         "area": "jongno",
         "stations": [
           "jongno3"
@@ -5048,6 +5868,10 @@
           "ja": "鍾路3街駅"
         },
         "price": "₩₩",
+        "lat": 37.572972,
+        "lng": 126.989715,
+        "minPrice": 13000,
+        "reviewsTotal": 592,
         "score": "4.7",
         "scoreSrc": "google",
         "scoreCount": 589,
@@ -5128,7 +5952,7 @@
       },
       {
         "id": "buchon-yukhoe",
-        soloOk: true,
+        "soloOk": true,
         "area": "jongno",
         "stations": [
           "jongno5"
@@ -5138,6 +5962,10 @@
           "ja": "鍾路5街駅"
         },
         "price": "₩₩",
+        "lat": 37.570378,
+        "lng": 126.999932,
+        "minPrice": 11000,
+        "reviewsTotal": 2877,
         "score": "4.4",
         "scoreSrc": "google",
         "scoreCount": 2328,
@@ -5218,7 +6046,7 @@
       },
       {
         "id": "jinokhwa",
-        soloOk: false,
+        "soloOk": false,
         "area": "dongdaemun",
         "stations": [
           "dongdaemun"
@@ -5228,6 +6056,10 @@
           "ja": "東大門駅"
         },
         "price": "₩₩",
+        "lat": 37.570338,
+        "lng": 127.005696,
+        "minPrice": 33000,
+        "reviewsTotal": 9242,
         "score": "4.0",
         "scoreSrc": "google",
         "scoreCount": 8582,
@@ -5308,7 +6140,7 @@
       },
       {
         "id": "daeseongjip",
-        soloOk: false,
+        "soloOk": false,
         "area": "dongdaemun",
         "stations": [
           "sinseol"
@@ -5318,6 +6150,10 @@
           "ja": "新設洞駅"
         },
         "price": "₩₩",
+        "lat": 37.577418,
+        "lng": 127.028585,
+        "minPrice": 14000,
+        "reviewsTotal": 2520,
         "score": "4.2",
         "scoreSrc": "google",
         "scoreCount": 2165,
@@ -5398,7 +6234,7 @@
       },
       {
         "id": "yukjeon",
-        soloOk: true,
+        "soloOk": true,
         "area": "dongdaemun",
         "stations": [
           "sinseol"
@@ -5408,6 +6244,10 @@
           "ja": "新設洞駅"
         },
         "price": "₩",
+        "lat": 37.574283,
+        "lng": 127.024303,
+        "minPrice": 10000,
+        "reviewsTotal": 1529,
         "score": "4.4",
         "scoreSrc": "google",
         "scoreCount": 1522,
@@ -5488,7 +6328,7 @@
       },
       {
         "id": "hyeseong",
-        soloOk: true,
+        "soloOk": true,
         "area": "dongdaemun",
         "stations": [
           "cheongnyangni"
@@ -5498,6 +6338,10 @@
           "ja": "清涼里駅"
         },
         "price": "₩",
+        "lat": 37.583374,
+        "lng": 127.048977,
+        "minPrice": 11000,
+        "reviewsTotal": 1551,
         "score": "4.2",
         "scoreSrc": "google",
         "scoreCount": 1299,
@@ -5560,7 +6404,7 @@
       },
       {
         "id": "jeongdeunjip",
-        soloOk: false,
+        "soloOk": false,
         "area": "yongsan",
         "stations": [
           "itaewon"
@@ -5570,6 +6414,10 @@
           "ja": "梨泰院駅"
         },
         "price": "₩₩",
+        "lat": 37.535012,
+        "lng": 126.99179,
+        "minPrice": 10000,
+        "reviewsTotal": 3494,
         "score": "4.9",
         "scoreSrc": "google",
         "scoreCount": 3486,
@@ -5643,7 +6491,7 @@
       },
       {
         "id": "petra",
-        soloOk: true,
+        "soloOk": true,
         "area": "yongsan",
         "stations": [
           "noksapyeong"
@@ -5653,6 +6501,10 @@
           "ja": "緑莎坪駅"
         },
         "price": "₩₩",
+        "lat": 37.534626,
+        "lng": 126.987708,
+        "minPrice": 11000,
+        "reviewsTotal": 2633,
         "score": "4.6",
         "scoreSrc": "google",
         "scoreCount": 2376,
@@ -5733,7 +6585,7 @@
       },
       {
         "id": "locos",
-        soloOk: false,
+        "soloOk": false,
         "area": "yongsan",
         "stations": [
           "noksapyeong"
@@ -5743,6 +6595,10 @@
           "ja": "緑莎坪駅"
         },
         "price": "₩₩₩",
+        "lat": 37.539311,
+        "lng": 126.98955,
+        "minPrice": 19800,
+        "reviewsTotal": 1177,
         "score": "4.4",
         "scoreSrc": "google",
         "scoreCount": 1177,
@@ -5822,7 +6678,7 @@
       },
       {
         "id": "hannam-bukeotguk",
-        soloOk: false,
+        "soloOk": false,
         "area": "yongsan",
         "stations": [
           "hannam"
@@ -5832,6 +6688,10 @@
           "ja": "漢南駅"
         },
         "price": "₩₩",
+        "lat": 37.533934,
+        "lng": 127.008074,
+        "minPrice": 10000,
+        "reviewsTotal": 1397,
         "score": "4.1",
         "scoreSrc": "google",
         "scoreCount": 1220,
@@ -5910,11 +6770,10 @@
           "en": "Mon–Sat 08:00–22:00 / Sun 08:00–20:00",
           "ja": "月〜土 08:00〜22:00 / 日 08:00〜20:00"
         }
-      }
-,
+      },
       {
         "id": "gaya-haejang",
-        soloOk: true,
+        "soloOk": true,
         "area": "samgakji",
         "stations": [
           "sookmyung"
@@ -5924,6 +6783,10 @@
           "ja": "淑大入口駅"
         },
         "price": "₩",
+        "lat": 37.545694,
+        "lng": 126.970149,
+        "minPrice": 11000,
+        "reviewsTotal": 363,
         "score": "4.5",
         "scoreSrc": "kakao",
         "scoreCount": 209,
@@ -6005,7 +6868,7 @@
       },
       {
         "id": "hoisik",
-        soloOk: false,
+        "soloOk": false,
         "area": "anguk",
         "stations": [
           "anguk"
@@ -6015,6 +6878,10 @@
           "ja": "安国駅"
         },
         "price": "₩₩",
+        "lat": 37.577847,
+        "lng": 126.986291,
+        "minPrice": 12000,
+        "reviewsTotal": 390,
         "score": "4.6",
         "scoreSrc": "kakao",
         "scoreCount": 285,
@@ -6101,7 +6968,7 @@
       },
       {
         "id": "seongcheon-makguksu",
-        soloOk: true,
+        "soloOk": true,
         "area": "dapsimni",
         "stations": [
           "dapsimni"
@@ -6111,6 +6978,10 @@
           "ja": "踏十里駅"
         },
         "price": "₩",
+        "lat": 37.569884,
+        "lng": 127.057809,
+        "minPrice": 9000,
+        "reviewsTotal": 1270,
         "score": "4.2",
         "scoreSrc": "kakao",
         "scoreCount": 311,
@@ -6197,7 +7068,7 @@
       },
       {
         "id": "taeyang-yongsan",
-        soloOk: true,
+        "soloOk": true,
         "area": "samgakji",
         "stations": [
           "samgakji"
@@ -6207,6 +7078,10 @@
           "ja": "三角地駅"
         },
         "price": "₩₩",
+        "lat": 37.53591,
+        "lng": 126.972461,
+        "minPrice": 8000,
+        "reviewsTotal": 608,
         "score": "4.7",
         "scoreSrc": "kakao",
         "scoreCount": 366,
@@ -6289,11 +7164,10 @@
           "en": "Daily 10:30–22:00 · Last order 20:50",
           "ja": "毎日 10:30〜22:00・LO 20:50"
         }
-      }
-,
+      },
       {
         "id": "sambong-dodam",
-        soloOk: true,
+        "soloOk": true,
         "area": "jongno",
         "stations": [
           "jonggak",
@@ -6304,6 +7178,10 @@
           "ja": "鐘閣駅"
         },
         "price": "₩₩",
+        "lat": 37.572954,
+        "lng": 126.982531,
+        "minPrice": 10000,
+        "reviewsTotal": 586,
         "score": "4.8",
         "scoreSrc": "kakao",
         "scoreCount": 159,
@@ -6415,7 +7293,7 @@
       },
       {
         "id": "ilwol-katsu-gyedong",
-        soloOk: true,
+        "soloOk": true,
         "area": "anguk",
         "stations": [
           "anguk"
@@ -6425,6 +7303,10 @@
           "ja": "安国駅"
         },
         "price": "₩₩",
+        "lat": 37.578101,
+        "lng": 126.986509,
+        "minPrice": 15000,
+        "reviewsTotal": 657,
         "score": "4.7",
         "scoreSrc": "kakao",
         "scoreCount": 517,
@@ -6511,7 +7393,7 @@
       },
       {
         "id": "pigi-namyeong",
-        soloOk: false,
+        "soloOk": false,
         "area": "namyeong",
         "stations": [
           "namyeong",
@@ -6522,6 +7404,10 @@
           "ja": "南営駅"
         },
         "price": "₩₩₩",
+        "lat": 37.543521,
+        "lng": 126.973112,
+        "minPrice": 17000,
+        "reviewsTotal": 205,
         "score": "4.8",
         "scoreSrc": "kakao",
         "scoreCount": 149,
@@ -6655,7 +7541,7 @@
       },
       {
         "id": "jinmi-yukga",
-        soloOk: false,
+        "soloOk": false,
         "area": "jangan",
         "stations": [
           "janghanpyeong"
@@ -6665,6 +7551,10 @@
           "ja": "長漢坪駅"
         },
         "price": "₩₩",
+        "lat": 37.563411,
+        "lng": 127.066309,
+        "minPrice": 14000,
+        "reviewsTotal": 275,
         "score": "4.5",
         "scoreSrc": "kakao",
         "scoreCount": 58,
@@ -7204,6 +8094,8 @@
       document.getElementById("subtitle").textContent = t.subtitle;
       const scoreNoteEl = document.getElementById("scoreNote");
       if (scoreNoteEl) scoreNoteEl.textContent = t.scoreNote;
+      renderSortControls();
+      renderLocModal();
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
       const expandLinkEl = document.getElementById("expandLink");
@@ -7298,13 +8190,14 @@
       });
       visibleCount = filtered.length;
 
-      document.getElementById("countLabel").textContent = t.count(filtered.length);
+      const ordered = sortPlaces(filtered);
+      document.getElementById("countLabel").textContent = t.count(ordered.length);
       document.getElementById("hintLabel").textContent = t.hint;
 
       const grid = document.getElementById("grid");
       grid.innerHTML = "";
 
-      if (filtered.length === 0) {
+      if (ordered.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = t.empty;
@@ -7316,7 +8209,7 @@
       const guidesVisible = !onlySaved && !soloOnly && currentArea === "all" && currentStation === "all" && currentCat === "all" && !(sharedMode && sharedIds.length > 0) && searchQuery.trim() === "";
       let guideNext = 0;
 
-      filtered.forEach((p, idx) => {
+      ordered.forEach((p, idx) => {
         const card = document.createElement("article");
         card.className = "card" + (sharedMode && sharedIds.indexOf(p.id) >= 0 ? " is-shared" : "");
         const saved = isSaved(p.id);
@@ -7332,7 +8225,7 @@
           <div class="card-info">
             <div class="card-kicker">
               <span>${t.areas[p.area]} · ${p.stationLabel[currentLang]}</span>
-              <span class="card-kicker-meta">${p.soloOk ? `<span class="solo-badge">${t.soloBadge}</span>` : ""}<span>${p.price}</span></span>
+              <span class="card-kicker-meta">${distBadge(p)}${priceBadge(p)}${p.soloOk ? `<span class="solo-badge">${t.soloBadge}</span>` : ""}<span>${p.price}</span></span>
             </div>
             <h2 class="place-name">${p.name[currentLang]}</h2>
             <p class="place-hook">${p.hook[currentLang]}</p>
@@ -7590,6 +8483,7 @@
     };
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (document.getElementById("locModal").classList.contains("open")) { closeLocModal(); return; }
         if (document.getElementById("soloAskModal").classList.contains("open")) { closeSoloAsk(); return; }
         if (document.getElementById("staffModal").classList.contains("open")) { closeStaffCard(); return; }
         if (document.getElementById("expandModal").classList.contains("open")) closeRequestSheet();
@@ -7645,6 +8539,213 @@
       else orderState.opts.push(i);
       renderStaffCard();
     });
+
+    /* ---- Sort: default Random (Fisher-Yates shuffle on every page load) ---- */
+    const SORT_KEYS = ["random", "popular", "price", "nearest"];
+    const LOC_CONSENT_KEY = "chop_loc_consent"; /* sessionStorage only */
+    let currentSort = "random";
+    let randomOrder = shuffleIds();
+    let userCoords = null; /* { lat, lng } — stays in memory, never stored or sent */
+    let locPrevSort = "random";
+
+    function shuffleIds() {
+      const ids = PLACES.map((p) => p.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+      }
+      return ids;
+    }
+
+    function randomRank(id) {
+      const i = randomOrder.indexOf(id);
+      return i === -1 ? 9999 : i;
+    }
+
+    function haversineMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const rad = (d) => (d * Math.PI) / 180;
+      const dLat = rad(lat2 - lat1);
+      const dLng = rad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function distanceTo(p) {
+      if (!userCoords || typeof p.lat !== "number" || typeof p.lng !== "number") return null;
+      return haversineMeters(userCoords.lat, userCoords.lng, p.lat, p.lng);
+    }
+
+    function formatDist(m) {
+      if (m == null || !isFinite(m)) return "";
+      if (m < 1000) return `${Math.max(10, Math.round(m / 10) * 10)}m`;
+      return `${(m / 1000).toFixed(1)}km`;
+    }
+
+    function sortPlaces(list) {
+      const arr = list.slice();
+      if (currentSort === "popular") {
+        arr.sort((a, b) => (b.reviewsTotal || 0) - (a.reviewsTotal || 0) || randomRank(a.id) - randomRank(b.id));
+      } else if (currentSort === "price") {
+        arr.sort((a, b) => (a.minPrice || 1e9) - (b.minPrice || 1e9) || (b.reviewsTotal || 0) - (a.reviewsTotal || 0) || randomRank(a.id) - randomRank(b.id));
+      } else if (currentSort === "nearest" && userCoords) {
+        arr.sort((a, b) => {
+          const da = distanceTo(a);
+          const db = distanceTo(b);
+          return (da == null ? 1e12 : da) - (db == null ? 1e12 : db) || randomRank(a.id) - randomRank(b.id);
+        });
+      } else {
+        arr.sort((a, b) => randomRank(a.id) - randomRank(b.id));
+      }
+      return arr;
+    }
+
+    function distBadge(p) {
+      const m = distanceTo(p);
+      return m == null ? "" : `<span class="dist-badge">${formatDist(m)}</span>`;
+    }
+
+    function priceBadge(p) {
+      if (currentSort !== "price" || !p.minPrice) return "";
+      return `<span class="minprice-badge">${UI[currentLang].fromPrice(p.minPrice)}</span>`;
+    }
+
+    function renderSortControls() {
+      const t = UI[currentLang];
+      const labelEl = document.getElementById("sortLabel");
+      if (labelEl) labelEl.textContent = t.sorts.label;
+      const wrap = document.getElementById("sortChips");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      wrap.setAttribute("aria-label", t.sorts.label);
+      SORT_KEYS.forEach((k) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sort-chip" + (currentSort === k ? " active" : "");
+        btn.dataset.sort = k;
+        btn.textContent = t.sorts[k];
+        btn.setAttribute("aria-pressed", currentSort === k ? "true" : "false");
+        btn.onclick = () => onSortClick(k);
+        wrap.appendChild(btn);
+      });
+      if (currentSort === "random") {
+        const sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "sort-shuffle";
+        sb.id = "shuffleBtn";
+        sb.textContent = t.sorts.shuffle;
+        sb.onclick = () => {
+          randomOrder = shuffleIds();
+          render();
+          track("sort_shuffle", { lang: currentLang });
+        };
+        wrap.appendChild(sb);
+      }
+    }
+
+    function setSort(k) {
+      currentSort = k;
+      render();
+      track("sort_change", { sort: k, lang: currentLang });
+    }
+
+    function onSortClick(k) {
+      if (k === "nearest") {
+        if (sessionStorage.getItem(LOC_CONSENT_KEY) === "1") {
+          if (userCoords) { setSort("nearest"); return; }
+          requestLocation(currentSort);
+          return;
+        }
+        /* Never call geolocation before the user agrees in our own modal. */
+        openLocModal();
+        return;
+      }
+      if (k === "random") randomOrder = shuffleIds();
+      setSort(k);
+    }
+
+    function renderLocModal() {
+      const L = UI[currentLang].loc;
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set("locKicker", L.kicker);
+      set("locTitle", L.title);
+      set("locSub", L.sub);
+      set("locLblPurpose", L.lPurpose);
+      set("locPurpose", L.purpose);
+      set("locLblData", L.lData);
+      set("locData", L.data);
+      set("locLblRefuse", L.lRefuse);
+      set("locRefuse", L.refuse);
+      set("locCancel", L.cancel);
+      set("locAgree", L.agree);
+    }
+
+    function openLocModal() {
+      locPrevSort = currentSort;
+      renderLocModal();
+      document.getElementById("locModal").classList.add("open");
+      track("location_consent_open", { lang: currentLang });
+    }
+
+    function closeLocModal() {
+      const el = document.getElementById("locModal");
+      if (el) el.classList.remove("open");
+    }
+
+    function requestLocation(prevSort) {
+      const L = UI[currentLang].loc;
+      const revert = () => {
+        if (currentSort === "nearest") {
+          currentSort = prevSort === "nearest" ? "random" : prevSort;
+          render();
+        }
+      };
+      if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+        showToast(L.error);
+        revert();
+        track("location_result", { status: "unsupported", lang: currentLang });
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          currentSort = "nearest";
+          render();
+          track("location_result", { status: "ok", lang: currentLang });
+          track("sort_change", { sort: "nearest", lang: currentLang });
+        },
+        (err) => {
+          const blocked = !!err && err.code === 1;
+          showToast(blocked ? L.denied : L.error);
+          revert();
+          track("location_result", { status: blocked ? "denied" : "error", lang: currentLang });
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      );
+    }
+
+    document.getElementById("locCancel").onclick = () => {
+      closeLocModal();
+      track("location_consent", { choice: "cancel", lang: currentLang });
+    };
+    document.getElementById("locClose").onclick = () => {
+      closeLocModal();
+      track("location_consent", { choice: "cancel", lang: currentLang });
+    };
+    document.getElementById("locAgree").onclick = () => {
+      sessionStorage.setItem(LOC_CONSENT_KEY, "1");
+      closeLocModal();
+      track("location_consent", { choice: "agree", lang: currentLang });
+      requestLocation(locPrevSort);
+    };
+    document.getElementById("locModal").onclick = (e) => {
+      if (e.target.id === "locModal") {
+        closeLocModal();
+        track("location_consent", { choice: "dismiss", lang: currentLang });
+      }
+    };
+    renderLocModal();
 
     render();
   </script>
