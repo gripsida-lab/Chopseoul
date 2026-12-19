@@ -1,11 +1,11 @@
 # Chop — Seoul Local Food Guide
 
-A single-page food guide to forty-eight locally-loved spots in Seoul — **Jung-gu**
+A single-page food guide to fifty-two locally-loved spots in Seoul — **Jung-gu**
 (Myeongdong, Euljiro, Chungmuro, Bukchang-dong / City Hall, Namdaemun, Jungnim / Seoul Station,
 Sindang / Yaksu, Jangchung-dong), **Jongno-gu** (Jongno / Gwanghwamun, Ikseon-dong,
-Seochon / Gyeongbokgung, Gwangjang Market, Anguk / Bukchon), **Dongdaemun** (Dongdaemun chicken alley,
-Sinseol-dong, Cheongnyangni, Dapsimni) and **Yongsan-gu** (Itaewon, Noksapyeong / Gyeongnidan-gil,
-Hannam-dong, Samgakji / Sookmyung) — made for travelers.
+Seochon / Gyeongbokgung, Gwangjang Market, Anguk / Bukchon, Gyedong), **Dongdaemun** (Dongdaemun chicken alley,
+Sinseol-dong, Cheongnyangni, Dapsimni, Jangan-dong) and **Yongsan-gu** (Itaewon, Noksapyeong / Gyeongnidan-gil,
+Hannam-dong, Samgakji / Sookmyung, Namyeong) — made for travelers.
 
 Every spot is rated 4.0 or higher on KakaoMap or Google, except Namhae Sikdang (3.7 on Google,
 kept as a 20-year editor regular) and Woo Lae Oak (a 1946 institution listed without a score).
@@ -75,6 +75,19 @@ Four are rated on Google instead and carry `GOOGLE ★x.x`:
 | Seongcheon Makguksu | Dapsimni | 4.2 | 311 | mul/bibim makguksu ₩9,000, jeyuk ₩13,000 (Google 4.1 / 959) |
 | Taeyang (Yongsan) | Samgakji | 4.7 | 366 | whole-squid jjamppong ₩16,000 (Google 4.5 / 242) |
 
+## The 4 spots added 2026-12-19 afternoon (Kakao 4.0+ and Google 4.0+, 48 → 52)
+
+| Place | Area | Kakao | Reviews | Signature |
+| --- | --- | --- | --- | --- |
+| Sambong Dodam | Jongno (Jonggak) | 4.8 | 159 | Hanwoo beef-bone chicken kalguksu ₩10,000, torn bossam ₩35,000, minari pancake ₩16,000 (Google 4.9 / 427) |
+| Ilwol Katsu (Gyedong) | Anguk · Bukchon | 4.7 | 517 | hire-katsu ₩16,000, rosu-katsu ₩15,000, mixed katsu ₩17,000 (Google 4.8 / 140) |
+| Pigi (Namyeong) | Namyeong | 4.8 | 149 | aged cheon-samgyeop ₩17,000/150g, Pigi Special ₩19,500, lunch specials ₩16,500 (Google 4.6 / 56) |
+| Jinmi Yukga (Janghanpyeong) | Jangan-dong | 4.5 | 58 | Jeju black-pork belly ₩18,000, thick-cut samgyeop ₩14,000 (Google 4.4 / 217) |
+
+Mini-app note: the mini-app allows 100 links. It keeps Google + Kakao per spot (no Naver); where a spot has
+no Kakao place page (only a Kakao search link) the secondary search button is not shown, and one row per
+place links to the Kakao place page only (web shows 3).
+
 The editor's own verified spots (`✓ 20-Yr Regular` / `✓ Editor Verified`) are Kamegol Son Wang Mandu,
 Namhae Sikdang, Ujeong Sikdang, Myeongdong Kyoja and Miseongok.
 
@@ -88,3 +101,6 @@ mark), `favicon.png` (64², transparent), `apple-touch-icon.png` (180², white t
 because iOS paints transparency black) and `og.png` (1200×630 link preview on
 cream).
 Analytics: GA4 `G-JBK0YCM78V` with `place_view`, `map_click` and `language_switch` events.
+
+Counts: 52 spots, 49 of them at 4.0+ on the displayed score source (exceptions: Namhae Sikdang 3.7 Google,
+Kamegol 3.9 Kakao, Woo Lae Oak listed without a score).
