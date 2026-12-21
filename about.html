@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About &amp; Contact | Chop</title>
+  <meta name="description" content="Chop is a Seoul local food guide for travellers in English and Japanese — 52 spots chosen from local KakaoMap and Google reviews, with menus, Korean order cards and practical guides. No paid listings. Corrections and tips: gripsida@gmail.com." />
+  <link rel="canonical" href="https://gripsida-lab.github.io/Chopseoul/about.html" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#E03C1F" />
+  <link rel="icon" href="favicon.png" sizes="64x64" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="alternate" hreflang="en" href="https://gripsida-lab.github.io/Chopseoul/about.html" />
+  <link rel="alternate" hreflang="ja" href="https://gripsida-lab.github.io/Chopseoul/about.html" />
+  <link rel="alternate" hreflang="x-default" href="https://gripsida-lab.github.io/Chopseoul/about.html" />
+
+  <meta property="og:site_name" content="Chop" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About &amp; Contact | Chop" />
+  <meta property="og:description" content="Chop is a Seoul local food guide for travellers in English and Japanese — 52 spots chosen from local KakaoMap and Google reviews, with menus, Korean order cards and practical guides. No paid listings. Corrections and tips: gripsida@gmail.com." />
+  <meta property="og:url" content="https://gripsida-lab.github.io/Chopseoul/about.html" />
+  <meta property="og:image" content="https://gripsida-lab.github.io/Chopseoul/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About &amp; Contact | Chop" />
+  <meta name="twitter:description" content="Chop is a Seoul local food guide for travellers in English and Japanese — 52 spots chosen from local KakaoMap and Google reviews, with menus, Korean order cards and practical guides. No paid listings. Corrections and tips: gripsida@gmail.com." />
+  <meta name="twitter:image" content="https://gripsida-lab.github.io/Chopseoul/og.png" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JBK0YCM78V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-JBK0YCM78V", { page_title: "About & Contact | Chop", page_path: "/Chopseoul/about.html" });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-alt: #F6F5F2;
+      --ink: #141413;
+      --ink-muted: #6E6D68;
+      --border: #E8E6E1;
+      --accent: #E03C1F;
+      --accent-soft: #FDF0ED;
+      --gold: #D97706;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --display: "Barlow Condensed", "Do Hyeon", sans-serif;
+      --body: Pretendard, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1A1A18;
+        --surface-alt: #242421;
+        --ink: #F4F3EF;
+        --ink-muted: #9C9A93;
+        --border: #2C2C28;
+        --accent: #F2573C;
+        --accent-soft: rgba(242, 87, 60, 0.16);
+        --gold: #F59E0B;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 18px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--border); }
+
+    .brand span {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .top-cta {
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+
+    .hero { padding: 26px 0 8px; }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(32px, 7vw, 48px);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .lede { font-size: 16px; color: var(--ink-muted); margin: 0 0 18px; max-width: 40em; }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .fact {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .fact b { font-family: var(--display); font-size: 20px; font-weight: 700; }
+    .fact span { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+    }
+
+    .cta.small { font-size: 12px; padding: 9px 14px; }
+
+    section { margin-top: 34px; }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .sub { font-size: 13px; color: var(--ink-muted); margin: 0 0 16px; }
+
+    .prose p { font-size: 15px; margin: 0 0 12px; }
+    .prose strong { font-weight: 700; }
+    .prose a { color: var(--accent); text-decoration-thickness: 1px; }
+
+    .count-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      counter-reset: rules;
+    }
+
+    .count-list li {
+      position: relative;
+      padding: 10px 0 10px 34px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .count-list li:last-child { border-bottom: 1px solid var(--border); }
+
+    .count-list li::before {
+      counter-increment: rules;
+      content: counter(rules);
+      position: absolute;
+      left: 0;
+      top: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .count-list b { font-weight: 700; }
+
+    .group { margin-top: 26px; }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .group-head h2 {
+      font-family: var(--display);
+      font-size: 21px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .group-head span { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); white-space: nowrap; }
+
+    .spot {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 520px) {
+      .spot { grid-template-columns: 92px 1fr; gap: 11px; }
+    }
+
+    .spot img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .spot-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .spot h3 {
+      font-size: 16px;
+      margin: 0 0 2px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .spot .kr { font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-left: 4px; }
+
+    .spot p { font-size: 13px; margin: 6px 0 0; }
+
+    .spot .hook { color: var(--ink); }
+
+    .facts-line { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 7px; }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .tag.hours { color: var(--ink); }
+    .tag.rating { color: var(--gold); }
+
+    .spot .tip { font-size: 12px; color: var(--ink-muted); }
+    .spot .tip b { color: var(--accent); font-size: 10px; font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .menu-line {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .spot-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    .spot-links a {
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      color: var(--ink-muted);
+    }
+
+    .spot-links a.chop { border-color: var(--accent); color: var(--accent); }
+
+    .phrase {
+      display: grid;
+      gap: 12px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .phrase-row { display: grid; gap: 2px; }
+
+    .phrase-kr {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .phrase-rom { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+    .phrase-en { font-size: 12px; color: var(--ink-muted); }
+
+    .clock { list-style: none; padding: 0; margin: 0; }
+
+    .clock li {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .clock li:last-child { border-bottom: 1px solid var(--border); }
+
+    .clock time { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); }
+    .clock small { display: block; color: var(--ink-muted); font-size: 11px; }
+
+    .ja { border-top: 1px solid var(--border); padding-top: 22px; }
+    .ja p { font-size: 14px; }
+    .ja h2 { font-size: 23px; }
+    .ja dl { margin: 14px 0 0; }
+    .ja div.row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 7px 0;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .ja div.row:last-child { border-bottom: 1px solid var(--border); }
+    .ja div.row span:last-child { color: var(--ink-muted); font-size: 12px; white-space: nowrap; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .foot-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .foot-links a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--border); }
+    .prose code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About Chop & Contact",
+  "description": "What Chop is, how its 52 Seoul spots are chosen, and how to reach us with corrections, suggestions or collaboration questions.",
+  "url": "https://gripsida-lab.github.io/Chopseoul/about.html",
+  "mainEntityOfPage": "https://gripsida-lab.github.io/Chopseoul/about.html",
+  "inLanguage": ["en", "ja"],
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "publisher": { "@type": "Organization", "name": "Chop", "url": "https://gripsida-lab.github.io/Chopseoul/", "logo": { "@type": "ImageObject", "url": "https://gripsida-lab.github.io/Chopseoul/logo.png" }, "email": "gripsida@gmail.com" },
+  "isPartOf": { "@type": "WebSite", "name": "Chop — Seoul Local Food Guide", "url": "https://gripsida-lab.github.io/Chopseoul/" }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><img src="logo.png" alt="Chop" width="34" height="34" /><span>CHOP</span></a>
+      <a class="top-cta" href="./">Open the map · 52 spots</a>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">Chop · about</div>
+      <h1>About Chop &amp; Contact</h1>
+      <p class="lede">Chop is a Seoul dining guide for travellers who would rather eat where Seoul eats than where the tour bus stops. Fifty-two places, in English and Japanese — each with a menu, hours, the local rating and a Korean order card to show at the counter.</p>
+      <div class="facts"><div class="fact"><b>52</b><span>spots in Seoul</span></div><div class="fact"><b>EN · JA</b><span>two languages</span></div><div class="fact"><b>4</b><span>topic guides</span></div><div class="fact"><b>0</b><span>paid listings</span></div></div>
+      <a class="cta" href="./">Open Chop — map, menus &amp; Korean order card →</a>
+    </section>
+
+    <section class="prose">
+      <h2>What Chop is</h2>
+      <p>Choosing a restaurant in Seoul from a phone is harder than it should be. The reviews locals leave sit on KakaoMap and Naver Map, the ones a visitor opens are on Google, and the two rarely say the same thing. Chop puts them in one place: 52 spots across Jung-gu, Jongno-gu, Dongdaemun and Yongsan-gu — Myeongdong, Namdaemun Market, City Hall, Chungmuro, Jongno, Ikseon-dong, Gwangjang Market, Seochon, Sindang, Dongdaemun, Seoul Station and Itaewon among them — in English and Japanese.</p>
+      <p>Each card gives the Korean name, the area and nearest station, opening hours and closing days, the KakaoMap or Google rating with its review count (marked per place), the dishes worth ordering with prices in won, and notes on how the place works — cash only, shared tables, kiosk ordering, the second floor. The order card turns your choices into Korean sentences to show a staff member. You can filter for solo-friendly spots, keep a list with ♥ Saved, and sort by Random, Popular, Price: Low or Nearest.</p>
+    </section>
+
+    <section class="prose">
+      <h2>How spots are chosen</h2>
+      <ul class="count-list">
+        <li><b>Local reviews first.</b> A spot is normally listed only if it is rated <strong>4.0 or higher</strong> on KakaoMap or Google. There are two named exceptions: Namhae Sikdang in Namdaemun (Google 3.7, kept as the editor's 20-year regular) and Woo Lae Oak (a 1946 institution, listed without a score). The two ratings are never averaged — Kakao scores run lower than Google's, so each card shows <em>KAKAO ★x.x</em> or <em>GOOGLE ★x.x</em> separately, with the review count.</li>
+        <li><b>Checked by a person.</b> A few places are the editor's own long-time regulars: Kamegol Son Wang Mandu and Namhae Sikdang carry <em>✓ 20-Yr Regular</em>. Others visited more than once and checked against the menu and the room — Ujeong Sikdang, Myeongdong Kyoja and Miseongok — carry <em>✓ Editor Verified</em>. Every other spot is held to the same checks: operating hours, a current menu, and photos of the place.</li>
+        <li><b>Menus from the shop.</b> Prices in won are read from the menu board or the shop's own menu. They can change, and hours and closing days change too. Each card links to KakaoMap, Naver Map and Google Maps — check the map link before you go.</li>
+        <li><b>Nothing is paid for.</b> No restaurant pays to be listed and no sponsorship buys a place. Chop has no sponsored listings.</li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>The guides</h2>
+      <ul class="count-list">
+        <li><b><a href="./solo-dining.html">Seoul Solo Dining</a></b> — 25 spots where one person is normal: one bowl, one portion, one seat, with the Korean phrase for a table for one.</li>
+        <li><b><a href="./myeongdong-breakfast.html">Myeongdong Breakfast</a></b> — where to eat before 8 a.m., starting at 5:30 with kimchi stew.</li>
+        <li><b><a href="./namdaemun.html">Namdaemun Market</a></b> — the second-floor wang mandu, barley-rice sets and home-style stews inside the market.</li>
+        <li><b><a href="./card-payment.html">Paying by Card</a></b> — where a Visa or Mastercard works in Seoul, where cash still matters, and the one spot in the guide that takes no cards.</li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Before you go</h2>
+      <p>Hours, closing days and prices were checked when a spot was added or last revised, from public listings and shop menus. Restaurants change: a place can close early, sell out, or raise a price between visits. The map link on every card is the final check — and if you find that a page is wrong, tell us.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Contact</h2>
+      <p>Write to <a href="mailto:gripsida@gmail.com">gripsida@gmail.com</a>.</p>
+      <ul class="count-list">
+        <li><b>Corrections.</b> Wrong hours or price, a shop that has closed or moved, a menu that has changed. Pasting the map link and what you saw helps us check it.</li>
+        <li><b>Suggestions.</b> A spot in Seoul we should look at, or an area you would like covered — the same request can also be sent with “+ Request more areas” inside the guide.</li>
+        <li><b>Collaboration and press.</b> Questions about the guide or working together.</li>
+      </ul>
+      <p>Chop is a guide, not a booking service: we do not take table reservations or contact restaurants for you.</p>
+    </section>
+
+    <section class="ja" lang="ja">
+      <h2>日本語：Chopについて・お問い合わせ</h2>
+      <p>Chop（Chopseoul）は、海外からの旅行者向けにソウルのローカル食堂を英語・日本語で紹介するガイドです。現在52店を掲載し、韓国のカカオマップ（KakaoMap）とGoogleマップの評価を照らし合わせて選んでいます。各店には、店名・最寄り駅・営業時間・定休日・メニューとウォン価格・店員さんに見せる韓国語の注文カードがあります。</p>
+      <dl>
+        <div class="row"><span>掲載店</span><span>52店（中区・鐘路区・東大門・龍山区）</span></div>
+        <div class="row"><span>選定の目安</span><span>KakaoMapまたはGoogleで4.0以上が基本</span></div>
+        <div class="row"><span>例外</span><span>ナムヘ食堂（Google 3.7・編集者20年の行きつけ）、又来屋（1946年創業・点数なし掲載）</span></div>
+        <div class="row"><span>広告・スポンサー</span><span>なし。掲載料を取っていません</span></div>
+        <div class="row"><span>ご指摘・ご提案</span><span>gripsida@gmail.com</span></div>
+      </dl>
+      <p style="margin-top:16px;">営業時間・定休日・価格は変更されることがあります。お出かけ前に地図リンクでご確認ください。予約の代行はしていません。</p>
+      <p style="margin-top:16px;"><a class="cta small" href="./">Chopで開く（地図・メニュー・注文カード）→</a></p>
+    </section>
+
+    <footer>
+      <a class="cta small" href="./">Open Chop — 52 spots in Seoul →</a>
+      <div class="foot-links">
+        <a href="./solo-dining.html">Eating alone</a>
+        <a href="./myeongdong-breakfast.html">Early breakfast</a>
+        <a href="./namdaemun.html">Namdaemun Market</a>
+        <a href="./card-payment.html">Paying by card</a>
+        <a href="./about.html">About &amp; Contact</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./">All 52 spots</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+      <p>Chop · Seoul local dining guide. Ratings are KakaoMap or Google, marked per place. Hours and closing days change — check the map link before you go. Prices are from the shop menus and can change.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -528,6 +528,19 @@
       flex-wrap: wrap;
     }
 
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
     /* Editorial guide cards, laid into the restaurant grid */
     .guide-card {
       text-decoration: none;
@@ -1889,6 +1902,10 @@
 
     <footer class="footer-note">
       <span id="footerText"></span>
+      <span class="footer-links">
+        <a href="about.html" id="footerAbout"></a>
+        <a href="privacy.html" id="footerPrivacy"></a>
+      </span>
       <button type="button" class="prompt-link" id="expandLink"></button>
     </footer>
   </div>
@@ -2466,6 +2483,8 @@
         tip: "Tip",
         hours: "Hours",
         footer: "Chop · Seoul Local Dining Guide · 52 spots",
+        footerAbout: "About & Contact",
+        footerPrivacy: "Privacy Policy",
         guideNavLabel: "Seoul guides",
         guides: [
           {
@@ -2686,6 +2705,8 @@
         tip: "コツ",
         hours: "営業時間",
         footer: "Chop · ソウルローカルグルメ 52店",
+        footerAbout: "Chopについて・お問い合わせ",
+        footerPrivacy: "プライバシーポリシー",
         guideNavLabel: "ソウルガイド",
         guides: [
           {
@@ -8098,6 +8119,10 @@
       renderLocModal();
       document.getElementById("searchInput").placeholder = t.searchPlaceholder;
       document.getElementById("footerText").textContent = t.footer;
+      const footerAboutEl = document.getElementById("footerAbout");
+      if (footerAboutEl) footerAboutEl.textContent = t.footerAbout;
+      const footerPrivacyEl = document.getElementById("footerPrivacy");
+      if (footerPrivacyEl) footerPrivacyEl.textContent = t.footerPrivacy;
       const expandLinkEl = document.getElementById("expandLink");
       if (expandLinkEl) {
         expandLinkEl.textContent = t.expandCta;
