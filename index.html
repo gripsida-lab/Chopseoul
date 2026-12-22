@@ -8338,7 +8338,7 @@
         chopUserMarker.setLatLng([userCoords.lat, userCoords.lng]);
       } else {
         chopUserMarker = L.marker([userCoords.lat, userCoords.lng], {
-          icon: L.divIcon({ className: "", html: "<div class="chop-user-dot"></div>", iconSize: [14, 14], iconAnchor: [7, 7] }),
+          icon: L.divIcon({ className: "", html: '<div class="chop-user-dot"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
           interactive: false
         }).addTo(chopMap);
       }
