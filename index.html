@@ -42,6 +42,8 @@
     gtag("js", new Date());
     gtag("config", "G-JBK0YCM78V");
   </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <style>
     :root {
       --bg: #FFFFFF;
@@ -1830,6 +1832,165 @@
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---- View Toggle & Multi-Pin Map View (Web: Leaflet) ---- */
+    .meta-bar-right { display: flex; align-items: center; gap: 8px; }
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 28px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .view-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .map-panel {
+      display: none;
+      margin-bottom: 18px;
+    }
+    .map-panel.show { display: block; }
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .map-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .map-loc-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex: none;
+      white-space: nowrap;
+    }
+    .map-loc-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #chopLeafletMap {
+      width: 100%;
+      height: min(56vh, 460px);
+      min-height: 320px;
+      background: var(--surface-alt);
+      z-index: 1;
+    }
+    .chop-pin {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .chop-pin.is-active {
+      background: #111110;
+      transform: scale(1.18);
+      z-index: 900 !important;
+    }
+    .chop-pin.is-solo {
+      box-shadow: 0 0 0 2px rgba(27,127,59,0.55), 0 2px 8px rgba(0,0,0,0.28);
+    }
+    .chop-user-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #2563EB;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 5px rgba(37,99,235,0.25);
+    }
+    .map-selected {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .map-sel-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex: none;
+      background: var(--surface-alt);
+    }
+    .map-sel-body { min-width: 0; flex: 1; }
+    .map-sel-kicker {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .map-sel-score { color: var(--gold); font-weight: 700; }
+    .map-sel-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 2px 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-sel-dish {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .map-sel-cta {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex: none;
+      min-height: 36px;
+    }
+    .grid.is-hidden { display: none; }
+
   </style>
 </head>
 <body>
@@ -1895,8 +2056,33 @@
 
     <div class="meta-bar">
       <span id="countLabel"></span>
-      <span id="hintLabel"></span>
+      <div class="meta-bar-right">
+        <span id="hintLabel"></span>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button type="button" class="view-btn active" id="viewListBtn" aria-pressed="true">List</button>
+          <button type="button" class="view-btn" id="viewMapBtn" aria-pressed="false">Map</button>
+        </div>
+      </div>
     </div>
+
+    <section class="map-panel" id="mapPanel" aria-label="Map view">
+      <div class="map-card">
+        <div class="map-head">
+          <span class="map-note" id="mapNote"></span>
+          <button type="button" class="map-loc-btn" id="mapLocBtn"></button>
+        </div>
+        <div id="chopLeafletMap"></div>
+        <div class="map-selected" id="mapSelected">
+          <img class="map-sel-img" id="mapSelImg" src="" alt="" />
+          <div class="map-sel-body">
+            <div class="map-sel-kicker"><span class="map-sel-score" id="mapSelScore"></span><span id="mapSelMeta"></span></div>
+            <div class="map-sel-name" id="mapSelName"></div>
+            <div class="map-sel-dish" id="mapSelDish"></div>
+          </div>
+          <button type="button" class="map-sel-cta" id="mapSelCta"></button>
+        </div>
+      </div>
+    </section>
 
     <main class="grid" id="grid"></main>
 
@@ -8090,6 +8276,140 @@
     let currentPlace = null;
     let orderState = { placeId: null, qty: {}, opts: [] };
     let staffMode = "menu";
+    let currentView = sessionStorage.getItem("chop_view") || "list";
+    let mapSelectedId = null;
+    let chopMap = null;
+    let chopMarkersLayer = null;
+    let chopUserMarker = null;
+    let chopMarkerMap = {};
+    let chopLastFilterSig = "";
+
+    function mapLabels() {
+      return currentLang === "ja"
+        ? { list: "リスト", map: "地図", note: (n) => `${n}軒をピン表示中 · タップして詳細`, loc: "現在地", detail: "詳細・注文", loading: "地図を読み込み中…" }
+        : { list: "List", map: "Map", note: (n) => `${n} spots pinned · tap a pin`, loc: "My location", detail: "Menu & order", loading: "Loading map…" };
+    }
+
+    function updateMapSelection(place) {
+      if (!place) return;
+      mapSelectedId = place.id;
+      const t = UI[currentLang];
+      const lbl = mapLabels();
+      const selImg = document.getElementById("mapSelImg");
+      if (selImg) { selImg.src = "./photos/" + place.id + ".jpg"; selImg.alt = place.kr; }
+      const selScore = document.getElementById("mapSelScore");
+      if (selScore) selScore.textContent = "★ " + place.score;
+      const selMeta = document.getElementById("mapSelMeta");
+      if (selMeta) selMeta.textContent = t.areas[place.area] + " · " + place.stationLabel[currentLang];
+      const selName = document.getElementById("mapSelName");
+      if (selName) selName.textContent = place.name[currentLang];
+      const selDish = document.getElementById("mapSelDish");
+      if (selDish) selDish.textContent = place.dish[currentLang];
+      const selCta = document.getElementById("mapSelCta");
+      if (selCta) {
+        selCta.textContent = lbl.detail;
+        selCta.onclick = () => openDetail(place);
+      }
+      Object.entries(chopMarkerMap).forEach(([id, marker]) => {
+        const el = marker.getElement();
+        if (el) {
+          const inner = el.querySelector(".chop-pin");
+          if (inner) inner.classList.toggle("is-active", id === place.id);
+        }
+      });
+    }
+
+    function ensureLeafletMap() {
+      if (chopMap) return true;
+      if (typeof L === "undefined") return false;
+      chopMap = L.map("chopLeafletMap", { zoomControl: true, scrollWheelZoom: true }).setView([37.561, 126.998], 13);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        attribution: "&copy; OpenStreetMap &copy; CARTO",
+        subdomains: "abcd",
+        maxZoom: 19
+      }).addTo(chopMap);
+      chopMarkersLayer = L.layerGroup().addTo(chopMap);
+      return true;
+    }
+
+    function placeUserDotOnMap() {
+      if (!chopMap || typeof userCoords === "undefined" || !userCoords) return;
+      if (chopUserMarker) {
+        chopUserMarker.setLatLng([userCoords.lat, userCoords.lng]);
+      } else {
+        chopUserMarker = L.marker([userCoords.lat, userCoords.lng], {
+          icon: L.divIcon({ className: "", html: "<div class="chop-user-dot"></div>", iconSize: [14, 14], iconAnchor: [7, 7] }),
+          interactive: false
+        }).addTo(chopMap);
+      }
+    }
+
+    function renderMapPanel(ordered) {
+      const lbl = mapLabels();
+      const listBtn = document.getElementById("viewListBtn");
+      const mapBtn = document.getElementById("viewMapBtn");
+      if (listBtn) {
+        listBtn.textContent = lbl.list;
+        listBtn.classList.toggle("active", currentView === "list");
+        listBtn.setAttribute("aria-pressed", currentView === "list" ? "true" : "false");
+      }
+      if (mapBtn) {
+        mapBtn.textContent = lbl.map;
+        mapBtn.classList.toggle("active", currentView === "map");
+        mapBtn.setAttribute("aria-pressed", currentView === "map" ? "true" : "false");
+      }
+      const panel = document.getElementById("mapPanel");
+      const grid = document.getElementById("grid");
+      const isMap = currentView === "map";
+      if (panel) panel.classList.toggle("show", isMap && ordered.length > 0);
+      if (grid) grid.classList.toggle("is-hidden", isMap && ordered.length > 0);
+      if (!isMap || ordered.length === 0) return;
+
+      const noteEl = document.getElementById("mapNote");
+      if (noteEl) noteEl.textContent = lbl.note(ordered.length);
+      const locBtn = document.getElementById("mapLocBtn");
+      if (locBtn) locBtn.textContent = "◎ " + lbl.loc;
+
+      if (!ensureLeafletMap()) {
+        if (noteEl) noteEl.textContent = lbl.loading;
+        setTimeout(() => { if (currentView === "map") renderMapPanel(ordered); }, 400);
+        return;
+      }
+
+      setTimeout(() => { if (chopMap) chopMap.invalidateSize(); }, 60);
+
+      let selected = ordered.find((p) => p.id === mapSelectedId) || ordered[0];
+      chopMarkersLayer.clearLayers();
+      chopMarkerMap = {};
+      const bounds = [];
+
+      ordered.forEach((p) => {
+        if (typeof p.lat !== "number" || typeof p.lng !== "number") return;
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="chop-pin${p.id === selected.id ? " is-active" : ""}${p.soloOk ? " is-solo" : ""}">★${p.score}</div>`,
+          iconSize: [44, 24],
+          iconAnchor: [22, 12]
+        });
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(chopMarkersLayer);
+        marker.on("click", () => {
+          updateMapSelection(p);
+          if (chopMap) chopMap.panTo([p.lat, p.lng], { animate: true });
+        });
+        chopMarkerMap[p.id] = marker;
+        bounds.push([p.lat, p.lng]);
+      });
+
+      placeUserDotOnMap();
+
+      const sig = ordered.map((p) => p.id).join(",");
+      if (sig !== chopLastFilterSig && bounds.length > 0) {
+        chopLastFilterSig = sig;
+        if (bounds.length === 1) chopMap.setView(bounds[0], 16);
+        else chopMap.fitBounds(bounds, { padding: [32, 32], maxZoom: 15 });
+      }
+      updateMapSelection(selected);
+    }
 
     /* ---- Saved list + share link ---- */
     const SAVED_PREFIX = "chop_fav_";
@@ -8643,8 +8963,10 @@
         empty.className = "empty-state";
         empty.textContent = t.empty;
         grid.appendChild(empty);
+        renderMapPanel(ordered);
         return;
       }
+      renderMapPanel(ordered);
 
       /* Guide cards only appear on the unfiltered feed, so filters and counts stay honest. */
       const guidesVisible = !onlySaved && !soloOnly && currentArea === "all" && currentStation === "all" && currentCat === "all" && !(sharedMode && sharedIds.length > 0) && searchQuery.trim() === "";
@@ -9188,6 +9510,31 @@
     };
     renderLocModal();
 
+    document.getElementById("viewListBtn").onclick = () => {
+      currentView = "list";
+      sessionStorage.setItem("chop_view", "list");
+      render();
+    };
+    document.getElementById("viewMapBtn").onclick = () => {
+      currentView = "map";
+      sessionStorage.setItem("chop_view", "map");
+      if (typeof track === "function") track("map_view_toggle", { view: "map" });
+      render();
+    };
+    document.getElementById("mapLocBtn").onclick = () => {
+      if (typeof userCoords !== "undefined" && userCoords) {
+        placeUserDotOnMap();
+        if (chopMap) chopMap.setView([userCoords.lat, userCoords.lng], 15, { animate: true });
+      } else if (typeof openLocModal === "function") {
+        openLocModal();
+      } else if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          placeUserDotOnMap();
+          if (chopMap) chopMap.setView([userCoords.lat, userCoords.lng], 15, { animate: true });
+        });
+      }
+    };
     render();
   </script>
 </body>
