@@ -8323,9 +8323,8 @@
       if (chopMap) return true;
       if (typeof L === "undefined") return false;
       chopMap = L.map("chopLeafletMap", { zoomControl: true, scrollWheelZoom: true }).setView([37.561, 126.998], 13);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        attribution: "&copy; OpenStreetMap &copy; CARTO",
-        subdomains: "abcd",
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
         maxZoom: 19
       }).addTo(chopMap);
       chopMarkersLayer = L.layerGroup().addTo(chopMap);
@@ -8385,9 +8384,11 @@
 
       ordered.forEach((p) => {
         if (typeof p.lat !== "number" || typeof p.lng !== "number") return;
+        const numMatch = String(p.score || "").match(/\d\.\d/);
+        const pinLabel = numMatch ? ("★" + numMatch[0]) : (String(p.score || "").includes("1946") ? "1946" : "★");
         const icon = L.divIcon({
           className: "",
-          html: `<div class="chop-pin${p.id === selected.id ? " is-active" : ""}${p.soloOk ? " is-solo" : ""}">★${p.score}</div>`,
+          html: `<div class="chop-pin${p.id === selected.id ? " is-active" : ""}${p.soloOk ? " is-solo" : ""}">${pinLabel}</div>`,
           iconSize: [44, 24],
           iconAnchor: [22, 12]
         });
