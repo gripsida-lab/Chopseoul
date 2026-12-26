@@ -1,6 +1,6 @@
 # Chop — Seoul Local Food Guide
 
-A single-page food guide to fifty-two locally-loved spots in Seoul — **Jung-gu**
+A single-page food guide to sixty-one locally-loved spots in Seoul — **Jung-gu**
 (Myeongdong, Euljiro, Chungmuro, Bukchang-dong / City Hall, Namdaemun, Jungnim / Seoul Station,
 Sindang / Yaksu, Jangchung-dong), **Jongno-gu** (Jongno / Gwanghwamun, Ikseon-dong,
 Seochon / Gyeongbokgung, Gwangjang Market, Anguk / Bukchon, Gyedong), **Dongdaemun** (Dongdaemun chicken alley,
@@ -102,5 +102,21 @@ because iOS paints transparency black) and `og.png` (1200×630 link preview on
 cream).
 Analytics: GA4 `G-JBK0YCM78V` with `place_view`, `map_click` and `language_switch` events.
 
-Counts: 52 spots, 49 of them at 4.0+ on the displayed score source (exceptions: Namhae Sikdang 3.7 Google,
+Counts: 61 spots, 58 of them at 4.0+ on the displayed score source (exceptions: Namhae Sikdang 3.7 Google,
 Kamegol 3.9 Kakao, Woo Lae Oak listed without a score).
+
+## The 5 spots added 2026-12-26 (Kakao 4.0+ and Google 4.0+, 56 → 61)
+
+| Place | Area | Kakao | Reviews | Signature |
+| --- | --- | --- | --- | --- |
+| Nanroyeon (Namyeong) | Namyeong | 4.6 | 53 | 우대판갈비 ₩37,500/300g, 프리미엄 듀록 목살 ₩21,000, 항아리 마늘 주물럭갈비 ₩26,000 (Google 4.9 / 131) |
+| Junghwa Siktak | Jangan-dong | 4.5 | 55 | 얼큰이짬뽕 ₩11,000, 소고기짬뽕 ₩11,000, 짜장면 ₩7,000, 탕수육 ₩16,000 (Google 4.5 / 205) |
+| Sinwon Sikdang (Jangan-dong) | Jangan-dong | 4.7 | 49 | 특삼겹 ₩19,000/180g, 꽃목살 ₩19,000, 김치칼칼국수 ₩10,000 (Google 4.9 / 12) |
+| Gwangju Sikdang (Dongmyo) | Jongno (Dongmyo) | 4.1 | 77 | 동태탕 ₩10,000 (one dish since 1990) (Google 4.2 / 272) |
+| Edamame (Namyeong) | Namyeong | 4.4 | 236 | 스파이시 유린기 ₩18,000, 야끼사바 차항 ₩16,000 (Google 4.5 / 21) |
+
+Mini-app link budget: the mini-app allows 100 `<a>` tags. It keeps the 4 guide cards and the request fallback,
+Google for every spot, and Kakao only for spots that previously had a Kakao place link with a larger Kakao
+rating base — the nine lowest-count spots (Yeongdeok Mulhoe, Jinmi Yukga, Yaksu Dakgalbi, Ojang Galbi,
+Chungmuro Hanyangjip, Yeongnam Sundaeguk, Heehee Katsu, Namhae Sikdang, Bonga Dakhanmari) now show Google
+only in the mini-app and keep all 3 links on the web. New spots in the mini-app also show Google only.
